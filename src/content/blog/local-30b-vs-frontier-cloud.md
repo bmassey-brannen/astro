@@ -1,6 +1,6 @@
 ---
 title: "Can a $0 Local AI Model Match Frontier Cloud Models at Real Web Design?"
-description: "I gave a 30B open-weight model on a single desktop RTX 4090 the exact same real-world website brief as Codex, Claude, and Gemini. Prompt-looping hit a wall at Iteration 4—until I changed what I handed it."
+description: "I gave a 30B open-weight model on a single desktop RTX 4090 the exact same real-world website brief as Codex, Claude, and Gemini. Prompt-looping hit a wall at Iteration 4, until I changed what I handed it."
 pubDate: "Dec 20 2026"
 heroImage: "/images/local-30b/hero-local-vs-cloud.png"
 ---
@@ -9,12 +9,12 @@ Most debates about local AI models versus frontier cloud models stay stuck in ab
 
 I wanted a test you could judge with your own eyes in three seconds.
 
-So I wrote one concrete product brief—a clean editorial landing page for a public-data directory called **Signal Atlas**—and handed the exact same specification to two very different weight classes:
+So I wrote one concrete product brief (a clean editorial landing page for a public-data directory called **Signal Atlas**) and handed the exact same specification to two very different weight classes:
 
 - **Frontier Cloud Models:** Codex, Claude, and Gemini.
 - **Local Open-Weight Models:** Muse-Glimmer-1.5-30B and Qwen4-35B-A3B running privately on a single desktop **RTX 4090 (24 GB VRAM)** at **$0.00** per run.
 
-This wasn't a toy hero banner. Each model had to ship a single working page with crisp typography, an animated interactive visual centerpiece, a clickable six-engine directory, and a live JSON response console—verified in a real browser at both desktop (1360px) and mobile (390px) widths.
+This wasn't a toy hero banner. Each model had to ship a single working page with crisp typography, an animated interactive visual centerpiece, a clickable six-engine directory, and a live JSON response console, verified in a real browser at both desktop (1360px) and mobile (390px) widths.
 
 ---
 
@@ -32,11 +32,11 @@ On the very first pass, the frontier cloud models immediately looked like real d
 
 ![Claude aerospace orange sonar radar live browser capture](/images/local-30b/claude-r2_anim.gif)
 
-Then I ran the exact same brief cold through **Muse-Glimmer-1.5-30B** on the single desktop RTX 4090. It finished in **15 seconds** for **$0.00**—and scored a humbling **64/100** on a blind design rubric (**42/100** when compared side-by-side against Codex).
+Then I ran the exact same brief cold through **Muse-Glimmer-1.5-30B** on the single desktop RTX 4090. It finished in **15 seconds** for **$0.00**, and scored a humbling **64/100** on a blind design rubric (**42/100** when compared side-by-side against Codex).
 
 ![Cold 1-shot Muse-Glimmer-1.5-30B build scoring 64/100](/images/local-30b/glimmer-cold_anim.gif)
 
-Nothing in the code was technically broken—there were zero JavaScript errors. The gap was visual craft: timid headline scale, iconless rows, flat unstyled JSON, and a loose node scatter where Codex had placed an unmistakable rotating Earth.
+Nothing in the code was technically broken: there were zero JavaScript errors. The gap was visual craft: timid headline scale, iconless rows, flat unstyled JSON, and a loose node scatter where Codex had placed an unmistakable rotating Earth.
 
 Most people stop right here and conclude that a 30B local model just isn't smart enough for serious front-end design. I wanted to test whether raw intelligence was actually the bottleneck.
 
@@ -99,7 +99,7 @@ Reading the visual judge's notes across v5–v10 made the bottleneck unmistakabl
 
 ## 3. The Breakthrough: Nobody Memorizes Earth Coastlines in Weights
 
-Asking a 30-billion-parameter model to draw North and South America from raw neural-network memory is like asking a good architect to sketch a satellite map of Earth blindfolded. Even frontier cloud models don't really memorize exact coastlines in their weights—Codex only pulled it off by generating a massive **222 KB** file packed with procedural geometry.
+Asking a 30-billion-parameter model to draw North and South America from raw neural-network memory is like asking a good architect to sketch a satellite map of Earth blindfolded. Even frontier cloud models don't really memorize exact coastlines in their weights: Codex only pulled it off by generating a massive **222 KB** file packed with procedural geometry.
 
 So before Iteration 11, I stopped tweaking prompt wording and changed the *inputs* instead. I handed the local model a tiny reusable primitive kit:
 
@@ -122,7 +122,7 @@ As a sanity check across model families, I handed the same baked Natural Earth d
 
 ## 4. Side-by-Side Proof
 
-Here is Local Muse-Glimmer-1.5-30B v11 running live in Chromium—first as a real animated capture, then as a 4-frame timestamped filmstrip (T = 0.0s → 3.4s) showing smooth globe rotation and click-driven live console switching:
+Here is Local Muse-Glimmer-1.5-30B v11 running live in Chromium: first as a real animated capture, then as a 4-frame timestamped filmstrip (T = 0.0s → 3.4s) showing smooth globe rotation and click-driven live console switching:
 
 ![Local Muse-Glimmer-1.5-30B v11 live animated capture](/images/local-30b/glimmer-v11_anim.gif)
 
@@ -148,6 +148,6 @@ Let's be honest about both sides of the ledger. Frontier cloud models still win 
 
 Once you have a clear visual direction, though, three practical lessons stand out:
 
-1. **Stop prompting past Iteration 4.** Visual self-critique delivered huge gains from v1 to v4, then went completely flat for six straight rounds. If a model keeps missing the same visual detail, you haven't hit a prompt ceiling—you've hit an *asset* ceiling.
+1. **Stop prompting past Iteration 4.** Visual self-critique delivered huge gains from v1 to v4, then went completely flat for six straight rounds. If a model keeps missing the same visual detail, you haven't hit a prompt ceiling. You've hit an *asset* ceiling.
 2. **Hand smaller models real primitives, not blank canvases.** Don't ask a 30B model to hallucinate world maps or icon geometry from weights. Give it baked Natural Earth points and clean SVG icons, and let it focus on layout, typography, and interactive state.
-3. **One desktop GPU is already enough for serious design iteration.** A single RTX 4090 running open-weight models hit 85/100 blind and 88/100 parity against Codex in 27 seconds at $0.00 marginal cost—fast enough to iterate fearlessly without watching an API meter.
+3. **One desktop GPU is already enough for serious design iteration.** A single RTX 4090 running open-weight models hit 85/100 blind and 88/100 parity against Codex in 27 seconds at $0.00 marginal cost, fast enough to iterate fearlessly without watching an API meter.
