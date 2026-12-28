@@ -1,6 +1,6 @@
 ---
 title: "Running 100+ Days in a Row & Turning Data into Insights"
-description: "Lorem ipsum dolor sit amet"
+description: "Running at least a 5k for 102 straight days (362 miles) and piping Strava data into Looker Studio."
 pubDate: "September 11, 2023"
 heroImage: "/100Days.jpg"
 ---

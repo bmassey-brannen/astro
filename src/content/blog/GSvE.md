@@ -1,6 +1,6 @@
 ---
 title: "The Case for Google Sheets"
-description: "Lorem ipsum dolor sit amet"
+description: "Why I moved from Excel ALT shortcuts to Google Sheets, Apps Script, and URL-based models."
 pubDate: "December 14, 2021"
 heroImage: "/GSvE.png"
 ---

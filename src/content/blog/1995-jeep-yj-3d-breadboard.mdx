@@ -1,33 +1,172 @@
 ---
 title: "A 3D Breadboard for My 1995 Jeep, So I Don't Fry It"
-description: "An ESP32 sensor bench, the real service manual, and a wiring guide I can spin around on a tablet in the garage."
-dek: "An ESP32 sensor bench, the real service manual, and a wiring guide I can spin around on a tablet in the garage."
+description: "An ESP32 sensor bench, a 30-year-old OBD-I wiring harness, a hazard-striped UI for stale probes, and a 3D wiring guide I can spin on a tablet in the garage."
+dek: "An ESP32 sensor bench, a 30-year-old OBD-I wiring harness, and a wiring guide I can spin around on a tablet in the garage."
 topic: "STC & Builds"
 pubDate: "2026-12-28"
 ---
 
 <iframe title="Interactive 3D Jeep YJ breadboard" src="/jeep/breadboard-3d.html" allowfullscreen></iframe>
 
+<div class="prose">
+
+[Open the full-screen 3D bench ↗](/jeep/breadboard-3d.html) · [Use the 2D diagram →](/jeep/breadboard.html)
+
+My Jeep is a 1995 Wrangler YJ out of Toledo: square headlights, factory 2.5L inline-four, automatic, sitting right around 23,000 miles. Mostly stock, and clean enough that the last thing I want to do is hack into a 30-year-old wiring harness with guesswork.
+
+Before I ever clip a single lead onto the Jeep, I set a few hard rules and stuck to them:
+
+- Nothing touches ignition, fuel, brakes, or steering.
+- The factory dash gauges stay completely independent.
+- The engine computer is strictly read-only.
+- Nothing gets spliced into factory wiring. Pull the tap, and the Jeep is back to stock.
+
+That is why the interactive 3D breadboard above exists. Trying to read a tiny 2D pinout diagram on a phone while holding jumper wires in the garage is a great way to land one row off and send 12 volts straight into a 3.3V ESP32 pin. So I built a 3D replica of my actual bench board that I can spin around on a tablet to match the orientation in front of me. Tap any of the nine checks and pink pins mark the exact breadboard holes (like Step 7 for the DROK temperature probe adapter: `c24`, `+ rail`, and `- rail col 27`).
+
+</div>
+
 <div class="article-plates">
 <figure class="plate-card">
-<div class="plate-card-bar"><span>FIG. 01 / THE JEEP</span><span>1995 WRANGLER YJ</span></div>
+<div class="plate-card-bar"><span>FIG. 01 / THE JEEP</span><span>1995 WRANGLER YJ · ~23K MI</span></div>
 <img src="/photos/jeep-yj-real.jpg" alt="Ben Brannen dark green 1995 Jeep Wrangler YJ with square headlights" loading="eager" />
-<figcaption>My 1995 Jeep Wrangler YJ in Waynesboro. Square headlights, 30-year-old harness.</figcaption>
+<figcaption>My 1995 Wrangler YJ in Waynesboro. At 30+ years old, rubber, seals, and wire age matter more than mileage.</figcaption>
 </figure>
 <figure class="plate-card">
-<div class="plate-card-bar"><span>FIG. 02 / BENCH</span><span>PI + ARDUINO</span></div>
-<img src="/photos/pi-boards-flatlay.jpg" alt="Overhead flat-lay of Ben's Raspberry Pi and Arduino embedded boards on his desk" loading="eager" />
-<figcaption>The embedded board pile on the bench before wiring up the sensor rig.</figcaption>
+<div class="plate-card-bar"><span>FIG. 02 / ENGINE BAY PLUG</span><span>6-CAVITY OBD-I CONNECTOR</span></div>
+<img src="/photos/jeep-dlc-connector.jpg" alt="Close-up photo of the 6-cavity grey and black OBD-I data link connector with red lock under the hood of Ben's 1995 Jeep YJ" loading="eager" />
+<figcaption>The actual engine-bay diagnostic connector by the PCM. Photographing it caught a mismatch against the factory manual before we touched a wire.</figcaption>
 </figure>
 </div>
 
 <div class="prose">
 
-[Open the full-screen 3D bench ↗](/jeep/breadboard-3d.html) · [Use the 2D diagram →](/jeep/breadboard.html)
+## Why 1995 Is the Tricky Year (OBD-I, Not OBD-II)
 
-- My 1995 Jeep Wrangler YJ has square headlights and a 30-year-old wiring harness. I built an ESP32 sensor bench so I could test the wiring before touching the Jeep.
-- I worked from the 1995 YJ Service Manual, the Powertrain Diagnostic Procedures, and a photo of the actual DLC connector on my Jeep.
-- In the garage, I can spin the board on my tablet to match the one in front of me. Tap any of nine checks and pink pins mark the exact holes.
-- Step 7 shows where the DROK temperature probe adapter goes. I check three spots against the pins: `c24`, `+ rail`, and `- rail col 27`.
+Almost every "build a Raspberry Pi car dashboard" guide on the internet starts with the same step: buy a $15 Bluetooth OBD-II dongle and plug it under the steering wheel.
+
+OBD-II became mandatory in 1996. A 1995 Wrangler YJ is **OBD-I**. There is no port under the dash. Instead, Chrysler's SBEC engine computer talks over a 7812.5-baud inverted serial link (SCI) from a 6-cavity connector under the hood.
+
+Taking that photo of the actual plug (`FIG. 02`) paid for itself immediately. The grey-and-black shell with the red lock has four populated cavities (+12V battery feed, ground, SCI receive, SCI transmit), **and it did not match the plug shape or empty cavities drawn in the manual**. Worse, on mid-90s Jeeps, the +12V wire can share the exact same black/white insulation color as ground. Never trust wire colors on a 30-year-old Jeep.
+
+So the read-only SCI plan follows three strict steps before it ever touches the engine bay:
+
+1. **Emulate the engine computer on the bench first:** An Arduino Uno R3 pretends to be the 5V SBEC computer at 7812.5 baud inverted, echoing every byte so the ESP32 can be tested for 10 minutes with zero risk to the Jeep.
+2. **Meter every cavity on the real plug (key on, engine off):** Measure ground (~0V), PCM receive (~5V), PCM transmit (~0V), and battery feed (~12V) with a multimeter before building the 3-wire harness.
+3. **Physically leave +12V unwired and lock the firmware to an allow-list:** Our ESP32 listener uses a passive 10k/20k divider + 1N5819 diode clamp, and the transmit side uses a single NPN transistor pulling the line to ground so no 5V ever touches the 3.3V chip. In firmware, only read-only requests (`10` stored codes, `14 <id>` live telemetry, `00` stop) are allowed. Code-erase, actuator-firing, and EEPROM-write commands do not even exist in the code.
 
 </div>
+
+<figure class="plate-card plate-card--full">
+<div class="plate-card-bar"><span>FIG. 03 / JEEP OS UI</span><span>STALE-PROBE HAZARD STATE VS. LIVE CALIBRATED BATTERY</span></div>
+<img src="/photos/jeepos-dashboard-ui.png" alt="Jeep OS dark instrument dashboard showing 12.01V live calibrated battery on the left and a hazard-striped STALE 2:07 temperature probe warning on the right" loading="eager" />
+<figcaption>Real Jeep OS UI design on the bench: a live two-point calibrated battery reading beside a frozen temperature probe wrapped in amber hazard stripes so a dead sensor can never pass as live.</figcaption>
+</figure>
+
+<div class="prose">
+
+## The Safety Catch: A Dead Sensor Must Never Look "LIVE"
+
+Right now, the bench rig works end to end without being bolted into the Jeep yet:
+
+- **Battery sense:** Calibrated to within ±0.01V through a 100k/20k divider and 1N5819 clamp on pin `D34`.
+- **Temperature probe (DS18B20):** Reads 16 °C sitting on the desk and climbs to 24 °C when I hold the steel tip in my hand, streaming straight into Jeep OS on a Surface tablet.
+- **Self-healing service (`jeepos-bench`):** Starts at login, recovers cleanly after an unplug, and carries **125 passing unit tests**. During a soak test it ran at ~300 readings per minute with zero rejects and no freezes. I also added a watchdog for a silent ESP32: if frames stop for 10 seconds, it re-sends `MODE BENCH`; if the board stays quiet at 25 seconds, it pulses a clean restart.
+
+The most important catch came from staring at the UI when the bench power supply was switched off. The divider read `0.54 V`, and the early screen calmly stamped it with a green `LIVE · OK` badge. In a real car, a bad gauge that looks trustworthy is worse than having no gauge at all.
+
+That forced two permanent rules into Jeep OS:
+1. **Stale data screams at you (`FIG. 03`):** If a probe stops updating, the card drops into diagonal amber hazard stripes with a `STALE` timer and dashes instead of pretending the last temperature is still current.
+2. **Plausibility gating:** Anything under ~8V on the battery channel is flagged as not a real battery reading, and every sensor stays explicitly stamped `BENCH` or `UNVERIFIED` until checked against the physical multimeter and dash gauges.
+
+</div>
+
+<figure class="diagram-frame">
+<div class="plate-card-bar"><span>FIG. 04 / SIGNAL &amp; PROTECTION PATH</span><span>ISOLATION BETWEEN 12V JEEP AND 3.3V ESP32</span></div>
+<svg viewBox="0 0 920 265" role="img" aria-label="Hardware signal path from 12V battery and sensors through fuses, resistor dividers, and Schottky diode clamps into the 3.3V ESP32 and Jeep OS">
+  <rect x="0" y="0" width="920" height="265" fill="#FFFFFF"/>
+  <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#5E615E" letter-spacing="0.8">
+    <text x="24" y="28">01 / JEEP SIDE (12V / 5V)</text>
+    <text x="280" y="28">02 / PROTECTION LAYER</text>
+    <text x="546" y="28">03 / 3.3V MCU</text>
+    <text x="724" y="28">04 / JEEP OS</text>
+  </g>
+  <line x1="24" y1="36" x2="896" y2="36" stroke="#D9DBD9" stroke-width="1"/>
+  <rect x="24" y="52" width="212" height="50" fill="#FAF9F7" stroke="#111211" stroke-width="1.2"/>
+  <text x="36" y="73" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#111211">12V Battery Sense</text>
+  <text x="36" y="91" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#5E615E">12.4V off / 14.4V running</text>
+
+  <line x1="236" y1="77" x2="274" y2="77" stroke="#111211" stroke-width="1.5"/>
+  <polygon points="274,73 280,77 274,81" fill="#111211"/>
+
+  <rect x="280" y="52" width="222" height="50" fill="#FFFFFF" stroke="#C42B23" stroke-width="1.5"/>
+  <text x="292" y="73" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#C42B23">1A Fuse + 100k/20k + 1N5819</text>
+  <text x="292" y="91" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#5E615E">TVS P6KE18A in Stage B box</text>
+
+  <line x1="502" y1="77" x2="540" y2="77" stroke="#111211" stroke-width="1.5"/>
+  <polygon points="540,73 546,77 540,81" fill="#111211"/>
+  <rect x="24" y="118" width="212" height="50" fill="#FAF9F7" stroke="#111211" stroke-width="1.2"/>
+  <text x="36" y="139" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#111211">DS18B20 Temp Probe</text>
+  <text x="36" y="157" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#5E615E">Upper hose (Stage A)</text>
+
+  <line x1="236" y1="143" x2="274" y2="143" stroke="#111211" stroke-width="1.5"/>
+  <polygon points="274,139 280,143 274,147" fill="#111211"/>
+
+  <rect x="280" y="118" width="222" height="50" fill="#FFFFFF" stroke="#111211" stroke-width="1.2"/>
+  <text x="292" y="139" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#111211">1-Wire Bus + Pull-up</text>
+  <text x="292" y="157" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#5E615E">DROK adapter -> ESP32 P4</text>
+
+  <line x1="502" y1="143" x2="540" y2="143" stroke="#111211" stroke-width="1.5"/>
+  <polygon points="540,139 546,143 540,147" fill="#111211"/>
+  <rect x="24" y="184" width="212" height="54" fill="#FAF9F7" stroke="#1E5AA8" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="36" y="205" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#1E5AA8">OBD-I SCI (Planned)</text>
+  <text x="36" y="223" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#5E615E">7812.5 baud · +12V unwired</text>
+
+  <line x1="236" y1="211" x2="274" y2="211" stroke="#1E5AA8" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <polygon points="274,207 280,211 274,215" fill="#1E5AA8"/>
+
+  <rect x="280" y="184" width="222" height="54" fill="#FFFFFF" stroke="#1E5AA8" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="292" y="205" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#1E5AA8">10k/20k RX + NPN TX</text>
+  <text x="292" y="223" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#5E615E">Open-collector, read-only</text>
+
+  <line x1="502" y1="211" x2="540" y2="211" stroke="#1E5AA8" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <polygon points="540,207 546,211 540,215" fill="#1E5AA8"/>
+  <rect x="546" y="52" width="134" height="186" fill="#111211"/>
+  <text x="613" y="114" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#FFFFFF">ESP32</text>
+  <text x="613" y="136" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#D9DBD9">3.3V Logic</text>
+  <text x="613" y="162" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#B88928">~300/min</text>
+  <text x="613" y="178" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#B88928">0 rejects</text>
+  <text x="613" y="204" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#D9DBD9">10s/25s WDT</text>
+
+  <line x1="680" y1="145" x2="718" y2="145" stroke="#111211" stroke-width="1.5"/>
+  <polygon points="718,141 724,145 718,149" fill="#111211"/>
+  <rect x="724" y="52" width="172" height="186" fill="#FAF9F7" stroke="#111211" stroke-width="1.5"/>
+  <text x="738" y="80" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#111211">JEEP OS</text>
+  <text x="738" y="102" font-family="Inter, sans-serif" font-size="12" fill="#2C2E2C">Surface / Pi host</text>
+  <text x="738" y="122" font-family="Inter, sans-serif" font-size="12" fill="#2C2E2C">FastAPI + SQLite</text>
+  <text x="738" y="148" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#1E5AA8">125 tests pass</text>
+  <text x="738" y="168" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#C42B23">&lt;8V plausibility</text>
+  <text x="738" y="188" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#5E615E">Local Wi-Fi sync</text>
+  <text x="738" y="218" font-family="Inter, sans-serif" font-size="11" fill="#5E615E">Nothing leaves house</text>
+</svg>
+<figcaption>12V never reaches an ESP32 pin. Every input goes through a fuse, divider, and Schottky clamp before touching 3.3V silicon.</figcaption>
+</figure>
+
+<div class="prose">
+
+## Three Stages Into the Jeep (Smallest First)
+
+Instead of ripping the dash apart on weekend one, the install rolls out in three clean stages:
+
+| Stage | Setup | What It Proves |
+| --- | --- | --- |
+| **Stage A: Ride-Along** | Breadboard on cardboard on the fender, Surface on battery, 1A fused clips on the battery, DS18B20 zip-tied to the upper radiator hose away from belts and the driver-side manifold. | First real warm-up curve and charging voltage compared against the factory dash gauges, then unclipped with zero changes left behind. |
+| **Stage B: Lives in the Jeep** | Same circuit soldered onto perfboard with screw terminals inside a small project box, powered by an ignition-switched add-a-fuse tap, plus a `P6KE18A` TVS diode for automotive load-dump spikes. | Permanent under-hood/under-dash rig that still returns to bone stock the moment you pull the fuse tap. |
+| **Stage C: Always On** | Spare Raspberry Pi (`3B+` or `4`) with safe key-off shutdown, logging every drive locally and syncing history to my machines automatically when the Jeep pulls back onto home Wi-Fi. | Full local drive history plus the read-only OBD-I SCI reader once the plug cavities are metered. |
+
+</div>
+
+<figure class="plate-card plate-card--wide" style="margin:24px 0">
+<div class="plate-card-bar"><span>FIG. 05 / HARDWARE PILE</span><span>RASPBERRY PI + ARDUINO BENCH</span></div>
+<img src="/photos/pi-boards-flatlay.jpg" alt="Overhead flat-lay of Ben's Raspberry Pi and Arduino embedded boards on his workbench" loading="eager" />
+<figcaption>The embedded board pile on the bench: Raspberry Pis for Stage C logging, and the Arduino Uno R3 that finally got a real job pretending to be a 1995 Chrysler engine computer.</figcaption>
+</figure>

@@ -1,25 +1,150 @@
 ---
 title: "Grandma Mode: Making a Mac Calm for Mimi"
-description: "Six big tiles, five Dock icons, and a way for me to fix things from Waynesboro."
-dek: "Six big tiles, five Dock icons, and a way for me to fix things from Waynesboro."
+description: "Six big tiles, five locked Dock icons, zero Xcode popups, and a way to fix things from Waynesboro."
+dek: "Six big tiles, five locked Dock icons, zero Xcode popups, and a way to fix things from Waynesboro."
 topic: "STC & Builds"
 pubDate: "2026-12-28"
 ---
 
+<figure class="plate-card plate-card--full">
+<div class="plate-card-bar"><span>FIG. 01 / HOME HUB</span><span>LOCALHOST · ZERO SCROLL · BIG / BIGGER / HUGE</span></div>
+<img src="/photos/grandma-mode-hub.png" alt="Grandma Mode Home Hub showing Good Evening greeting, Big Bigger Huge text size toggle, and six large tiles for Messages, FaceTime, Netflix, Photos, Mail, and Nest" loading="eager" />
+<figcaption>The actual Home Hub screen. Six large targets, one-click text scaling, and zero browser chrome to get lost in.</figcaption>
+</figure>
+
 <div class="build-specs">
   <div><strong>6 Big Tiles</strong>Zero Scroll</div>
-  <div><strong>5 Dock Icons</strong>Tools Hidden</div>
-  <div><strong>Remote SSH</strong>+ 1-Command Undo</div>
+  <div><strong>5 Dock Icons</strong>Locked in Place</div>
+  <div><strong>Stock macOS</strong>0 Dependencies + 1-Cmd Undo</div>
 </div>
 
 <div class="prose">
 
-[Grandma Mode for macOS on GitHub ↗](https://github.com/bmassey-brannen/grandma-mode-mac)
-
 I built Grandma Mode for my grandmother, Mimi, over Christmas 2026.
 
-Mimi Hub is a native, MIT-licensed Mac app with zero dependencies that uses `WKWebView` without tabs, a toolbar, or an address bar.
+If you are the family tech-support person, you already know how every holiday visit goes. Someone sits down at a Mac, clicks the desktop wallpaper by accident, and watches every open window fly off the screen. On macOS Sonoma and newer, Apple turned that on by default ("Click wallpaper to reveal desktop"). To a normal person, the computer just deleted everything they were looking at.
 
-Tailscale and SSH give me permanent access from Waynesboro to maintain her Mac without putting my tools in her Dock.
+Then come the other four paper cuts that happen every single week:
+
+- **A microscopic pointer:** On a high-DPI Retina display, the default cursor turns into a speck that disappears into busy web pages.
+- **The 25-icon Dock:** Launchpad, Freeform, Keynote, Numbers, and Stocks sit right next to Messages, and one sloppy click-and-drag puffs an icon off the Dock in a cloud of smoke.
+- **Hot Corners and Stage Manager:** Brush the corner of the trackpad and your windows vanish into a mystery view with no obvious back button.
+- **Tiny email print and scary browser popups:** Mail renders tiny HTML fonts and Safari lets spammy popups through by default.
+
+Grandma Mode fixes all of them at once, keeps everything strictly user-level (no `sudo` required), and undoes every single change with one command if you ever want the stock Mac back.
+
+[Grandma Mode for macOS on GitHub (MIT) ↗](https://github.com/bmassey-brannen/grandma-mode-mac)
+
+</div>
+
+<figure class="diagram-frame">
+<div class="plate-card-bar"><span>FIG. 02 / BEFORE VS. AFTER</span><span>STOCK MACOS SONOMA VS. GRANDMA MODE</span></div>
+<svg viewBox="0 0 920 350" role="img" aria-label="Comparison diagram of Stock macOS Sonoma friction points versus Grandma Mode calm defaults and Home Hub architecture">
+  <rect x="0" y="0" width="920" height="350" fill="#FFFFFF"/>
+  <rect x="24" y="20" width="418" height="310" fill="#FAF9F7" stroke="#D9DBD9" stroke-width="1.5"/>
+  <rect x="24" y="20" width="418" height="34" fill="#111211"/>
+  <text x="40" y="42" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#FFFFFF" letter-spacing="1">BEFORE: STOCK MACOS SONOMA</text>
+
+  <g font-family="Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#2C2E2C">
+    <rect x="40" y="70" width="8" height="8" fill="#C42B23"/>
+    <text x="58" y="79" font-weight="600" fill="#111211">Wallpaper click hides all windows</text>
+    <text x="58" y="97" font-size="12" fill="#5E615E">One stray click looks like the Mac deleted your work.</text>
+
+    <rect x="40" y="122" width="8" height="8" fill="#C42B23"/>
+    <text x="58" y="131" font-weight="600" fill="#111211">25-icon Dock with drag-off</text>
+    <text x="58" y="149" font-size="12" fill="#5E615E">Freeform, Stocks, Launchpad mixed with Messages.</text>
+
+    <rect x="40" y="174" width="8" height="8" fill="#C42B23"/>
+    <text x="58" y="183" font-weight="600" fill="#111211">1.0x Retina cursor + Hot Corners</text>
+    <text x="58" y="201" font-size="12" fill="#5E615E">Hard to spot; brushing a corner scatters windows.</text>
+
+    <rect x="40" y="226" width="8" height="8" fill="#C42B23"/>
+    <text x="58" y="235" font-weight="600" fill="#111211">2 GB Xcode popup on fresh Macs</text>
+    <text x="58" y="253" font-size="12" fill="#5E615E">Running python3 or git triggers a scary dev installer.</text>
+
+    <rect x="40" y="278" width="8" height="8" fill="#C42B23"/>
+    <text x="58" y="287" font-weight="600" fill="#111211">Phone-call tech support</text>
+    <text x="58" y="305" font-size="12" fill="#5E615E">"Click the little square in the top left... no, higher."</text>
+  </g>
+  <line x1="448" y1="175" x2="472" y2="175" stroke="#111211" stroke-width="2"/>
+  <polygon points="472,170 482,175 472,180" fill="#111211"/>
+  <rect x="488" y="20" width="408" height="310" fill="#FFFFFF" stroke="#111211" stroke-width="1.5"/>
+  <rect x="488" y="20" width="408" height="34" fill="#1E5AA8"/>
+  <text x="504" y="42" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#FFFFFF" letter-spacing="1">AFTER: GRANDMA MODE (REVERSIBLE)</text>
+
+  <g font-family="Inter, Helvetica, Arial, sans-serif" font-size="13" fill="#2C2E2C">
+    <rect x="504" y="70" width="8" height="8" fill="#1E5AA8"/>
+    <text x="522" y="79" font-weight="600" fill="#111211">Home Hub.app launches on login</text>
+    <text x="522" y="97" font-size="12" fill="#5E615E">6 giant tiles, Big/Bigger/Huge text, no tabs or URL bar.</text>
+
+    <rect x="504" y="122" width="8" height="8" fill="#1E5AA8"/>
+    <text x="522" y="131" font-weight="600" fill="#111211">5 Dock icons locked (contents-immutable)</text>
+    <text x="522" y="149" font-size="12" fill="#5E615E">Home Hub, Messages, FaceTime, Safari, Photos. Backed up.</text>
+
+    <rect x="504" y="174" width="8" height="8" fill="#1E5AA8"/>
+    <text x="522" y="183" font-weight="600" fill="#111211">1.9x cursor + 18px Mail + calm desktop</text>
+    <text x="522" y="201" font-size="12" fill="#5E615E">Wallpaper click, Hot Corners, and Stage Manager all off.</text>
+
+    <rect x="504" y="226" width="8" height="8" fill="#1E5AA8"/>
+    <text x="522" y="235" font-weight="600" fill="#111211">Zero Python, Zero Xcode, Zero Homebrew</text>
+    <text x="522" y="253" font-size="12" fill="#5E615E">Pure stock /usr/bin/perl, osascript, sips, iconutil, launchctl.</text>
+
+    <rect x="504" y="278" width="8" height="8" fill="#1E5AA8"/>
+    <text x="522" y="287" font-weight="600" fill="#111211">Hidden Tailscale + SSH + 1-cmd undo</text>
+    <text x="522" y="305" font-size="12" fill="#5E615E">Fix from Waynesboro without putting tools in her Dock.</text>
+  </g>
+</svg>
+<figcaption>Every tweak lives in user-level macOS <code>defaults</code> plus two LaunchAgents and a full Dock plist backup.</figcaption>
+</figure>
+
+<div class="prose">
+
+## The Weird Constraint: Zero Python, Zero Xcode, Zero Homebrew
+
+My first instinct was to write a tiny Python server and call it a day. On a fresh Mac that has never belonged to a developer, running `python3` or `git` immediately pops up a giant macOS dialog asking you to download 2 GB of Xcode Command Line Tools.
+
+That ruins the whole point. You want something you can drop onto a parent's or grandparent's Mac in 30 seconds from a downloaded ZIP file with nothing extra installed.
+
+So Grandma Mode runs 100% on primitives Apple already ships inside stock macOS:
+
+- **`/usr/bin/perl`** (with core `IO::Socket::INET` and `JSON::PP`) runs `server.pl` bound strictly to `127.0.0.1` on port `41990`.
+- **`osascript`, `sips`, and `iconutil`** build a native `~/Applications/Home Hub.app` bundle with a pine-and-cream `.icns` icon and extract native `.png` app icons from the Mac itself.
+- **`launchctl`** registers two user LaunchAgents: `com.grandmamode.server.plist` keeps the local server alive, and `com.grandmamode.launch.plist` pops Home Hub open automatically whenever the Mac restarts.
+- **Strict allowlist, zero shell interpolation:** Clicking a tile hits `POST /api/open/<id>`, which only opens IDs defined in `config.json` and calls `/usr/bin/open` in argument-list form. Zero external CDNs, zero telemetry, zero fonts fetched from the internet.
+
+```bash
+# Download ZIP on a fresh Mac (no git or Xcode required), then:
+cd ~/Downloads/grandma-mode-mac-main
+GRANDMA_NAME="Mimi" ./install.sh
+```
+
+Want to change a tile, swap Netflix for the local weather, or rename the greeting? Edit `~/Library/Application Support/GrandmaMode/config.json` and refresh. Changes show up immediately without restarting the server.
+
+## Every macOS Default It Touches (and How Undo Works)
+
+I hate mystery "Mac optimizer" scripts that bury settings you can never find again. Every single `defaults` write is user-level, documented right in the repo, and reversed by `./restore.sh`:
+
+| Domain | Setting | Why |
+| --- | --- | --- |
+| `com.apple.dock` | 5 essentials (`Home Hub`, `Messages`, `FaceTime`, `Safari`, `Photos`), `tilesize` `78`, `contents-immutable` `true` | Big predictable targets that cannot be dragged off the Dock by mistake. Original Dock is backed up first to `original-dock-backup.plist`. |
+| `com.apple.dock` | `wvous-{tl,tr,bl,br}-corner` = `0`, `autohide` = `false`, `show-recents` = `false` | Kills all four Hot Corners and keeps the Dock steady. |
+| `com.apple.WindowManager` | `EnableStandardClickToShowDesktop` = `false`, `GloballyEnabled` = `false` | Turns off wallpaper-click window hiding and Stage Manager. |
+| `com.apple.universalaccess` | `mouseDriverCursorSize` = `1.9` | Makes the pointer easy to spot on a Retina screen while keeping Shake-to-Locate enabled. |
+| `com.apple.mail` | `MinimumHTMLFontSize` = `18` | Stops emails from showing up in tiny print. |
+| `com.apple.Safari` | Home Hub on new windows/tabs + phishing warnings + disable auto-open downloads | Cleaner landing page and safer browsing (skipped cleanly if Terminal lacks Full Disk Access). |
+
+If anything ever needs to go back to factory defaults, running one command puts everything back where Apple left it:
+
+```bash
+"$HOME/Library/Application Support/GrandmaMode/restore.sh"
+```
+
+That unloads both LaunchAgents, unlocks and restores `original-dock-backup.plist`, resets the cursor and desktop defaults, and deletes `Home Hub.app`.
+
+## Fixing Things From Waynesboro Without Cluttering Her Screen
+
+The best part of the whole setup is invisible to her. Before I left, I installed Tailscale, enabled macOS Remote Login (SSH) and Screen Sharing, and set `pmset -c sleep 0 displaysleep 15 womp 1 autorestart 1` so the Mac stays reachable while plugged in (while the screen still sleeps normally after 15 minutes).
+
+None of my tools live in her Dock. She gets six giant buttons that do what they say, and if a printer acts up or a browser gets weird, I can hop in from Waynesboro and fix it in two minutes instead of trying to talk through menus over the phone.
 
 </div>

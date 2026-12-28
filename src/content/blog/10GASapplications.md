@@ -1,6 +1,6 @@
 ---
 title: "10 Applications of Google Apps Scripts"
-description: "Lorem ipsum dolor sit amet"
+description: "Ten practical ways to automate Google Sheets, Docs, Gmail, and Calendar with Google Apps Script."
 pubDate: "March 20, 2023"
 heroImage: "/gas.jpg"
 ---
