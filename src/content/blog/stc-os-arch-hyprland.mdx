@@ -1,7 +1,7 @@
 ---
 title: "STC-OS & Market Command: Building Our Own Arch Linux OS and Bloomberg Terminal"
-description: "How a few Linux machines in Waynesboro, Georgia became one trading desk, with a terminal that asks the questions I ask."
-dek: "How a few Linux machines in Waynesboro, Georgia became one trading desk, with a terminal that asks the questions I ask."
+description: "Custom Arch Linux and Hyprland on alfred and spartan, fed by Polygon market data piped from root into Market Command."
+dek: "Custom Arch Linux and Hyprland on alfred and spartan, fed by Polygon data piped from root into our own options terminal."
 topic: "STC & Builds"
 pubDate: "2026-12-28"
 ---
@@ -11,43 +11,40 @@ import StcOsTerminal from '../../components/StcOsTerminal.astro';
 <StcOsTerminal />
 
 <div class="article-plates">
-<figure class="plate-card">
-<div class="plate-card-bar"><span>FIG. 01 / SPARK</span><span>DESK SCREEN</span></div>
-<img src="/photos/spark-market-screen.jpg" alt="Bare Raspberry Pi touchscreen running live STC Market charts on Ben's desk" loading="eager" />
-<figcaption>Spark sitting under the main monitor, running live STC Market sparklines.</figcaption>
+<figure class="plate-card plate-card--wide">
+<div class="plate-card-bar"><span>FIG. 01 / HYPRLOCK</span><span>ARCH LINUX · ALFRED</span></div>
+<img src="/photos/stc-os-lockscreen.png" alt="Actual STC-OS Hyprlock lock screen on alfred with Ellie on hunter green" loading="eager" />
+<figcaption>Actual STC-OS Hyprlock screen on alfred, rendered on hunter green #1E3A2F by lock.py.</figcaption>
 </figure>
-<figure class="plate-card">
-<div class="plate-card-bar"><span>FIG. 02 / RACK</span><span>MERLIN + UNIFI</span></div>
-<img src="/photos/sysracks-merlin.jpg" alt="White Sysracks home server cabinet with UniFi switch and Merlin rack monitor" loading="eager" />
-<figcaption>The Sysracks cabinet with UniFi switching and Merlin's live rack status display.</figcaption>
+<figure class="plate-card plate-card--wide">
+<div class="plate-card-bar"><span>FIG. 02 / MARKET COMMAND</span><span>STC-MC LAUNCHER</span></div>
+<img src="/photos/market-command-splash.png" alt="Small Town Capital Market Command splash frame" loading="eager" />
+<figcaption>Market Command splash wired straight into the Hyprland launcher and tiled workspaces.</figcaption>
 </figure>
 </div>
 
 <div class="prose">
 
-## The Stack
+## Data Pipe: `root` to `alfred` and `spartan`
 
-I run STC-OS (Arch Linux + Hyprland) on three machines. Tailscale, Herdr, and Hermes tie them into STC's wider network of Windows, Mac, Linux, and Raspberry Pi machines.
+- **`root`** pulls Polygon market data via `collector.py`, keeping the API key off the desktop machines and serving read-only snapshots over Tailscale.
+- **`alfred`** and **`spartan`** run identical Arch Linux + Hyprland builds (`STC-OS`), synced in lockstep by `stc-sys-sync`, `stc-apps-sync`, and `apps-common.txt`.
 
-- `alfred` runs operations and my trading desk.
-- `spartan` is my daily driver and hosts Forgejo and Docker.
-- `camino` handles DNS with AdGuard.
+## The Arch Linux + Hyprland Build
+
+| Layer | What we built on `alfred` |
+| --- | --- |
+| Market submap (`stc-market-keys.conf`) | Hit `Super+Shift+M`, then one letter: `T` TODAY, `W` WATCH, `C` @CHAIN, `G` @CHART, `P` @PAYOFF, `B` BOOK, `R` ROLLS, `O` BLOTTER, `D` DECK POSITION, `M` DECK MARKET. |
+| Panel sweep & recall (`stc-finance-shortcuts.conf`) | `Super+Shift+Backspace` closes every finance panel across all workspaces and remembers their exact layout; `Super+Ctrl+Shift+Backspace` brings them all back. |
+| Terminal & desk guards | `Super+W` (`stc-close`) asks before killing a live running terminal; `stc-market-awake.service` blocks sleep and lid suspend during NY market hours (`08:45-16:50 ET`). |
+| One-command shell | `stc-theme`, `stc-background`, `stc-app`, and `stc-module` re-skin Hyprland, Waybar, Ghostty, and Chromium together across 32 installed themes. |
 
 ## Market Command (`stc-mc`)
 
 | View | Commands |
 | --- | --- |
-| Options | `ODDS / SKEW / TERM / HIVG / LEAPS / SHORTS / OSA / CVX / SIZE` |
-| Equities | `BQ / FA / RV / TODAY / BREADTH` |
-
-For each expiry, Market Command uses that expiry's put and call quotes to infer the underlying price from put-call parity.
-
-## The Trading Desk
-
-`DECK OPTIONS` opens a saved layout of live Hyprland windows. At 6:50 AM every weekday, `BRIEF` writes my morning brief.
-
-## One Command Shell
-
-I use `stc-background`, `stc-app`, and `stc-module` on all three machines. Pick any of 32 themes with `stc-theme` and Hyprland, Waybar, Ghostty, and Chromium change together.
+| Options & vol | `ODDS / SKEW / TERM / HIVG / COAT / POAT / OV / OSA / LEAPS / SHORTS / CVX / SIZE` |
+| Equities & macro | `BQ / EQS / MOST / WL / COMP / BETA / CORR / FA / DES / RV / WEI / TODAY / BREADTH` |
+| Pricing & decks | Put-call parity per expiry so after-hours prints and dividends do not distort IV; `LOAD` links `@` windows; `DECK` tiles saved layouts; `BRIEF` writes at 6:50 AM weekdays. |
 
 </div>
