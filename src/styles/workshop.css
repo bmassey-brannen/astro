@@ -767,7 +767,8 @@ footer {display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:36px;border-top:1px
 .prose pre {padding:16px}
 .prose table {width:100%;font:16px/1.5 var(--sans);border-collapse:collapse;text-align:left}
 .prose caption {text-align:left;font-weight:600;padding-bottom:12px}
-.prose :is(td,th) {border-top:1px solid var(--rule-light);padding:10px 10px 10px 0}
+.prose :is(td,th) {border-top:1px solid var(--rule-light);padding:10px 14px 10px 0;vertical-align:top}
+.prose :is(td,th):first-child {min-width:128px;white-space:normal;overflow-wrap:normal;word-break:normal;font-weight:600}
 iframe {width:100%;height:clamp(580px,80vh,900px);border:1px solid var(--ink)}
 .os-frame,.hypr-win {min-width:0;overflow-wrap:anywhere}
 .hypr-cmd {white-space:pre-wrap}
