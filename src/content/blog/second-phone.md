@@ -16,4 +16,6 @@ The part I thought would be hard was texting. If I leave my iPhone in another ro
 
 It's only been a few days, so I can't tell you it changed my life. I did have a rough start. An update hit overnight and the phone's eSIM stopped working, so a replacement is on the way.
 
+![Pixel 11 tethered to Spartan showing live STC Fleet alerts](/photos/spartan-pocket-tether.jpg)
+
 But I already like picking up a phone that doesn't want anything from me.
