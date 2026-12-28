@@ -841,3 +841,31 @@ iframe {width:100%;height:clamp(580px,80vh,900px);border:1px solid var(--ink)}
  .hypr-cmd {font-size:clamp(9px,3.2vw,12px)}
 }
 .hero-prose a[href="/blog/stc-os-arch-hyprland/"] {white-space:nowrap}
+
+.build-specs {
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  border-block:1px solid var(--rule-heavy);
+  font:400 16px/1.35 var(--sans);
+}
+.build-specs > div {padding:14px 8px;text-align:center}
+.build-specs > div + div {border-left:1px solid var(--rule-light)}
+.build-specs strong {display:block;margin-bottom:4px}
+@media(max-width:480px){
+  .build-specs > div {padding:10px 3px;font-size:14px}
+}
+
+/* Keep Market Command in view when the terminal panes stack. */
+@media(max-width:1120px){
+  .hypr-win.is-focus {order:-1}
+}
+@media(max-width:480px){
+  .reader:has(.os-frame) header {margin:18px 0 14px}
+  .reader:has(.os-frame) h1 {margin-bottom:12px}
+  .reader:has(.os-frame) .dek {margin:0}
+  .os-frame {margin-top:14px}
+  .os-theme-bar {padding:10px}
+  .os-theme-btn {padding-inline:7px}
+  .hypr-screen {display:flex;flex-direction:column}
+  .hypr-bar {order:1;margin:10px 0 0}
+}
