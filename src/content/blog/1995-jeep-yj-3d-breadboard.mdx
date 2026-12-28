@@ -1,0 +1,62 @@
+---
+title: "A 3D Breadboard for My 1995 Jeep, So I Don't Fry It"
+description: "An ESP32 sensor bench, the real service manual, and a wiring guide I can spin around on a tablet in the garage."
+dek: "An ESP32 sensor bench, the real service manual, and a wiring guide I can spin around on a tablet in the garage."
+topic: "STC & Builds"
+pubDate: "2026-12-28"
+---
+
+<div class="prose">
+
+I own a 1995 Jeep Wrangler YJ. That's the one with the square headlights, which some Jeep people have feelings about. I like them. I also like that the wiring is simple, because I wanted to do something a little nerdy with it: read live telemetry from the vehicle using an ESP32.
+
+The catch is that the harness is 30 years old. Guessing at wires is a bad plan on any vehicle, and a worse one on a harness that age. So before connecting anything, I set myself a rule: know exactly where every wire goes.
+
+## Start with the real book
+
+I worked from the actual 1995 Jeep Wrangler YJ Service Manual and the Powertrain Diagnostic Procedures. Those are the documents written for this vehicle, in this year.
+
+Then I photographed the real DLC, which is the diagnostic connector on my Jeep. A diagram tells you what should be there. A photo tells you what is there. I wanted both in front of me.
+
+## Why a flat diagram wasn't enough
+
+The electronics start out on a sensor bench, on a breadboard. If you've never used one, a breadboard is a plastic block full of tiny holes, and being off by one hole means your circuit is a different circuit.
+
+Flat wiring diagrams are good at showing what connects to what. They're less helpful when you're leaning over a board trying to work out which hole is column 24. I wanted to see the board the way it sits on the bench, and turn it around when a wire was in the way.
+
+## So I built the board in 3D
+
+The result is a single page called `breadboard-3d.html`, built with Three.js. It's an interactive model of the exact breadboard layout. You can spin it and zoom in, and I can do that on a tablet in the garage with the real parts next to it.
+
+It walks through 9 clickable steps. Each step is a check, and pink pins mark the exact holes for that step.
+
+Step 7 is a good example. That's the DROK temperature probe on its adapter board, and the pins show three spots:
+
+- **c24**
+- **the + rail**
+- **the - rail at column 27**
+
+There's nothing to interpret. Find the pink pins, match the holes, check it, and move to the next step.
+
+## Take it for a spin
+
+The live 3D breadboard is embedded right in this article. Drag it around, zoom in, and click through the steps. It's the same layout I use, and you don't need to own a Jeep to poke at it.
+
+</div>
+
+<iframe title="Interactive 3D Jeep YJ breadboard" src="/jeep/breadboard-3d.html" allowfullscreen></iframe>
+<div class="prose">
+
+[Open the full 3D bench ↗](/jeep/breadboard-3d.html) · [Use the 2D diagram →](/jeep/breadboard.html)
+
+## What I'd pass along
+
+- **Get the manual for your exact year.** The right document beats a confident stranger on a forum.
+- **Photograph the real connector.** Compare it to the book before you touch it.
+- **Name the exact hole.** "Connect it to power" is a suggestion. "The - rail at column 27" is an instruction.
+- **Break the job into checks.** Nine small steps are easier to trust than one big tangle of wires.
+- **Put the guide where the work is.** For me that's a tablet in the garage.
+
+The Jeep made it 30 years without my help. I'd like to keep it that way.
+
+</div>

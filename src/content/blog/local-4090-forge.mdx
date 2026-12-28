@@ -1,0 +1,65 @@
+---
+title: "1,188 Web Pages Overnight on One RTX 4090"
+description: "The sequel to my Dec. 20 post: what six hours of local design grading taught me about VRAM, thinking mode, and clear instructions."
+dek: "The sequel to my Dec. 20 post: what six hours of local design grading taught me about VRAM, thinking mode, and clear instructions."
+topic: "STC & Builds"
+pubDate: "2026-12-28"
+---
+
+<div class="prose">
+
+<figure class="plate-card" style="max-width:520px;margin:0 0 24px"><div class="plate-card-bar"><span>FIG. 01 / HARDWARE</span><span>GHOST 4090 + SPARTAN</span></div><img src="/photos/ghost-spartan-rigs.jpg" alt="Ghost RTX 4090 desktop tower beside Spartan mini-ITX server" loading="eager" /><figcaption>Ghost (RTX 4090, 24 GB VRAM) next to Spartan in my Waynesboro office.</figcaption></figure>
+
+On Dec. 20 I wrote a post called "Can a $0 Local AI Model Match Frontier Cloud Models at Real Web Design?" This is the sequel, with a lot more pages in the pile.
+
+The machine is Ghost, my desktop with an RTX 4090 and 24 GB of VRAM. The software is something I built called the Designer Forge, which grades web pages automatically. I let it run overnight for 6 hours. It graded 1,188 HTML pages at $0.00 in marginal API cost.
+
+To be fair about that number: it means I paid no API bill for the run. The power company still gets theirs.
+
+## Finding 1: three streams is one too many
+
+My instinct was that more models working at once would mean more pages. On a 24 GB card, that stops being true quickly.
+
+Three concurrent 30B streams stalled the card. They ended up fighting each other for VRAM, and the work bogged down. Capping it at 2 streams kept throughput high.
+
+It's like putting three cooks in a two-cook kitchen. You've added a cook and lost dinner.
+
+## Finding 2: the winner was a stock model with thinking turned off
+
+The standout was `gemma4:26b`, called through `/api/chat` with `think: false`. Here's how it did:
+
+- **Average score:** 92.4 out of 100
+- **Peak score:** 100 out of 100
+- **Gold SFT pairs scoring 85 or better:** 563 of 573
+- **Speed:** 220.8 tokens per second
+
+An earlier fine-tune averaged 36.6 out of 100.
+
+That gap got my attention. A fine-tune sounds like it ought to win, since it's been trained for the job. This one didn't come close. The better result came from a good base model and the right setting on the right endpoint.
+
+Gold SFT pairs, if that's new to you, are the high-scoring examples worth keeping as training data. So the run left me with something useful besides a scoreboard.
+
+<table><caption>Overnight run / Gemma 4 26B on one RTX 4090</caption><tbody><tr><th scope="row">All pages graded overnight</th><td>1,188</td></tr>
+<tr><th scope="row">Gemma sample</th><td>573</td></tr><tr><th scope="row">Mean score</th><td>92.4 / 100</td></tr><tr><th scope="row">Peak score</th><td>100 / 100</td></tr><tr><th scope="row">Scored at least 85</th><td>563 of 573</td></tr><tr><th scope="row">Generation speed</th><td>220.8 tokens/s</td></tr><tr><th scope="row">Earlier fine-tune mean</th><td>36.6 / 100</td></tr></tbody></table>
+
+## Finding 3: clear rules beat asking again
+
+The tempting way to improve a page is to loop: tell the model to make it better, then tell it again. I'd call that blind prompt-looping, and it lost every time.
+
+What won was two things working together:
+
+- **A structured design contract.** Spell out what the page has to do before the model writes any of it.
+- **Deterministic visual checks.** Test the result with checks that give the same answer every time.
+
+"Make it nicer" gives a model nothing to aim at. A contract does, and a check tells you whether it got there. That's true of most people I've worked with, too.
+
+## What to take from it
+
+- On a 24 GB card with 30B-class models, start with 2 streams.
+- Try `think: false` and measure it before assuming more thinking means better pages.
+- Benchmark the stock model before you fall in love with your fine-tune.
+- Write the contract first, then check against it.
+
+One caveat: these scores come from my own grader, on my own pages, on my own card. They tell me what works on Ghost. If you have a 4090 of your own, run your own pages through and see what you get. The API bill is hard to argue with.
+
+</div>

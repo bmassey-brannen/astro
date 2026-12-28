@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeep Bench 3D</title>
+<style>
+:root{--bg:#14171a;--card:#1d2126;--ink:#ebe8e2;--mute:#9aa1a9;--line:#323840;--acc:#5fbf87;--warn:#f08a5d;--tgt:#ff3d9a;--chk:#6fb7ff}
+:root[data-theme="light"]{--bg:#ffffff;--card:#fff;--ink:#1d1f22;--mute:#5d636b;--line:#d9d5cc;--acc:#2f7a50;--warn:#a8431f;--tgt:#e0157a;--chk:#1f6fc0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171a;--card:#1d2126;--ink:#ebe8e2;--mute:#9aa1a9;--line:#323840}}
+:root[data-theme="dark"]{--bg:#14171a;--card:#1d2126;--ink:#ebe8e2;--mute:#9aa1a9;--line:#323840}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:12px 16px 4px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline}
+h1{font-size:24px;margin:0}.sub{color:var(--mute);font-size:14px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;padding:6px 16px 10px}
+.pills button{min-width:52px;height:52px;border-radius:0;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 19px system-ui;cursor:pointer;padding:0 14px}
+.pills button.on{background:var(--acc);color:#0d1a12;border-color:var(--acc)}
+.pills button.later{opacity:.75;border-style:dashed}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:12px;padding:0 16px 16px}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}}
+.stage{position:relative;height:calc(100vh - 150px);min-height:420px;border-radius:0;overflow:hidden;border:1px solid var(--line);background:#2a2e33;touch-action:none}
+.stage canvas{display:block;width:100%;height:100%}
+#tags{position:absolute;inset:0;pointer-events:none}
+.tag{position:absolute;transform:translate(-50%,-100%);background:var(--tgt);color:#fff;font:800 14px system-ui;padding:4px 10px;border-radius:0;white-space:nowrap;box-shadow:none}
+.tag::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-6px;border:6px solid transparent;border-top-color:var(--tgt);border-bottom:0}
+.hint{position:absolute;left:10px;bottom:8px;color:#cfd3d8;font-size:13px;background:#0008;padding:4px 10px;border-radius:0;pointer-events:none}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:#cfd3d8;font-size:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:0;padding:14px 16px;display:flex;flex-direction:column;max-height:calc(100vh - 150px);overflow:auto}
+.panel h2{margin:0;font-size:22px}.kit{color:var(--mute);font-size:14px;margin:4px 0 8px}
+.do{list-style:none;padding:0;margin:4px 0}
+.do li{display:flex;gap:12px;padding:10px 4px;border-top:1px solid var(--line);cursor:pointer;align-items:flex-start}
+.do li .n{flex:none;width:34px;height:34px;border-radius:0;border:2px solid var(--acc);display:grid;place-items:center;font-weight:800;color:var(--acc)}
+.do li.ok .n{background:var(--acc);color:#0d1a12}.do li.ok span.t{opacity:.55;text-decoration:line-through}
+.box{border-radius:0;padding:8px 12px;margin:8px 0;font-size:16px}
+.chk{background:color-mix(in srgb,var(--chk) 14%,transparent);border-left:4px solid var(--chk)}
+.wrn{background:color-mix(in srgb,var(--warn) 14%,transparent);border-left:4px solid var(--warn)}
+.nav{display:flex;gap:10px;margin-top:auto;padding-top:10px}
+.nav button{flex:1;height:58px;border-radius:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:800 19px system-ui;cursor:pointer}
+.nav button.next{background:var(--acc);color:#0d1a12;border-color:var(--acc)}
+a{color:var(--chk)}
+</style>
+</head>
+<body>
+<header><h1>Jeep bench · 3D</h1><span class="sub">one finger = spin · two fingers = zoom/move · double-tap = re-centre · pink = the exact hole · <a href="breadboard.html">flat version</a></span></header>
+<div class="pills" id="pills"></div>
+<div class="wrap">
+ <div class="stage" id="stage"><div class="load" id="load">Loading 3D model…</div><svg id="leaders" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></svg><div id="tags"></div><div class="hint" id="hint">drag to spin</div></div>
+ <div class="panel" id="panel"></div>
+</div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+// ---------------- steps (text) ----------------
+const STEPS = [
+ { t: 'Power rails', k: 'ESP32 → bottom rails · 2 female-to-male jumpers',
+   do: ['ESP32 lies in front of the breadboard, <b>pins pointing up</b>, USB on the left.',
+        'Red jumper: socket on <b>3V3</b> → pin into the <b>+ rail</b> (red line), column 2.',
+        'Black jumper: socket on <b>GND</b> (end of the far row) → pin into the <b>− rail</b> (blue line), column 1.'],
+   chk: 'Meter on beep: red rail to blue rail = <b>no beep</b>.' },
+ { t: 'Battery divider', k: '100k (brown-black-black-orange-brown) · 20k (red-black-black-red-brown) · 1N5819',
+   do: ['<b>100k</b>: legs in <b>c3</b> and <b>c8</b>.',
+        '<b>20k</b>: one leg in <b>a8</b>, the other into the <b>− rail</b>, column 8.',
+        '<b>1N5819</b>: plain end in <b>b8</b>, <b>band end in the + rail</b>, column 11.'],
+   wrn: 'The 20k goes in the <b>− rail</b>, the diode band in the <b>+ rail</b>.' },
+ { t: 'Bench supply', k: 'NICE-POWER · 2 male jumpers · the clamp leads',
+   do: ['Supply <b>12.0 V</b>, limit <b>0.10 A</b>, <b>OUTPUT off</b>.',
+        'Jumper standing in <b>a3</b> → <b>red clamp</b> on it.',
+        'Jumper standing in the <b>− rail</b>, column 3 → <b>black clamp</b> on it.'],
+   wrn: 'Red clamp never on the ESP32 or its 3V3 wire: that is 12 V into the ESP32.' },
+ { t: '2.0 V check', k: 'meter on V⎓ · USB unplugged · already done Nov 20',
+   do: ['Lift the <b>1N5819 band leg</b> out of the + rail (test only).',
+        'OUTPUT on.', 'Black probe on the − rail, red probe on <b>c8</b>.', 'OUTPUT off, band leg back in the + rail, column 11.'],
+   chk: '<b>1.9 – 2.1 V</b> = good.' },
+ { t: 'P34 → d8', k: '1 female-to-male jumper',
+   do: ['Socket on <b>P34</b> (near row, 5th from the 3V3 end).', 'Pin into <b>d8</b>.'] },
+ { t: 'Oil-pressure knob', k: 'optional · joystick module · 3 jumpers', later: true,
+   do: ['Joystick <b>+5V</b> pin → <b>+ rail</b>, column 15 (the rail is 3.3 V: correct).',
+        'Joystick <b>GND</b> → <b>− rail</b>, column 16.',
+        'Joystick <b>VRx</b> → ESP32 <b>P35</b> (female-to-female).', 'VRy and SW: nothing.'],
+   chk: 'Then Claude switches the knob on in the firmware and reflashes (1 min).' },
+ { t: 'Temperature probe', k: 'DROK probe on its adapter board · 3 female-to-male jumpers', later: true,
+   do: ['Probe wires into the adapter\'s <b>screw terminal</b>: match the letters printed on the board.',
+        'Adapter <b>VCC → + rail</b>, column 27.', 'Adapter <b>GND → − rail</b>, column 27.', 'Adapter <b>DAT → c24</b>.'],
+   chk: 'One probe is enough today. Probe 2 later: same, column 28 and <b>d24</b>. No 4.7k: it\'s on the adapter.' },
+ { t: 'Probe → P4', k: '1 female-to-male jumper', later: true,
+   do: ['Socket on <b>P4</b> (far row, 7th from the USB end).', 'Pin into <b>b24</b>.'],
+   chk: 'Say "look" before power. Then USB in, supply on: hold the probe tip, the number climbs.' },
+ { t: 'USB in', k: 'last · Surface',
+   do: ['Everything checked, supply OUTPUT off.', 'USB from the ESP32 to the Surface.', 'Supply OUTPUT on: Jeep OS shows the readings.'] },
+];
+
+// ---------------- UI ----------------
+let cur = 7;
+let ticks = {}; try { ticks = JSON.parse(localStorage.getItem('bb3dTicks') || '{}'); } catch (e) {}
+const saveTicks = () => { try { localStorage.setItem('bb3dTicks', JSON.stringify(ticks)); } catch (e) {} };
+const pills = document.getElementById('pills'), panel = document.getElementById('panel');
+STEPS.forEach((s, i) => { const b = document.createElement('button'); b.textContent = i + 1; if (s.later) b.classList.add('later'); b.onclick = () => show(i + 1); pills.appendChild(b); });
+{ const b = document.createElement('button'); b.textContent = 'all'; b.onclick = () => show(0); pills.appendChild(b); }
+function renderPanel() {
+  [...pills.children].forEach((b, i) => b.classList.toggle('on', (i + 1) % (STEPS.length + 1) === cur));
+  if (cur === 0) { panel.innerHTML = '<h2>Everything</h2><p class="kit">All steps at once. Tap a number above to see one step and its exact holes.</p>' + navHtml(); bindNav(); return; }
+  const s = STEPS[cur - 1];
+  panel.innerHTML = `<h2>Step ${cur}: ${s.t}</h2><div class="kit">${s.k}</div><ul class="do">${s.do.map((d, j) =>
+    `<li data-j="${j}" class="${ticks[cur + '.' + j] ? 'ok' : ''}"><span class="n">${j + 1}</span><span class="t">${d}</span></li>`).join('')}</ul>` +
+    (s.chk ? `<div class="box chk">${s.chk}</div>` : '') + (s.wrn ? `<div class="box wrn">${s.wrn}</div>` : '') + navHtml();
+  panel.querySelectorAll('.do li').forEach(li => li.onclick = () => { const k = cur + '.' + li.dataset.j; ticks[k] = !ticks[k]; saveTicks(); li.classList.toggle('ok', ticks[k]); });
+  bindNav();
+}
+const navHtml = () => '<div class="nav"><button class="back">◀ Back</button><button class="next">Next ▶</button></div>';
+function bindNav() {
+  panel.querySelector('.back').onclick = () => show(cur <= 1 ? 0 : cur - 1);
+  panel.querySelector('.next').onclick = () => show(cur >= STEPS.length ? 0 : cur + 1);
+}
+
+// ---------------- scene ----------------
+const stage = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+stage.insertBefore(renderer.domElement, stage.firstChild);
+document.getElementById('load').remove();
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x2a2e33);
+const camera = new THREE.PerspectiveCamera(38, 1, 1, 3000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.09;
+controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
+controls.maxPolarAngle = Math.PI * 0.47; controls.minDistance = 25; controls.maxDistance = 700;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x3a3530, 1.25));
+const sun = new THREE.DirectionalLight(0xffffff, 2.3);
+sun.position.set(70, 190, 120); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -170, right: 170, top: 170, bottom: -170, near: 10, far: 500 }); sun.shadow.bias = -0.0004;
+scene.add(sun);
+const fill = new THREE.DirectionalLight(0xbfd4ff, 0.5); fill.position.set(-120, 80, -60); scene.add(fill);
+
+// desk mat
+{ const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d');
+  x.fillStyle = '#3b4a44'; x.fillRect(0, 0, 512, 512); x.strokeStyle = '#4b5d56'; x.lineWidth = 2;
+  for (let i = 0; i <= 512; i += 64) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, 512); x.stroke(); x.beginPath(); x.moveTo(0, i); x.lineTo(512, i); x.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(8, 8); t.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(1000, 1000), new THREE.MeshStandardMaterial({ map: t, roughness: .95 }));
+  m.rotation.x = -Math.PI / 2; m.receiveShadow = true; scene.add(m); }
+
+// ---------------- helpers ----------------
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const groups = {}; const stepMats = {};
+function G(step) { if (!groups[step]) { groups[step] = new THREE.Group(); groups[step].userData.step = step; scene.add(groups[step]); } return groups[step]; }
+function mat(color, step, o = {}) {
+  const m = new THREE.MeshStandardMaterial(Object.assign({ color, roughness: .55, metalness: 0 }, o));
+  if (step) (stepMats[step] = stepMats[step] || []).push(m);
+  return m;
+}
+function add(parent, geo, m, pos, cast = true) { const o = new THREE.Mesh(geo, m); if (pos) o.position.copy(pos); o.castShadow = cast; o.receiveShadow = true; parent.add(o); return o; }
+function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t; }
+function tube(parent, pts, r, m, closed = false) {
+  const curve = new THREE.CatmullRomCurve3(pts, closed, 'centripetal');
+  return add(parent, new THREE.TubeGeometry(curve, Math.max(24, pts.length * 16), r, 10, false), m);
+}
+function cyl(parent, a, b, r, m, seg = 16) { // cylinder between points
+  const d = b.clone().sub(a), len = d.length();
+  const o = add(parent, new THREE.CylinderGeometry(r, r, len, seg), m);
+  o.position.copy(a).addScaledVector(d, .5); o.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); return o;
+}
+
+// ---------------- breadboard ----------------
+const K = 2.54 / 22, BB_TOP = 9;
+const rowsY = { 'J+': 70, 'J-': 92, j: 132, i: 154, h: 176, g: 198, f: 220, e: 262, d: 284, c: 306, b: 328, a: 350, 'A-': 390, 'A+': 412 };
+const hx = c => (c - 15.5) * 2.54, hz = r => (rowsY[r] - 241) * K;
+const hole = (c, r) => V(hx(c), BB_TOP, hz(r));
+const BX0 = -47, BX1 = 41.5, BZ0 = -22.6, BZ1 = 22.9, PPM = 24;
+{
+  const W = BX1 - BX0, D = BZ1 - BZ0;
+  const top = canvasTex(Math.round(W * PPM), Math.round(D * PPM), (x, w, h) => {
+    const C = (X, Z) => [(X - BX0) * PPM, (Z - BZ0) * PPM];
+    x.fillStyle = '#efebe3'; x.fillRect(0, 0, w, h);
+    // centre channel
+    const [, gz0] = C(0, -1.0), [, gz1] = C(0, 1.0); x.fillStyle = '#c9c2b4'; x.fillRect(0, gz0, w, gz1 - gz0);
+    x.fillStyle = '#b5ad9e'; x.fillRect(0, (gz0 + gz1) / 2 - 3, w, 6);
+    // rail stripes
+    [['J+', '#d0302a', -11], ['J-', '#2f62c9', 11], ['A-', '#2f62c9', -11], ['A+', '#d0302a', 11]].forEach(([r, col, d]) => {
+      const z = (rowsY[r] + d - 241) * K; const [x0, y0] = C(hx(1) - 2.2, z), [x1] = C(hx(30) + 2.2, z);
+      x.fillStyle = col; x.fillRect(x0, y0 - 5, x1 - x0, 10);
+    });
+    const holeAt = (c, r) => { const [px, py] = C(hx(c), hz(r)), s = 1.05 * PPM;
+      x.fillStyle = '#d9d3c6'; x.fillRect(px - s / 2 - 4, py - s / 2 - 4, s + 8, s + 8);
+      x.fillStyle = '#1e1e1e'; x.fillRect(px - s / 2, py - s / 2, s, s); };
+    for (let c = 1; c <= 30; c++) {
+      for (const r of 'abcdefghij') holeAt(c, r);
+      for (const r of ['J+', 'J-', 'A+', 'A-']) if (c % 6) holeAt(c, r);
+    }
+    x.fillStyle = '#6d675c'; x.font = `700 ${1.45 * PPM}px system-ui`; x.textAlign = 'center'; x.textBaseline = 'middle';
+    for (let c = 1; c <= 30; c++) { if (c === 1 || c % 5 === 0 || [3, 8, 11, 24, 27].includes(c)) { x.fillText(c, ...C(hx(c), (120 - 241) * K)); x.fillText(c, ...C(hx(c), (372 - 241) * K)); } }
+    for (const r of 'abcdefghij') x.fillText(r, ...C(hx(1) - 3.2, hz(r)));
+    x.font = `900 ${2.4 * PPM}px system-ui`;
+    [['J+', '+', '#d0302a'], ['J-', '−', '#2f62c9'], ['A-', '−', '#2f62c9'], ['A+', '+', '#d0302a']].forEach(([r, t, col]) => { x.fillStyle = col; x.fillText(t, ...C(hx(1) - 4.6, hz(r))); });
+  });
+  const side = new THREE.MeshStandardMaterial({ color: 0xe6e1d6, roughness: .6 });
+  const topM = new THREE.MeshStandardMaterial({ map: top, roughness: .6 });
+  const bb = new THREE.Mesh(new THREE.BoxGeometry(W, BB_TOP, D), [side, side, topM, side, side, side]);
+  bb.position.set((BX0 + BX1) / 2, BB_TOP / 2, (BZ0 + BZ1) / 2); bb.castShadow = bb.receiveShadow = true; scene.add(bb);
+}
+
+// ---------------- ESP32 (NodeMCU ESP-32S, pins up, USB left) ----------------
+const TOP = ['CLK', 'SD0', 'SD1', 'P15', 'P2', 'P0', 'P4', 'P16', 'P17', 'P5', 'P18', 'P19', 'GND', 'P21', 'RX', 'TX', 'P22', 'P23', 'GND'];
+const BOT = ['5V', 'CMD', 'SD3', 'SD2', 'P13', 'GND', 'P12', 'P14', 'P27', 'P26', 'P25', 'P33', 'P32', 'P35', 'P34', 'VN', 'VP', 'EN', '3V3'];
+const EX0 = hx(1) + 3, EZT = 37, EZB = 37 + 22.86, PCB_Y = 3, PIN_TOP = 14;
+const espPin = (row, i) => V(EX0 + i * 2.54, PIN_TOP, row === 'T' ? EZT : EZB);
+{
+  const ex0 = EX0 - 10, ex1 = EX0 + 18 * 2.54 + 4, ez0 = EZT - 4, ez1 = EZB + 4, W = ex1 - ex0, D = ez1 - ez0, P = 22;
+  const tex = canvasTex(Math.round(W * P), Math.round(D * P), (x, w, h) => {
+    const C = (X, Z) => [(X - ex0) * P, (Z - ez0) * P];
+    x.fillStyle = '#16181b'; x.fillRect(0, 0, w, h);
+    x.strokeStyle = '#2a2e33'; x.lineWidth = 3; for (let i = 0; i < 12; i++) { x.beginPath(); x.moveTo(w * .25 + i * 30, h * .3); x.lineTo(w * .3 + i * 34, h * .7); x.stroke(); }
+    x.fillStyle = '#f2f2f2'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `800 ${1.45 * P}px system-ui`;
+    TOP.forEach((n, i) => { x.save(); const [px, py] = C(EX0 + i * 2.54, EZT + 4.2); x.translate(px, py); x.rotate(-Math.PI / 2); x.fillText(n, 0, 0); x.restore(); });
+    BOT.forEach((n, i) => { x.save(); const [px, py] = C(EX0 + i * 2.54, EZB - 4.2); x.translate(px, py); x.rotate(-Math.PI / 2); x.fillText(n, 0, 0); x.restore(); });
+    x.font = `700 ${2.2 * P}px system-ui`; x.fillStyle = '#cfd3d8'; x.fillText('NodeMCU ESP-32S · back side', ...C((ex0 + ex1) / 2 + 2, (EZT + EZB) / 2));
+  });
+  const side = new THREE.MeshStandardMaterial({ color: 0x0f1012, roughness: .5 });
+  const pcb = new THREE.Mesh(new THREE.BoxGeometry(W, 1.6, D), [side, side, new THREE.MeshStandardMaterial({ map: tex, roughness: .45 }), side, side, side]);
+  pcb.position.set((ex0 + ex1) / 2, PCB_Y + .8, (ez0 + ez1) / 2); pcb.castShadow = pcb.receiveShadow = true; scene.add(pcb);
+  // feet (parts underneath)
+  add(scene, new THREE.BoxGeometry(W - 8, PCB_Y, D - 10), new THREE.MeshStandardMaterial({ color: 0x8a8f96, metalness: .6, roughness: .35 }), V((ex0 + ex1) / 2 + 3, PCB_Y / 2, (ez0 + ez1) / 2));
+  // USB-C
+  add(scene, new THREE.BoxGeometry(7.5, 3.2, 9), new THREE.MeshStandardMaterial({ color: 0xb9bec5, metalness: .9, roughness: .25 }), V(ex0 + 2.5, PCB_Y - 1.4, (ez0 + ez1) / 2));
+  // headers + pins
+  const hdr = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: .7 }), gold = new THREE.MeshStandardMaterial({ color: 0xd8b25a, metalness: 1, roughness: .3 });
+  for (const z of [EZT, EZB]) {
+    add(scene, new THREE.BoxGeometry(19 * 2.54, 2.5, 2.54), hdr, V(EX0 + 9 * 2.54, PCB_Y + 1.6 + 1.25, z));
+    for (let i = 0; i < 19; i++) add(scene, new THREE.BoxGeometry(.64, PIN_TOP - PCB_Y - 1.6, .64), gold, V(EX0 + i * 2.54, (PIN_TOP + PCB_Y + 1.6) / 2, z), false);
+  }
+}
+
+// ---------------- jumpers ----------------
+const housingM = new THREE.MeshStandardMaterial({ color: 0x151515, roughness: .6 }), pinM = new THREE.MeshStandardMaterial({ color: 0xc9cdd2, metalness: 1, roughness: .25 });
+// end: {p, kind:'male'|'female'} ; male: p = hole (top surface), female: p = pin tip
+function endTop(parent, e) {
+  if (e.kind === 'male') {
+    cyl(parent, e.p.clone().add(V(0, -3, 0)), e.p.clone().add(V(0, 1.5, 0)), .32, pinM, 8);
+    add(parent, new THREE.BoxGeometry(2.4, 12, 2.4), housingM, e.p.clone().add(V(0, 7.5, 0)));
+    return e.p.clone().add(V(0, 13.5, 0));
+  }
+  add(parent, new THREE.BoxGeometry(2.6, 13, 2.6), housingM, e.p.clone().add(V(0, 0.5, 0)));
+  return e.p.clone().add(V(0, 7, 0));
+}
+function jumper(step, a, b, color, lift = 0) {
+  const g = G(step), m = mat(color, step, { roughness: .45 });
+  const A = endTop(g, a), B = endTop(g, b), d = A.distanceTo(B);
+  const mid = A.clone().add(B).multiplyScalar(.5); mid.y = Math.max(A.y, B.y) + 5 + d * .16 + lift;
+  tube(g, [A, A.clone().add(V(0, 4, 0)), mid, B.clone().add(V(0, 4, 0)), B], .85, m);
+}
+const male = (c, r) => ({ p: hole(c, r), kind: 'male' });
+const fem = p => ({ p, kind: 'female' });
+
+// ---------------- components ----------------
+function axial(step, a, b, { len, r, body, bands = [], hideOn }) {
+  const g = new THREE.Group(); G(step).add(g); if (hideOn) g.userData.hideOn = hideOn;
+  const leg = mat(0xcfd3d8, 0, { metalness: 1, roughness: .3 }), bm = mat(body, step, { roughness: .35 });
+  const d = b.clone().sub(a); d.y = 0; const dist = d.length(); const dir = d.clone().normalize();
+  const H = 3.2;
+  const c = a.clone().add(b).multiplyScalar(.5); c.y = BB_TOP + H;
+  const e1 = c.clone().addScaledVector(dir, -len / 2 - .2), e2 = c.clone().addScaledVector(dir, len / 2 + .2);
+  tube(g, [a.clone().add(V(0, -2, 0)), a.clone().add(V(0, H - .6, 0)), e1], .3, leg);
+  tube(g, [b.clone().add(V(0, -2, 0)), b.clone().add(V(0, H - .6, 0)), e2], .3, leg);
+  const q = new THREE.Quaternion().setFromUnitVectors(V(0, 1, 0), dir);
+  const bodyM = add(g, new THREE.CapsuleGeometry(r, len - 2 * r, 6, 16), bm, c); bodyM.quaternion.copy(q);
+  bands.forEach(([col, off, w = .55]) => { const o = add(g, new THREE.CylinderGeometry(r * 1.04, r * 1.04, w, 18), mat(col, 0, { roughness: .4 }), c.clone().addScaledVector(dir, off)); o.quaternion.copy(q); });
+  return g;
+}
+function standing(step, a, b, { len, r, body, bands = [] }) { // body upright over a, leg loops over to b
+  const g = new THREE.Group(); G(step).add(g);
+  const leg = mat(0xcfd3d8, 0, { metalness: 1, roughness: .3 }), bm = mat(body, step, { roughness: .35 });
+  const c = a.clone().add(V(0, 2 + len / 2, 0)); const top = c.clone().add(V(0, len / 2 + 1, 0));
+  cyl(g, a.clone().add(V(0, -2, 0)), c, .3, leg, 8);
+  add(g, new THREE.CapsuleGeometry(r, len - 2 * r, 6, 16), bm, c);
+  bands.forEach(([col, off, w = .55]) => add(g, new THREE.CylinderGeometry(r * 1.04, r * 1.04, w, 18), mat(col, 0, { roughness: .4 }), c.clone().add(V(0, -off, 0))));
+  tube(g, [top.clone().add(V(0, -1.5, 0)), top.clone().add(V(0, 1.2, 0)), top.clone().lerp(b, .5).add(V(0, 2.5, 0)), b.clone().add(V(0, 3, 0)), b.clone().add(V(0, -2, 0))], .3, leg);
+  return g;
+}
+const BR = 0x6b3a1e, BK = 0x111111, RD = 0xcc1111, OR = 0xe67e00, GOLD = 0xc8a040;
+
+// STEP 1: rails
+jumper(1, fem(espPin('B', 18)), male(2, 'A+'), 0xd22b2b, 4);
+jumper(1, fem(espPin('T', 18)), male(1, 'A-'), 0x222222, 10);
+// STEP 2: divider
+axial(2, hole(3, 'c'), hole(8, 'c'), { len: 6.3, r: 1.15, body: 0x8fc4dc, bands: [[BR, -2.2], [BK, -1.2], [BK, -.2], [OR, .8], [BR, 2.3, .7]] });
+standing(2, hole(8, 'a'), hole(8, 'A-'), { len: 6.3, r: 1.15, body: 0x8fc4dc, bands: [[RD, -2.2], [BK, -1.2], [BK, -.2], [RD, .8], [BR, 2.3, .7]] });
+axial(2, hole(8, 'b'), hole(11, 'A+'), { len: 5, r: 1.3, body: 0x1a1a1a, bands: [[0xd8d8d8, 1.6, .8]], hideOn: 4 });
+// STEP 3: bench supply + clamps
+{
+  const g = G(3);
+  const SX = -112, SZ = -6;
+  const disp = canvasTex(600, 360, (x, w, h) => {
+    x.fillStyle = '#d9dcd8'; x.fillRect(0, 0, w, h);
+    x.fillStyle = '#111'; x.fillRect(30, 30, 260, 120); x.fillRect(310, 30, 260, 120);
+    x.fillStyle = '#ff4433'; x.font = '800 86px ui-monospace,monospace'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('12.00', 160, 92);
+    x.fillStyle = '#33dd66'; x.fillText('0.000', 440, 92);
+    x.fillStyle = '#222'; x.font = '700 28px system-ui'; x.fillText('V', 160, 176); x.fillText('A', 440, 176); x.fillText('NICE-POWER', 300, 330);
+    [[90, 250], [230, 250], [370, 250], [510, 250]].forEach(([cx, cy]) => { x.fillStyle = '#333'; x.beginPath(); x.arc(cx, cy, 34, 0, 7); x.fill(); x.fillStyle = '#777'; x.fillRect(cx - 3, cy - 30, 6, 22); });
+  });
+  const sm = mat(0x9aa0a6, 0, { roughness: .5, metalness: .3 });
+  const box = new THREE.Mesh(new THREE.BoxGeometry(60, 36, 48), [sm, sm, sm, sm, new THREE.MeshStandardMaterial({ map: disp, roughness: .5 }), sm]);
+  box.position.set(SX, 18, SZ); box.castShadow = box.receiveShadow = true; g.add(box);
+  const postR = V(SX + 22, 8, SZ + 24.5), postB = V(SX + 12, 8, SZ + 24.5);
+  [[postR, 0xd22b2b], [postB, 0x1a1a1a]].forEach(([p, c]) => { const o = add(g, new THREE.CylinderGeometry(2.6, 2.6, 5, 16), mat(c, 3), p.clone().add(V(0, 0, 2))); o.rotation.x = Math.PI / 2; });
+  // standing jumpers with clamps
+  const clamp = (c, r, col, post) => {
+    const base = hole(c, r); endTop(g, { p: base, kind: 'male' });
+    const stubTop = base.clone().add(V(0, 26, 0));
+    tube(g, [base.clone().add(V(0, 13.5, 0)), base.clone().add(V(0, 20, 0)), stubTop], .85, mat(0x2a8a3a, 3));
+    const m = mat(col, 3, { roughness: .4 });
+    const jaw1 = add(g, new THREE.BoxGeometry(22, 2.6, 6), m, stubTop.clone().add(V(-11, 1.8, 0))); jaw1.rotation.z = -.12;
+    const jaw2 = add(g, new THREE.BoxGeometry(22, 2.6, 6), m, stubTop.clone().add(V(-11, -1.8, 0))); jaw2.rotation.z = .12;
+    tube(g, [stubTop.clone().add(V(-22, 0, 0)), stubTop.clone().add(V(-34, 2, 0)), post.clone().add(V(12, 6, 14)), post.clone().add(V(0, 0, 4))], 1.5, m);
+  };
+  clamp(3, 'a', 0xd22b2b, postR);
+  clamp(3, 'A-', 0x1f1f1f, postB);
+}
+// STEP 4: meter (shown only on step 4) + lifted diode
+{
+  const g = G(4); g.userData.only = 4;
+  axial(4, hole(8, 'b'), hole(11, 'A+').add(V(0, 7, 0)), { len: 5, r: 1.3, body: 0x1a1a1a, bands: [[0xd8d8d8, 1.6, .8]] });
+  const MX = 78, MZ = -30;
+  const disp = canvasTex(400, 520, (x, w, h) => {
+    x.fillStyle = '#e8b617'; x.fillRect(0, 0, w, h); x.fillStyle = '#c9d4c2'; x.fillRect(40, 40, 320, 150);
+    x.fillStyle = '#1a1a1a'; x.font = '800 110px ui-monospace,monospace'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('2.00', 200, 118);
+    x.font = '800 40px system-ui'; x.fillText('V⎓', 300, 168); x.fillStyle = '#222'; x.beginPath(); x.arc(200, 340, 90, 0, 7); x.fill();
+  });
+  const ym = mat(0xe8b617, 0);
+  const box = new THREE.Mesh(new THREE.BoxGeometry(40, 14, 52), [ym, ym, new THREE.MeshStandardMaterial({ map: disp }), ym, ym, ym]);
+  box.position.set(MX, 7, MZ); box.castShadow = true; g.add(box);
+  const probe = (tip, away, col, to) => {
+    const m = mat(col, 4); const dir = away.clone().normalize();
+    cyl(g, tip, tip.clone().addScaledVector(dir, 11), .45, pinM, 8);
+    cyl(g, tip.clone().addScaledVector(dir, 11), tip.clone().addScaledVector(dir, 50), 2.3, m);
+    const end = tip.clone().addScaledVector(dir, 50);
+    tube(g, [end, end.clone().addScaledVector(dir, 10), end.clone().lerp(to, .5).add(V(0, 14, 0)), to], 1.2, m);
+  };
+  probe(hole(8, 'c').add(V(0, 1.5, 0)), V(.35, 1, -.55), 0xd22b2b, V(MX - 8, 14, MZ + 20));
+  probe(hole(13, 'A-').add(V(0, .5, 0)), V(.6, 1, .5), 0x1f1f1f, V(MX + 6, 14, MZ + 20));
+}
+// STEP 5: P34 → d8
+jumper(5, fem(espPin('B', 14)), male(8, 'd'), 0xe6c300, 6);
+// STEP 6: joystick
+{
+  const g = G(6); g.userData.optional = 6;
+  const JX = 6, JZ = -52, jy = 4;
+  const tex = canvasTex(520, 400, (x, w, h) => { x.fillStyle = '#16191d'; x.fillRect(0, 0, w, h); x.fillStyle = '#eee'; x.font = '700 30px system-ui'; x.textAlign = 'center';
+    ['GND', '+5V', 'VRx', 'VRy', 'SW'].forEach((n, i) => x.fillText(n, 70 + i * 95, h - 40)); });
+  const pm = mat(0x16191d, 0); const pcb = new THREE.Mesh(new THREE.BoxGeometry(34, 1.6, 26), [pm, pm, new THREE.MeshStandardMaterial({ map: tex }), pm, pm, pm]);
+  pcb.position.set(JX, jy, JZ); pcb.castShadow = true; g.add(pcb);
+  add(g, new THREE.BoxGeometry(34, jy - .8, 20), mat(0x333333, 0), V(JX, (jy - .8) / 2, JZ));
+  add(g, new THREE.BoxGeometry(16, 6, 16), mat(0x2b2b2b, 0), V(JX, jy + 3.8, JZ - 2));
+  add(g, new THREE.CylinderGeometry(1.6, 1.6, 9, 12), mat(0x222222, 0), V(JX, jy + 10, JZ - 2));
+  add(g, new THREE.CylinderGeometry(7, 7, 3.5, 24), mat(0x1c1c1c, 6, { roughness: .8 }), V(JX, jy + 15, JZ - 2));
+  const jp = i => V(JX - 12.7 + i * 6.35 * .8, jy + 8, JZ + 10.5);
+  for (let i = 0; i < 5; i++) add(g, new THREE.BoxGeometry(.64, 7, .64), pinM, V(jp(i).x, jy + 4.5, jp(i).z), false);
+  jumper(6, fem(jp(1)), male(15, 'A+'), 0xd22b2b, 6);
+  jumper(6, fem(jp(0)), male(16, 'A-'), 0x222222, 2);
+  jumper(6, fem(jp(2)), fem(espPin('B', 13)), 0x8a3ab9, 22);
+}
+// STEP 7: probe adapter(s)
+const adapterPin = {};
+[[1, 62, -6, 'c', 27], [2, 62, 15, 'd', 28]].forEach(([n, AX, AZ, row, col]) => {
+  const st = n === 1 ? 7 : 70; const g = G(st); if (n === 2) g.userData.allOnly = true; const ay = 3;
+  const tex = canvasTex(440, 300, (x, w, h) => { x.fillStyle = n === 1 ? '#1d4fa8' : '#1d4fa8'; x.fillRect(0, 0, w, h);
+    x.fillStyle = '#fff'; x.font = '800 34px system-ui'; x.textAlign = 'left'; x.textBaseline = 'middle';
+    ['VCC', 'DAT', 'GND'].forEach((t, i) => x.fillText(t, 70, 70 + i * 80)); x.font = '700 24px system-ui'; x.fillText(n === 1 ? 'probe 1' : 'probe 2 (later)', 210, 270); });
+  const pm = mat(0x1d4fa8, 0); const pcb = new THREE.Mesh(new THREE.BoxGeometry(20, 1.6, 14), [pm, pm, new THREE.MeshStandardMaterial({ map: tex }), pm, pm, pm]);
+  pcb.position.set(AX, ay, AZ); pcb.castShadow = true; g.add(pcb);
+  add(g, new THREE.BoxGeometry(20, ay - .8, 12), mat(0x333333, 0), V(AX, (ay - .8) / 2, AZ));
+  // screw terminal (green) on the outer side
+  add(g, new THREE.BoxGeometry(7, 8, 13), mat(0x2f9e4f, 7), V(AX + 6, ay + 4.8, AZ));
+  for (let i = 0; i < 3; i++) add(g, new THREE.CylinderGeometry(1.4, 1.4, 1, 12), pinM, V(AX + 6, ay + 9.2, AZ - 4.2 + i * 4.2));
+  // probe cable out to the stainless tip
+  const cm = mat(0x111111, 0, { roughness: .7 });
+  const cs = V(AX + 9.6, ay + 4, AZ), ce = V(AX + 60, 3, AZ + (n === 1 ? -14 : 18));
+  tube(g, [cs, cs.clone().add(V(8, 0, 0)), V(AX + 30, 3, AZ + (n === 1 ? -4 : 6)), ce], 1.6, cm);
+  cyl(g, ce, ce.clone().add(V(18, 0, n === 1 ? -6 : 6)), 3, mat(0xc8ccd0, 0, { metalness: 1, roughness: .2 }));
+  // header pins VCC DAT GND on the inner side
+  const pins = [0, 1, 2].map(i => V(AX - 7, ay + 9, AZ - 2.54 + i * 2.54));
+  add(g, new THREE.BoxGeometry(2.5, 2.5, 7.6), housingM, V(AX - 7, ay + 2.1, AZ));
+  pins.forEach(p => add(g, new THREE.BoxGeometry(.64, 7, .64), pinM, V(p.x, ay + 5.5, p.z), false));
+  adapterPin[n] = pins;
+  jumper(st, fem(pins[0]), male(col, 'A+'), 0xd22b2b, 2 + n * 3);
+  jumper(st, fem(pins[2]), male(col, 'A-'), 0x222222, n * 2);
+  jumper(st, fem(pins[1]), male(24, row), 0xe6c300, 4 + n * 4);
+});
+// STEP 8: P4 → b24
+jumper(8, fem(espPin('T', 6)), male(24, 'b'), 0x2aa84a, 8);
+// STEP 9: USB
+{ const g = G(9); const m = mat(0x2b2b2b, 9);
+  const s = V(EX0 - 16, 1.6, (EZT + EZB) / 2);
+  add(g, new THREE.BoxGeometry(14, 4.4, 8), m, s.clone().add(V(-2, 0, 0)));
+  tube(g, [s.clone().add(V(-9, 0, 0)), s.clone().add(V(-30, 1.5, 4)), V(-140, 1.8, 70)], 1.6, m); }
+
+// ---------------- target tags ----------------
+const TAGS = {
+  1: [['3V3', espPin('B', 18)], ['GND', espPin('T', 18)], ['+ rail, col 2', hole(2, 'A+')], ['− rail, col 1', hole(1, 'A-')]],
+  2: [['c3', hole(3, 'c')], ['c8', hole(8, 'c')], ['a8', hole(8, 'a')], ['b8', hole(8, 'b')], ['− rail, col 8', hole(8, 'A-')], ['band → + rail, col 11', hole(11, 'A+')]],
+  3: [['a3 ← red clamp', hole(3, 'a')], ['− rail ← black clamp', hole(3, 'A-')]],
+  4: [['red probe: c8', hole(8, 'c')], ['black: − rail', hole(13, 'A-')], ['band leg lifted', hole(11, 'A+')]],
+  5: [['P34', espPin('B', 14)], ['d8', hole(8, 'd')]],
+  6: [['+ rail, col 15', hole(15, 'A+')], ['− rail, col 16', hole(16, 'A-')], ['P35', espPin('B', 13)]],
+  7: [['+ rail, col 27', hole(27, 'A+')], ['− rail, col 27', hole(27, 'A-')], ['c24 ← DAT', hole(24, 'c')]],
+  8: [['P4', espPin('T', 6)], ['b24', hole(24, 'b')]],
+  9: [['USB', V(EX0 - 16, 2, (EZT + EZB) / 2)]],
+};
+const tagsEl = document.getElementById('tags'); const tagObjs = [];
+const ringGeo = new THREE.TorusGeometry(1.9, .32, 10, 32), ringMat = new THREE.MeshBasicMaterial({ color: 0xff3d9a });
+Object.entries(TAGS).forEach(([step, list]) => list.forEach(([text, p]) => {
+  const el = document.createElement('div'); el.className = 'tag'; el.textContent = text; tagsEl.appendChild(el);
+  const ring = new THREE.Mesh(ringGeo, ringMat); ring.rotation.x = Math.PI / 2; ring.position.copy(p).add(V(0, .35, 0)); scene.add(ring);
+  tagObjs.push({ step: +step, el, ring, p: p.clone(), lift: 6 + (tagObjs.filter(t => t.step === +step).length % 3) * 9 });
+}));
+const leaders = document.getElementById('leaders');
+tagObjs.forEach(t => { t.line = document.createElementNS('http://www.w3.org/2000/svg', 'line'); t.line.setAttribute('stroke', '#ff3d9a'); t.line.setAttribute('stroke-width', '2.5'); leaders.appendChild(t.line); });
+
+// ---------------- step logic ----------------
+const dirDefault = V(0, 1.45, .95).normalize();
+const FOCUS_EXTRA = { 2: [hole(3, 'c').add(V(0, 12, 0))], 4: [V(78, 7, -30)], 6: [V(6, 15, -52)], 7: [...adapterPin[1], V(70, 10, -6)], 9: [V(-60, 2, 60)] };
+let anim = null;
+function stepVisible(s) {
+  const g = groups[s]; if (!g) return false;
+  if (g.userData.only) return cur === g.userData.only;
+  if (g.userData.allOnly) return cur === 0;
+  if (g.userData.optional) return cur === 0 || cur === g.userData.optional;
+  return cur === 0 ? true : s <= cur;
+}
+function focus(instant) {
+  const box = new THREE.Box3();
+  if (cur === 0) { Object.values(groups).forEach(g => g.visible && box.expandByObject(g)); box.expandByPoint(V(BX0, 0, BZ0)); box.expandByPoint(V(BX1, 0, EZB + 6)); }
+  else { tagObjs.filter(t => t.step === cur).forEach(t => box.expandByPoint(t.p)); (FOCUS_EXTRA[cur] || []).forEach(p => box.expandByPoint(p)); }
+  if (cur === 3) { box.makeEmpty(); tagObjs.filter(t => t.step === 3).forEach(t => box.expandByPoint(t.p)); box.expandByPoint(V(-112, 18, 18)); }
+  const c = box.getCenter(V()), size = box.getSize(V()).length();
+  const dist = Math.max(85, size * 1.15 + 45);
+  const to = c.clone().addScaledVector(dirDefault, dist);
+  if (instant) { controls.target.copy(c); camera.position.copy(to); controls.update(); return; }
+  anim = { t0: performance.now(), fromT: controls.target.clone(), fromP: camera.position.clone(), toT: c, toP: to };
+}
+function show(n) {
+  cur = n; try { history.replaceState(null, '', '#' + n); } catch (e) {}
+  Object.entries(groups).forEach(([s, g]) => { g.visible = stepVisible(+s); g.traverse(o => { if (o.userData.hideOn) o.visible = cur !== o.userData.hideOn; }); });
+  tagObjs.forEach(t => { const on = t.step === cur; t.ring.visible = on; t.el.style.display = on ? '' : 'none'; t.line.style.display = on ? '' : 'none'; });
+  Object.values(stepMats).flat().forEach(m => { m.emissive.setHex(0); m.emissiveIntensity = 0; });
+  renderPanel(); focus(!renderer.info.render.frame);
+}
+renderer.domElement.addEventListener('dblclick', () => focus(false));
+controls.addEventListener('start', () => { anim = null; document.getElementById('hint').style.display = 'none'; });
+
+function resize() { const r = stage.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(stage); resize();
+
+const h0 = parseInt(location.hash.slice(1)); show(Number.isFinite(h0) && h0 >= 0 && h0 <= STEPS.length ? h0 : 7);
+const tmp = V();
+function loop(now) {
+  requestAnimationFrame(loop);
+  if (anim) { const k = Math.min(1, (now - anim.t0) / 700), e = k * k * (3 - 2 * k);
+    controls.target.lerpVectors(anim.fromT, anim.toT, e); camera.position.lerpVectors(anim.fromP, anim.toP, e); if (k >= 1) anim = null; }
+  controls.update();
+  const pulse = .5 + .5 * Math.sin(now / 260);
+  (stepMats[cur] || []).forEach(m => { m.emissive.copy(m.color); m.emissiveIntensity = .12 + .28 * pulse; });
+  const r = stage.getBoundingClientRect();
+  tagObjs.forEach(t => { if (t.step !== cur) return;
+    t.ring.scale.setScalar(1 + .35 * pulse);
+    tmp.copy(t.p).add(V(0, t.lift, 0)).project(camera);
+    if (tmp.z > 1) { t.el.style.display = 'none'; t.line.style.display = 'none'; return; } t.el.style.display = ''; t.line.style.display = '';
+    const lx = (tmp.x + 1) / 2 * r.width, ly = (1 - tmp.y) / 2 * r.height - 6;
+    t.el.style.left = lx + 'px'; t.el.style.top = ly + 'px';
+    tmp.copy(t.p).project(camera); const px = (tmp.x + 1) / 2 * r.width, py = (1 - tmp.y) / 2 * r.height;
+    t.line.setAttribute('x1', lx); t.line.setAttribute('y1', ly + 6); t.line.setAttribute('x2', px); t.line.setAttribute('y2', py); });
+  renderer.render(scene, camera);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

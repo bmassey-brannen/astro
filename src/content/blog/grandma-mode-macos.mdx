@@ -1,0 +1,58 @@
+---
+title: "Grandma Mode: Making a Mac Calm for Mimi"
+description: "Six big tiles, five Dock icons, and a way for me to fix things from Waynesboro."
+dek: "Six big tiles, five Dock icons, and a way for me to fix things from Waynesboro."
+topic: "STC & Builds"
+pubDate: "2026-12-28"
+---
+
+<div class="prose">
+
+I spent part of Christmas 2026 at my grandmother's house working on her Mac. We call her Mimi. If you're the computer person in your family, you already know how this goes.
+
+Her Mac didn't need more features. It needed fewer things on the screen. So I built something I'm calling Grandma Mode for macOS, and the goal was simple: a calm, clutter-free machine that opens to the things she uses.
+
+## Mimi Hub
+
+The main piece is an app called Mimi Hub. It's a native macOS app built on WKWebView, and it's chromeless, meaning there's no address bar, no tabs, and no toolbar to wander into.
+
+What she sees is a set of big, centered tiles:
+
+- Messages
+- FaceTime
+- Netflix
+- Safari
+- Photos
+- Nest
+
+That's the whole screen. There's zero scrolling, because anything below the fold might as well be in another county. If it matters, it's visible. If it isn't visible, she doesn't have to wonder about it.
+
+## Five icons in the Dock
+
+Next was the Dock. I locked it down to 5 essential icons.
+
+I also hid the things that are there for me: Tailscale, Terminal, Bluetooth, and Ghostty. Those are useful tools, but Mimi has no reason to look at a terminal emulator every time she wants to see pictures of her great-granddaughters.
+
+## Hidden from her, still there for me
+
+Hiding those tools from the Dock doesn't remove them. I kept permanent remote maintenance access through SSH and Tailscale, so I can look after her Mac from my house in Waynesboro.
+
+I think this is the part most people skip. Making a computer simple for someone is half the job. The other half is being able to help later without talking them through System Settings over the phone. Nobody enjoys that call, on either end.
+
+## You can have it
+
+I figured I'm not the only one with a Mimi, so I open-sourced a clean version. It has zero dependencies, it's under the MIT license, and it's here: [github.com/bmassey-brannen/grandma-mode-mac](https://github.com/bmassey-brannen/grandma-mode-mac).
+
+It comes with a single-command undo script. That was important to me. If you're going to rearrange somebody's computer, you should be able to put it back the way you found it.
+
+## If you're doing this for your own family
+
+- **Start with what they use.** For Mimi's Mac, that came out to six tiles. Yours may be a different six.
+- **Make it big and skip the scrolling.** One screen, everything on it.
+- **Hide your tools, keep your access.** The maintenance stuff can stay installed without sitting in the Dock.
+- **Tell them you have remote access.** It's their computer. They should know who can get into it and why.
+- **Have an undo.** Test it before you need it.
+
+I build a lot of things with a lot of buttons. This one was about taking buttons away, and it was a good reminder that a computer can be finished when there's less on it. Merry Christmas, Mimi.
+
+</div>

@@ -1,0 +1,19 @@
+---
+import { postLabel, type Post } from '../posts';
+
+interface Props {
+  posts: Post[];
+  featured?: boolean;
+}
+const { posts, featured } = Astro.props;
+---
+{posts.map(post => {
+  const { topic, date } = postLabel(post);
+  return (
+    <a class="row" href={`/blog/${post.slug}/`} data-topic={topic}>
+      <span>{post.data.title}</span>
+      <small>{featured ? (topic === 'STC & Builds' ? date : 'Essay') : `${topic} / ${date}`}</small>
+      <span aria-hidden="true">→</span>
+    </a>
+  );
+})}

@@ -1,0 +1,28 @@
+---
+import WorkshopLayout from '../../layouts/WorkshopLayout.astro';
+import PostRows from '../../components/PostRows.astro';
+import { getPosts } from '../../posts';
+
+const posts = await getPosts();
+---
+<WorkshopLayout title="Writing &amp; Builds">
+<section class="canvas-band reader"><span class="specimen-label"><span class="swatch swatch--cobalt"></span>02 / Workshop Index</span><h1>Writing &amp; Builds</h1>
+<div role="group" aria-label="Filter by topic" class="filters"><button aria-pressed="true">All</button><button aria-pressed="false">STC &amp; Builds</button><button aria-pressed="false">AI &amp; Code</button><button aria-pressed="false">Markets</button><button aria-pressed="false">Running</button><button aria-pressed="false">Life</button></div>
+<p id="count" aria-live="polite">{posts.length} articles</p>
+<PostRows posts={posts} />
+</section>
+<script is:inline>
+const buttons = document.querySelectorAll('.filters button');
+const articles = document.querySelectorAll('.row');
+for (const button of buttons) button.onclick = () => {
+  const topic = button.textContent;
+  for (const b of buttons) b.setAttribute('aria-pressed', b === button);
+  let count = 0;
+  for (const a of articles) {
+    a.hidden = topic !== 'All' && a.dataset.topic !== topic;
+    if (!a.hidden) count++;
+  }
+  document.querySelector('#count').textContent = count + (count === 1 ? ' article' : ' articles');
+};
+</script>
+</WorkshopLayout>

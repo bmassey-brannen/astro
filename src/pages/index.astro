@@ -1,271 +1,102 @@
 ---
-import { getCollection } from "astro:content";
-import type { CollectionEntry } from "astro:content";
-import BaseHead from "../components/BaseHead.astro";
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
-import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
-import FormattedDate from "../components/FormattedDate.astro";
-import { Image } from "astro:assets";
+import WorkshopLayout from '../layouts/WorkshopLayout.astro';
+import PostRows from '../components/PostRows.astro';
+import { getPosts } from '../posts';
 
-const posts = await getCollection("blog");
-
-// Sort the posts by pubDate in descending order
-const sortedPosts = posts.sort((a, b) => {
-  const dateA = new Date(a.data.pubDate);
-  const dateB = new Date(b.data.pubDate);
-  return dateB.getTime() - dateA.getTime();
-});
-
-// Get the three most recent posts
-const recentPosts = sortedPosts.slice(0, 3);
+const posts = await getPosts();
 ---
+<WorkshopLayout title="Digital Workshop">
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0M58B909ZC"
-    ></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-
-      gtag("config", "G-0M58B909ZC");
-    </script>
-    <style>
-      /* Existing styles */
-      .intro-container,
-      .guitar-container {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-      .intro-container img,
-      .guitar-container img {
-        width: 200px;
-      }
-
-      /* Blog Cards Container */
-      .blog-cards-container {
-        display: flex;
-        gap: 24px;
-        justify-content: center;
-        padding: 16px 0; /* Added padding */
-      }
-
-      .latest-blog {
-        display: flex;
-        flex-direction: column;
-        width: calc(33.33% - 16px);
-        border-radius: 8px;
-        overflow: hidden;
-        transition:
-          transform 0.3s ease,
-          box-shadow 0.3s ease;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        padding: 16px;
-        height: 300px;
-        position: relative;
-      }
-
-      .latest-blog .hero-image {
-        flex-grow: 1;
-        display: flex;
-        align-items: flex-end; /* Align image to the bottom */
-        transition: transform 0.3s ease-in-out;
-      }
-
-      .latest-blog .hero-image:hover {
-        transform: scale(1.05); /* Adjust scale value as needed */
-      }
-
-      .title-link {
-        color: inherit; /* Ensure the color matches your existing text color */
-        text-decoration: none; /* Remove underline from the link */
-      }
-
-      .title-link:hover {
-        color: rgb(var(--accent-dark)); /* Change color on hover */
-      }
-
-      .latest-blog .blog-details h4 {
-        font-size: 1.1rem;
-        margin-bottom: 8px;
-        font-weight: 600;
-        text-decoration: none;
-      }
-
-      .latest-blog .blog-details .date {
-        font-size: 0.8rem;
-        margin-top: 3px;
-        margin-bottom: 16px;
-      }
-
-      .read-more {
-        font-size: 0.9rem;
-        color: ##37505c;
-        text-decoration: none;
-        cursor: pointer;
-        position: absolute;
-        bottom: 16px; /* Adjust the distance from the bottom */
-        right: 25px; /* Adjust the distance from the right */
-      }
-
-      .read-more::after {
-        content: "\2192"; /* Unicode right arrow */
-        position: absolute;
-        right: -1.2em;
-        transition: 0.3s ease;
-        margin-left: 15px; /* Add some space between the text and the arrow */
-      }
-
-      .read-more:hover::after {
-        right: -1em; /* Adjust the distance for hover animation */
-      }
-
-      /* Add this at the end of your style tag to target smaller screens */
-      /* Adjustments for smaller screens */
-      @media (max-width: 768px) {
-        .intro-container,
-        .guitar-container {
-          flex-direction: column;
-          text-align: left;
-          /*padding: 0 0px;  Add padding to the text container */
-        }
-
-        .intro-container img,
-        .guitar-container img {
-          width: 100%;
-          max-width: 200px;
-          margin: 0 auto;
-        }
-
-        .blog-cards-container {
-          flex-direction: column;
-        }
-
-        .latest-blog {
-          width: 70%;
-          max-width: 300px;
-          margin: 0 auto;
-          /* padding: 16px; /* Increase padding for better spacing */
-        }
-
-        h1,
-        h2,
-        h4,
-        p {
-          font-size: 1rem; /* Increase font size for readability */
-          line-height: 1.5; /* Increase line height for readability */
-        }
-
-        p {
-          font-size: 0.9rem;
-        }
-
-        .read-more {
-          font-size: 0.6rem;
-          color: ##37505c;
-          text-decoration: none;
-          cursor: pointer;
-          position: absolute;
-          bottom: 5px; /* Adjust the distance from the bottom */
-          right: 25px; /* Adjust the distance from the right */
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <Header title={SITE_TITLE} />
-    <main>
-      <div class="intro-container">
-        <img src="bmbrun.jpg" alt="run" />
-        <h1>👋 Hello, I'm Ben!</h1>
-      </div>
-      <p>
-        💻 I’m passionate about leveraging technology to solve problems. This
-        space reflects my learning journey, showcasing insights, projects, and
-        evolving skills.
-      </p>
-      <p>
-        🏃‍♂️ I enjoy running—it's a great way for me to grow and learn about
-        myself. If you're interested in my running journey, you can follow me on
-
-
-        <a href="https://www.strava.com/athletes/70063288" target="_blank"
-          >Strava</a
-        >, read this blog post on how I <a
-          href="https://benbrannen.com/blog/100dayjouney/"
-          target="_blank">ran 100 days in a row</a
-        >, or explore this automated <a
-          href="https://lookerstudio.google.com/u/0/reporting/29998d2b-7d6e-4f42-b4e7-cfa489bff4a9/page/p_24y1t5ln9c"
-          target="_blank">Dashboard</a
-        > I built that pulls all of my activites.
-      </p>
-
-      <p>
-        👨🏻‍🚀 Whether you're here to explore my tech projects, gain insights from
-        my experiences, or simply to say hi, you’ve landed in the right place! I
-        built this website with <a href="https://astro.build/" target="blank"
-          >Astro</a
-        > to share my adventures in a seamless way. Feel free to explore and
-        reach out!
-      </p>
-      <div class="guitar-container">
-        <p>
-          🎸 Beyond the world of technology & running, I am a self taught guitar
-          player who loves the Allman Brothers, Grateful Dead, Phish, Goose, and
-          Tony Rice. Check out what I've been listening to recently on <a
-            href="https://open.spotify.com/user/1215639802?si=22891895b3614d0a"
-            target="blank">Spotify</a
-          >.
-        </p>
-        <img src="guitar.jpg" alt="guitar" />
-      </div>
-
-      <!-- Display the Latest Three Blog Posts -->
-      <section class="recent-blogs">
-        <h2>Recent Blogs</h2>
-        <p>Check out my most recent blogs!</p>
-        <div class="blog-cards-container">
-          {
-            recentPosts.map((post) => (
-              <div class="latest-blog">
-                <a href={`/blog/${post.slug}`}>
-                  <div class="hero-image">
-                    {post.data.heroImage && (
-                      <img
-                        src={post.data.heroImage}
-                        alt={post.data.title}
-                        loading="lazy"
-                      />
-                    )}
-                  </div>
-                </a>
-                <div class="blog-details">
-                  <div class="date">
-                    <FormattedDate date={post.data.pubDate} />
-                  </div>
-                  <h4>
-                    <a href={`/blog/${post.slug}`} class="title-link">
-                      {post.data.title}
-                    </a>
-                  </h4>
-                  <a href={`/blog/${post.slug}`} class="read-more">
-                    Read More
-                  </a>
-                </div>
-              </div>
-            ))
-          }
-        </div>
-      </section>
-    </main>
-    <Footer />
-  </body>
-</html>
+<section class="canvas-band canvas-band--hero" id="bench">
+<div class="press-top-bar">
+<span><span class="crop-inline">+</span> BENBRANNEN.COM / DIGITAL WORKSHOP</span>
+<span>SMALL TOWN CAPITAL · 2026 BUILD LOG</span>
+<span>ATLANTA → BURKE COUNTY, GA <span class="crop-inline">+</span></span>
+</div>
+<div class="hero-grid">
+<div class="hero-left">
+<div class="hero-kicker">
+<span class="specimen-label"><span class="swatch swatch--vermilion"></span>01 / THE BENCH</span>
+</div>
+<h1 class="hero-h1">
+              Ben Brannen.
+              <span class="hero-place">From Atlanta to Burke County, Georgia.</span>
+</h1>
+<div aria-hidden="true" class="jagda-rule">
+<span></span><span></span><span></span><span></span>
+</div>
+<div class="hero-prose">
+<p>
+                I grew up in Atlanta, earned a finance degree at Georgia Southern, and moved back to Waynesboro to raise two little girls with my wife, Lily.
+              </p>
+<p>
+                Through <a href="https://smalltowncap.com">Small Town Capital</a>, I run a multi-machine network across Windows, Mac, Linux, and Raspberry Pis, anchored by my own Arch Linux build (<a href="/blog/stc-os-arch-hyprland/">STC-OS</a>) and a custom Bloomberg-style options terminal (Market Command). Around that desk, I run local AI models on an RTX 4090, track Burke County public records for <a href="https://libertystreetjournal.com">The Liberty Street Journal</a>, and keep a 1995 Jeep YJ on the road.
+              </p>
+<p>
+                Outside of the desk, I run marathons, play guitar on the porch, ski when I get the chance, and write down what I learn so I do not forget it.
+              </p>
+</div>
+<div class="hero-actions"><a class="btn-ink" href="/writing/">Writing &amp; Builds →</a><a class="link-plain" href="#projects">Projects ↓</a></div>
+<figure class="jagda-plate">
+<img alt="Modernist geometric print composition with flat vermilion circle, cobalt rectangle, ochre square, compass arcs, and press crop marks on pure white" src="/art-jagda-composition.jpg"/>
+<figcaption class="plate-meta">
+<span>FIG. 00 / STUDIO GEOMETRY</span>
+<span>WAYNESBORO, GEORGIA</span>
+</figcaption>
+</figure>
+</div>
+<figure class="hero-portrait">
+<div class="portrait-frame">
+<div class="portrait-bar">
+<span>PLATE 01 / PUBLIX ATLANTA MARATHON</span>
+<span>BIB E7441</span>
+</div>
+<img alt="Ben Brannen smiling mid-run during the Publix Atlanta Marathon underneath the Atlanta 1996 Olympic arch" src="/bmbrun_long.jpg"/>
+</div>
+<figcaption class="portrait-caption">
+<span class="fig-code">FIG. 01</span>
+<p>
+                Running the Publix Atlanta Marathon beneath the <strong>Atlanta 1996</strong> bridge arch. Three marathons finished so far, plus a 102-day streak of running at least a 5K every day (362 miles).
+              </p>
+</figcaption>
+</figure>
+</div>
+</section>
+<section class="canvas-band compact" id="writing"><span class="specimen-label"><span class="swatch swatch--cobalt"></span>02 / WRITING</span>
+<h2>Featured Build Logs &amp; Essays</h2>
+<PostRows posts={posts.slice(0, 7)} featured />
+<a class="more" href="/writing/">All {posts.length} articles →</a></section>
+<section class="canvas-band compact" id="projects"><span class="specimen-label"><span class="swatch swatch--ochre"></span>03 / SYSTEMS</span>
+<h2>Projects &amp; Systems</h2>
+<div class="specimen-strip">
+<figure class="plate-card">
+<div class="plate-card-bar"><span>PLATE 02 / THE BENCH</span><span>WAYNESBORO</span></div>
+<img src="/photos/workshop-room.jpg" alt="Ben Brannen home workshop in Waynesboro with Brannen St sign, electronics pegboard, white server rack, and guitars" loading="eager">
+<figcaption>The actual room: electronics bench, Sysracks cabinet, and guitars on Brannen St.</figcaption>
+</figure>
+<figure class="plate-card">
+<div class="plate-card-bar"><span>PLATE 03 / SPARK</span><span>STC MARKET</span></div>
+<img src="/photos/spark-market-screen.jpg" alt="Bare Raspberry Pi desk touchscreen running live STC Market index and ticker sparklines" loading="eager">
+<figcaption>Spark: a bare Raspberry Pi desk screen running live STC Market sparklines.</figcaption>
+</figure>
+<figure class="plate-card">
+<div class="plate-card-bar"><span>PLATE 04 / COMPUTE</span><span>GHOST + SPARTAN</span></div>
+<img src="/photos/ghost-spartan-rigs.jpg" alt="Ghost RTX 4090 glass desktop tower sitting beside Spartan white mini-ITX server" loading="eager">
+<figcaption>Ghost (RTX 4090, 24 GB VRAM) beside Spartan, the build and Forgejo host.</figcaption>
+</figure>
+</div>
+<a class="row" href="/blog/stc-os-arch-hyprland/"><span>STC-OS &amp; Market Command</span><small>Arch Linux OS + Bloomberg terminal</small><span aria-hidden="true">→</span></a>
+<a class="row" href="https://smalltowncap.com"><span>Small Town Capital</span><small>Private options research &amp; desk</small><span aria-hidden="true">→</span></a>
+<a class="row" href="/blog/local-4090-forge/"><span>Ghost 4090 &amp; Shadowfax</span><small>Local AI compute &amp; model bench</small><span aria-hidden="true">→</span></a>
+<a class="row" href="/blog/1995-jeep-yj-3d-breadboard/"><span>1995 Jeep YJ Sensor Bench</span><small>ESP32 telemetry &amp; 3D breadboard</small><span aria-hidden="true">→</span></a>
+<a class="row" href="https://libertystreetjournal.com"><span>The Liberty Street Journal</span><small>Burke County public-records paper</small><span aria-hidden="true">→</span></a>
+<a class="row" href="/blog/grandma-mode-macos/"><span>Grandma Mode for macOS</span><small>Open-source zero-clutter Mac hub</small><span aria-hidden="true">→</span></a>
+<a class="row" href="https://smalltowncap.com/#ventures"><span>STC Ventures</span><small>TieOut · PrePermit · FHIR Radar</small><span aria-hidden="true">→</span></a>
+</section>
+<section class="canvas-band compact" id="off-clock"><span class="specimen-label"><span class="swatch swatch--vermilion"></span>04 / OFF CLOCK</span>
+<h2>Off the Clock</h2>
+<div class="leisure"><div><h3>Running</h3><p><a href="/blog/100dayjouney/">102 days / 362 miles / 3 marathons</a></p>
+<a href="https://www.strava.com/athletes/70063288">Strava</a> · <a href="https://lookerstudio.google.com/u/0/reporting/29998d2b-7d6e-4f42-b4e7-cfa489bff4a9/page/p_24y1t5ln9c">Looker Studio ↗</a></div>
+<img src="/guitar.jpg" alt="Ben playing guitar" loading="eager"><div><h3>Porch Guitar</h3><a href="https://open.spotify.com/user/1215639802?si=22891895b3614d0a">Spotify</a></div></div>
+<footer><a href="https://linkedin.com/in/benjamin-brannen">LinkedIn</a> <a href="https://github.com/bmassey-brannen">GitHub</a> <a href="https://www.strava.com/athletes/70063288">Strava</a> <a href="https://open.spotify.com/user/1215639802?si=22891895b3614d0a">Spotify</a></footer></section>
+</WorkshopLayout>

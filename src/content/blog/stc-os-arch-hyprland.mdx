@@ -1,0 +1,91 @@
+---
+title: "STC-OS & Market Command: Building Our Own Arch Linux OS and Bloomberg Terminal"
+description: "How a few Linux machines in Waynesboro, Georgia became one trading desk, with a terminal that asks the questions I ask."
+dek: "How a few Linux machines in Waynesboro, Georgia became one trading desk, with a terminal that asks the questions I ask."
+topic: "STC & Builds"
+pubDate: "2026-12-28"
+---
+
+import StcOsTerminal from '../../components/StcOsTerminal.astro';
+
+<div class="prose">
+
+A Bloomberg Terminal costs tens of thousands of dollars a year. I trade options, and even at that price it wouldn't think about LEAPs, diagonals, convexity, or position sizing the way I do.
+
+The desktop underneath bothered me too. A standard operating system treats a trading tool like one more browser tab, buried under notifications. So after moving from Atlanta to Waynesboro, out in Burke County, I built Small Town Capital as one connected network spanning Windows, Mac, Linux, and Raspberry Pis over Tailscale, Herdr, and Hermes. Inside that network, STC-OS is our specific Arch Linux and Hyprland build, and Market Command (`stc-mc`) is the terminal wired directly into it.
+
+## Three machines, one instrument
+
+STC-OS runs on three machines:
+
+- **alfred** is always on. It hosts the desk and daily operations.
+- **spartan** is my daily driver, and it also hosts Forgejo and Docker.
+- **camino** handles core DNS and AdGuard.
+
+All three share the same Arch and Hyprland shell. I can sit down at any of them and it feels like the same instrument.
+
+<div class="article-plates">
+<figure class="plate-card">
+<div class="plate-card-bar"><span>FIG. 01 / SPARK</span><span>DESK SCREEN</span></div>
+<img src="/photos/spark-market-screen.jpg" alt="Bare Raspberry Pi touchscreen running live STC Market charts on Ben's desk" loading="eager" />
+<figcaption>Spark sitting under the main monitor, running live STC Market sparklines.</figcaption>
+</figure>
+<figure class="plate-card">
+<div class="plate-card-bar"><span>FIG. 02 / RACK</span><span>MERLIN + UNIFI</span></div>
+<img src="/photos/sysracks-merlin.jpg" alt="White Sysracks home server cabinet with UniFi switch and Merlin rack monitor" loading="eager" />
+<figcaption>The Sysracks cabinet with UniFi switching and Merlin's live rack status display.</figcaption>
+</figure>
+</div>
+## A command for each question
+
+Market Command borrows Bloomberg's best habit: type a short command, get a full answer. It's written in Python, and the engine handles Black-Scholes, Greeks, implied volatility, and odds.
+
+The options commands came from questions I ask all the time:
+
+- `ODDS` shows the chance of finishing beyond a price, or touching it, by expiry. Then it compares that with my own estimate.
+- `SKEW`, `TERM`, and `HIVG` show implied volatility across strikes, across expiries, and over time against realized.
+- `LEAPS` finds long-call candidates between 0.70 and 0.90 delta. `SHORTS` finds calls to sell against them.
+- `OSA` maps a multi-leg position by price and date, with breakevens, chance of profit, and the upside cap.
+- `CVX` shows which contracts pay most if I'm right, next to what a typical move against me would do.
+- `SIZE` works out full, half, and quarter Kelly.
+
+There's a stock and macro side as well. `BQ` pulls a full quote, `FA` pulls quarterly financials, and `RV` compares a company with its peers. `TODAY` puts the market, breadth, my watchlist, and a seven-day calendar on one screen.
+
+## The pricing detail I care about
+
+Options math needs a price for the underlying stock. The easy choice is the last print, but an after-hours trade or an upcoming dividend can throw that off, and the implied volatility gets distorted with it.
+
+Market Command reads the underlying price for each expiry from put-call parity, using that expiry's own option quotes. It's a small piece of plumbing, and every volatility number downstream depends on it.
+
+## Where the desktop earns its keep
+
+This is why I wanted to build the operating system too. `LOAD` sets the active ticker, and every window marked with `@` follows it. `DECK` opens a saved Hyprland layout full of live windows: DESK, MORNING, OPTIONS, TRADE, or EQUITY.
+
+At 6:50 every weekday morning, `BRIEF` writes the morning brief on its own.
+
+The shell has four public commands: `stc-theme`, `stc-background`, `stc-app`, and `stc-module`. Run `stc-theme` once and Hyprland, Waybar, Ghostty, and Chromium all change together across alfred, spartan, and camino. There are 32 themes, including Dune, Tron, Elden Ring, and a proper terminal amber. The house colors are hunter green and sedge gold.
+
+The themes are the part people can see. The point was always the desk underneath them.
+
+## Try it right here
+
+There's a live, interactive Market Command and STC-OS terminal embedded in this article. Click through these real `stc-mc` commands:
+
+- `OXY ODDS 65`
+- `OXY SKEW`
+- `TODAY`
+- `LEAPS`
+- `DECK OPTIONS`
+- `SIZE`
+
+While you're in there, switch between eight real STC-OS themes, including STC Hunter Green and Bloomberg Amber.
+
+</div>
+
+<StcOsTerminal />
+
+<div class="prose">
+
+I'd start with `OXY ODDS 65`. Before you click, guess the chance yourself. Comparing your number with the market's is the habit this whole thing was built around.
+
+</div>

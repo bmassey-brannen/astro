@@ -1,1 +1,6 @@
-<link rel="icon" href="/b.ico" type="image/x-icon">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" fill="#fff"/>
+  <circle cx="8" cy="16" r="6" fill="#C42B23"/>
+  <rect x="16" y="10" width="7" height="12" fill="#1E5AA8"/>
+  <rect x="25" y="13" width="6" height="6" fill="#B88928"/>
+</svg>

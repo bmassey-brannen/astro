@@ -1,0 +1,173 @@
+<div aria-label="Interactive STC-OS Arch and Hyprland Theme Switcher" class="os-frame">
+<div class="os-theme-bar">
+<div aria-label="Switch STC-OS theme" class="os-theme-pills" role="group">
+<button aria-pressed="true" class="os-theme-btn" data-stc-theme="stc" type="button"><i style="background:#1e3a2f;"></i>STC</button>
+<button aria-pressed="false" class="os-theme-btn" data-stc-theme="bloomberg" type="button"><i style="background:#fb8b1e;"></i>Bloomberg</button>
+<button aria-pressed="false" class="os-theme-btn" data-stc-theme="dune" type="button"><i style="background:#e08a3c;"></i>Dune</button>
+<button aria-pressed="false" class="os-theme-btn" data-stc-theme="tron" type="button"><i style="background:#00e5ff;"></i>Tron</button>
+<button aria-pressed="false" class="os-theme-btn" data-stc-theme="stc-grid" type="button"><i style="background:#39ff88;"></i>STC Grid</button>
+<button aria-pressed="false" class="os-theme-btn" data-stc-theme="lord-of-the-rings" type="button"><i style="background:#c9a961;"></i>LOTR</button>
+<button aria-pressed="false" class="os-theme-btn" data-stc-theme="elden-ring" type="button"><i style="background:#d9b45b;"></i>Elden Ring</button>
+<button aria-pressed="false" class="os-theme-btn" data-stc-theme="arch" type="button"><i style="background:#1793d1;"></i>Arch</button>
+</div>
+<span id="osHexBadge" style="font:600 10.5px/1 var(--mono);color:var(--ink-muted);">BG #1E3A2F · ACCENT #C6A25A</span>
+</div>
+<div class="hypr-screen" id="hyprScreen">
+<div class="hypr-bar"><span><strong>STC-OS</strong> · ARCH LINUX + HYPRLAND · WS 01 [DESK] · 02 [OPTIONS] · 03 [MORNING]</span>
+<span>THEME: <strong id="hyprThemeStatus">stc</strong> (32 INSTALLED)</span></div>
+<div class="hypr-tiles">
+<div class="hypr-win">
+<div class="hypr-win-head">GHOSTTY // STC-OS SHELL</div>
+<pre class="hypr-cmd">$ stc-theme <span class="hi" id="hyprCmd">stc</span>
+<span class="hi">[OK]</span> Waybar · Ghostty · Hyprland
+
+alfred    (Ops &amp; Desk)
+spartan   (Daily &amp; Forgejo)
+camino    (Core &amp; DNS)
+
+<span class="hi">SHELL COMMANDS</span>
+stc-theme       Switch palette
+stc-background  Set wallpaper
+stc-app         Launch app
+stc-module      Manage modules</pre>
+</div>
+<div class="hypr-win is-focus">
+<div class="hypr-win-head">MARKET COMMAND // stc-mc</div>
+<div class="mc-bar" role="group" aria-label="Market Command"></div>
+<strong class="mc-label">SAMPLE DATA · INTERACTIVE DEMO</strong>
+<pre class="hypr-cmd" aria-live="polite"><span class="hi" id="prompt"></span>
+<span id="output"></span></pre>
+</div></div></div></div>
+<script is:inline>
+const themes = {
+  "stc": {
+    "bg": "#1e3a2f",
+    "dark": "#172e25",
+    "acc": "#c6a25a",
+    "muted": "#4a6b57",
+    "fg": "#f3ebdd"
+  },
+  "bloomberg": {
+    "bg": "#0a0a0a",
+    "dark": "#050505",
+    "acc": "#fb8b1e",
+    "muted": "#5c4015",
+    "fg": "#f0a53c"
+  },
+  "dune": {
+    "bg": "#1c1410",
+    "dark": "#150f0c",
+    "acc": "#e08a3c",
+    "muted": "#6b503a",
+    "fg": "#e8d5b7"
+  },
+  "tron": {
+    "bg": "#02070d",
+    "dark": "#01040a",
+    "acc": "#00e5ff",
+    "muted": "#0b4f6c",
+    "fg": "#a8eaff"
+  },
+  "stc-grid": {
+    "bg": "#020a06",
+    "dark": "#010604",
+    "acc": "#39ff88",
+    "muted": "#0b6c3c",
+    "fg": "#b0ffd0"
+  },
+  "lord-of-the-rings": {
+    "bg": "#111815",
+    "dark": "#0c1210",
+    "acc": "#c9a961",
+    "muted": "#4c5c53",
+    "fg": "#d6dcd2"
+  },
+  "elden-ring": {
+    "bg": "#1a1512",
+    "dark": "#13100e",
+    "acc": "#d9b45b",
+    "muted": "#5c4f3a",
+    "fg": "#e6dcc4"
+  },
+  "arch": {
+    "bg": "#0f1419",
+    "dark": "#0a0e12",
+    "acc": "#1793d1",
+    "muted": "#3a5468",
+    "fg": "#d3dae3"
+  }
+};
+const screenEl = document.querySelector('#hyprScreen');
+const buttons = document.querySelectorAll('[data-stc-theme]');
+function applyTheme(button) {
+  const name = button.dataset.stcTheme;
+  const palette = themes[name];
+  for (const [key, color] of Object.entries(palette)) screenEl.style.setProperty('--os-' + key, color);
+  buttons.forEach(b => b.setAttribute('aria-pressed', b === button));
+  document.querySelector('#hyprThemeStatus').textContent = name;
+  document.querySelector('#hyprCmd').textContent = name;
+  document.querySelector('#osHexBadge').textContent = ('BG ' + palette.bg + ' · ACCENT ' + palette.acc).toUpperCase();
+}
+buttons.forEach(b => b.onclick = () => applyTheme(b));
+applyTheme(buttons[0]);
+
+const samples = {
+  'OXY ODDS 65': `Put-call parity spot    $61.20
+Target                  $65.00
+
+EXPIRY  FINISH >65  TOUCH  YOUR EST
+15 JAN       23%     48%      25%
+19 FEB       29%     61%      32%
+19 MAR       32%     68%      37%`,
+  'OXY SKEW': `19 MAR   IMPLIED VOLATILITY
+50P  41%  |####################
+55P  36%  |##################
+60P  31%  |###############
+65C  29%  |##############
+70C  30%  |###############`,
+  TODAY: `WEI PROXIES     SPY +0.4%  QQQ +0.6%
+BREADTH         1,824 ADV  1,211 DEC
+WATCH           OXY 61.20  XOM 112.30
+
+7-DAY CALENDAR
+MON  PMI        TUE  Factory orders
+WED  Oil stocks THU  Jobless claims
+FRI  Payrolls   SAT/SUN  Closed`,
+  LEAPS: `LONG CALLS      DELTA 0.70 TO 0.90
+OXY  JAN 2028   45C   0.84
+OXY  JAN 2028   50C   0.77
+
+SHORTS / DIAGONAL ROLLS
+JAN 65C -> FEB 67.5C   0.40 credit
+JAN 70C -> FEB 72.5C   0.12 credit`,
+  'DECK OPTIONS': `HYPRLAND / SAVED LAYOUT
+WS 02 [OPTIONS]   2 x 2 TILES
+> LOAD OXY
++--------------+--------------+
+| @ SKEW       | @ COAT       |
++--------------+--------------+
+| @ OSA        | @ HIVG       |
++--------------+--------------+
+[SYNC] OXY linked to all 4 tiles`,
+  SIZE: `SIZE P 58 WIN 110 LOSE 45
+Win probability 58%   Payoff 2.44:1
+
+KELLY       FRACTION AT RISK
+Full               40.82%
+Half               20.41%
+Quarter            10.20%`
+};
+const bar = document.querySelector('.mc-bar');
+for (const [command, result] of Object.entries(samples)) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = command;
+  button.onclick = () => {
+    for (const b of bar.children) b.setAttribute('aria-pressed', b === button);
+    document.querySelector('#prompt').textContent = '> ' + command;
+    document.querySelector('#output').textContent = result;
+  };
+  bar.append(button);
+}
+bar.firstElementChild.click();
+</script>
