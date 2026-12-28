@@ -1,101 +1,49 @@
-<div aria-label="Interactive STC-OS Arch and Hyprland Theme Switcher" class="os-frame">
-<div class="os-theme-bar">
-<div aria-label="Switch STC-OS theme" class="os-theme-pills" role="group">
-<button aria-pressed="true" class="os-theme-btn" data-stc-theme="stc" type="button"><i style="background:#1e3a2f;"></i>STC</button>
-<button aria-pressed="false" class="os-theme-btn" data-stc-theme="bloomberg" type="button"><i style="background:#fb8b1e;"></i>Bloomberg</button>
-<button aria-pressed="false" class="os-theme-btn" data-stc-theme="dune" type="button"><i style="background:#e08a3c;"></i>Dune</button>
-<button aria-pressed="false" class="os-theme-btn" data-stc-theme="tron" type="button"><i style="background:#00e5ff;"></i>Tron</button>
-<button aria-pressed="false" class="os-theme-btn" data-stc-theme="stc-grid" type="button"><i style="background:#39ff88;"></i>STC Grid</button>
-<button aria-pressed="false" class="os-theme-btn" data-stc-theme="lord-of-the-rings" type="button"><i style="background:#c9a961;"></i>LOTR</button>
-<button aria-pressed="false" class="os-theme-btn" data-stc-theme="elden-ring" type="button"><i style="background:#d9b45b;"></i>Elden Ring</button>
-<button aria-pressed="false" class="os-theme-btn" data-stc-theme="arch" type="button"><i style="background:#1793d1;"></i>Arch</button>
-</div>
-<span id="osHexBadge" style="font:600 10.5px/1 var(--mono);color:var(--ink-muted);">BG #1E3A2F · ACCENT #C6A25A</span>
-</div>
-<div class="hypr-screen" id="hyprScreen">
-<div class="hypr-bar"><span><strong>STC-OS</strong> · ARCH LINUX + HYPRLAND · WS 01 [DESK] · 02 [OPTIONS] · 03 [MORNING]</span>
-<span>THEME: <strong id="hyprThemeStatus">stc</strong> (32 INSTALLED)</span></div>
-<div class="hypr-tiles">
-<div class="hypr-win">
-<div class="hypr-win-head">GHOSTTY // STC-OS ARCH SHELL</div>
-<pre class="hypr-cmd">$ stc-theme <span class="hi" id="hyprCmd">stc</span>
-<span class="hi">[OK]</span> Hyprland · Waybar · Ghostty · Chromium
+<div aria-label="Real STC-OS Theme Switcher and Market Command Output from Alfred" class="os-frame">
+  <div class="os-theme-bar">
+    <div aria-label="Switch STC-OS theme" class="os-theme-pills" role="group">
+      <button aria-pressed="true" class="os-theme-btn" data-stc-theme="stc" type="button"><i style="background:#1e3a2f;"></i>STC</button>
+      <button aria-pressed="false" class="os-theme-btn" data-stc-theme="bloomberg" type="button"><i style="background:#fb8b1e;"></i>Bloomberg</button>
+      <button aria-pressed="false" class="os-theme-btn" data-stc-theme="dune" type="button"><i style="background:#e08a3c;"></i>Dune</button>
+      <button aria-pressed="false" class="os-theme-btn" data-stc-theme="tron" type="button"><i style="background:#00e5ff;"></i>Tron</button>
+      <button aria-pressed="false" class="os-theme-btn" data-stc-theme="stc-grid" type="button"><i style="background:#39ff88;"></i>STC Grid</button>
+      <button aria-pressed="false" class="os-theme-btn" data-stc-theme="lord-of-the-rings" type="button"><i style="background:#c9a961;"></i>LOTR</button>
+      <button aria-pressed="false" class="os-theme-btn" data-stc-theme="elden-ring" type="button"><i style="background:#d9b45b;"></i>Elden Ring</button>
+      <button aria-pressed="false" class="os-theme-btn" data-stc-theme="arch" type="button"><i style="background:#1793d1;"></i>Arch</button>
+    </div>
+    <span id="osHexBadge" style="font:600 10.5px/1 var(--mono);color:var(--ink-muted);">BG #1E3A2F · ACCENT #C6A25A</span>
+  </div>
+  <div class="hypr-screen" id="hyprScreen">
+    <div class="hypr-bar">
+      <span><strong>STC-OS</strong> · ALFRED (ARCH + HYPRLAND) · DATA VIA <strong>ROOT</strong></span>
+      <span>THEME: <strong id="hyprThemeStatus">stc</strong> (32 INSTALLED)</span>
+    </div>
+    <div class="hypr-win is-focus">
+      <div class="hypr-win-head">
+        <span>GHOSTTY // REAL stc-mc OUTPUT FROM ALFRED</span>
+        <span>DEC 28 '26 · NON-COMMERCIAL SNAPSHOT</span>
+      </div>
+      <div class="mc-bar" role="group" aria-label="Real Market Command commands"></div>
+      <div class="mc-term-scroll">
+        <pre class="hypr-cmd hypr-cmd--real" aria-live="polite"><span class="hi" id="prompt"></span>
 
-<span class="hi">DATA PIPE</span>
-root      Polygon collector.py (read-only)
-  -&gt; Tailscale -&gt; alfred &amp; spartan (STC-OS)
-
-<span class="hi">SUPER+SHIFT+M SUBMAP</span>
-T TODAY · W WATCH · C @CHAIN · G @CHART
-P @PAYOFF · R ROLLS · D DECK · M MARKET
-Super+Shift+BkSp  Sweep &amp; recall panels</pre>
-</div>
-<div class="hypr-win is-focus">
-<div class="hypr-win-head">MARKET COMMAND // stc-mc</div>
-<div class="mc-bar" role="group" aria-label="Market Command"></div>
-<strong class="mc-label">SAMPLE DATA · INTERACTIVE DEMO</strong>
-<pre class="hypr-cmd" aria-live="polite"><span class="hi" id="prompt"></span>
 <span id="output"></span></pre>
-</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script is:inline>
 const themes = {
-  "stc": {
-    "bg": "#1e3a2f",
-    "dark": "#172e25",
-    "acc": "#c6a25a",
-    "muted": "#4a6b57",
-    "fg": "#f3ebdd"
-  },
-  "bloomberg": {
-    "bg": "#0a0a0a",
-    "dark": "#050505",
-    "acc": "#fb8b1e",
-    "muted": "#5c4015",
-    "fg": "#f0a53c"
-  },
-  "dune": {
-    "bg": "#1c1410",
-    "dark": "#150f0c",
-    "acc": "#e08a3c",
-    "muted": "#6b503a",
-    "fg": "#e8d5b7"
-  },
-  "tron": {
-    "bg": "#02070d",
-    "dark": "#01040a",
-    "acc": "#00e5ff",
-    "muted": "#0b4f6c",
-    "fg": "#a8eaff"
-  },
-  "stc-grid": {
-    "bg": "#020a06",
-    "dark": "#010604",
-    "acc": "#39ff88",
-    "muted": "#0b6c3c",
-    "fg": "#b0ffd0"
-  },
-  "lord-of-the-rings": {
-    "bg": "#111815",
-    "dark": "#0c1210",
-    "acc": "#c9a961",
-    "muted": "#4c5c53",
-    "fg": "#d6dcd2"
-  },
-  "elden-ring": {
-    "bg": "#1a1512",
-    "dark": "#13100e",
-    "acc": "#d9b45b",
-    "muted": "#5c4f3a",
-    "fg": "#e6dcc4"
-  },
-  "arch": {
-    "bg": "#0f1419",
-    "dark": "#0a0e12",
-    "acc": "#1793d1",
-    "muted": "#3a5468",
-    "fg": "#d3dae3"
-  }
+  "stc":               { bg: "#1e3a2f", dark: "#13261f", acc: "#c6a25a", muted: "#4a6b57", fg: "#f3ebdd" },
+  "bloomberg":         { bg: "#0a0a0a", dark: "#050505", acc: "#fb8b1e", muted: "#5c4015", fg: "#f0a53c" },
+  "dune":              { bg: "#1c1410", dark: "#130d0a", acc: "#e08a3c", muted: "#6b503a", fg: "#e8d5b7" },
+  "tron":              { bg: "#02070d", dark: "#01040a", acc: "#00e5ff", muted: "#0b4f6c", fg: "#a8eaff" },
+  "stc-grid":          { bg: "#020a06", dark: "#010604", acc: "#39ff88", muted: "#0b6c3c", fg: "#b0ffd0" },
+  "lord-of-the-rings": { bg: "#111815", dark: "#0b100e", acc: "#c9a961", muted: "#4c5c53", fg: "#d6dcd2" },
+  "elden-ring":        { bg: "#1a1512", dark: "#120f0d", acc: "#d9b45b", muted: "#5c4f3a", fg: "#e6dcc4" },
+  "arch":              { bg: "#0f1419", dark: "#090d11", acc: "#1793d1", muted: "#3a5468", fg: "#d3dae3" }
 };
+
 const screenEl = document.querySelector('#hyprScreen');
 const buttons = document.querySelectorAll('[data-stc-theme]');
 function applyTheme(button) {
@@ -104,66 +52,128 @@ function applyTheme(button) {
   for (const [key, color] of Object.entries(palette)) screenEl.style.setProperty('--os-' + key, color);
   buttons.forEach(b => b.setAttribute('aria-pressed', b === button));
   document.querySelector('#hyprThemeStatus').textContent = name;
-  document.querySelector('#hyprCmd').textContent = name;
   document.querySelector('#osHexBadge').textContent = ('BG ' + palette.bg + ' · ACCENT ' + palette.acc).toUpperCase();
 }
 buttons.forEach(b => b.onclick = () => applyTheme(b));
 applyTheme(buttons[0]);
 
-const samples = {
-  'OXY ODDS 65': `Put-call parity spot    $61.20
-Target                  $65.00
+const realOutputs = {
+  'OXY ODDS 65': `ODDS  OXY  65.00  +22.7%                                       STOCK 52.96   AFTER HOURS    16:00 ET
+────────────────────────────────────────────────────────────────────────────────────────────────────
 
-EXPIRY  FINISH >65  TOUCH  YOUR EST
-15 JAN       23%     48%      25%
-19 FEB       29%     61%      32%
-19 MAR       32%     68%      37%`,
-  'OXY SKEW': `19 MAR   IMPLIED VOLATILITY
-50P  41%  |####################
-55P  36%  |##################
-60P  31%  |###############
-65C  29%  |##############
-70C  30%  |###############`,
-  TODAY: `WEI PROXIES     SPY +0.4%  QQQ +0.6%
-BREADTH         1,824 ADV  1,211 DEC
-WATCH           OXY 61.20  XOM 112.30
+EXPIRY      DTE    IV%  ABOVE%             TOUCH%
+DEC 31 '26    4  111.2       3 ▍                7 ▊
+JAN 08 '27   12   87.1       8 ▉               18 █▊
+JAN 15 '27   19   40.3       1 ▏                3 ▎
+JAN 22 '27   26   37.9       2 ▎                4 ▍
+JAN 29 '27   33   51.2       8 ▉               17 █▊
+FEB 05 '27   40   28.3       2 ▏                3 ▍           EXTRAP
+FEB 19 '27   54   30.7       4 ▍                8 ▊
+MAR 19 '27   82   30.6       8 ▊               15 █▌
+MAY 21 '27  145   31.2      14 █▍              29 ██▉
+JUN 17 '27  172   29.4      15 █▌              30 ███
+AUG 20 '27  236   31.4      20 ██              39 ███▉
+SEP 17 '27  264   30.2      20 ██              40 ████
+DEC 17 '27  355   31.0      23 ██▍             47 ████▊
+JAN 21 '28  390   31.2      24 ██▍             48 ████▉
+DEC 15 '28  719   32.3      29 ██▉             58 █████▉
+JAN 19 '29  754   32.8      29 ██▉             59 █████▉`,
 
-7-DAY CALENDAR
-MON  PMI        TUE  Factory orders
-WED  Oil stocks THU  Jobless claims
-FRI  Payrolls   SAT/SUN  Closed`,
-  LEAPS: `LONG CALLS      DELTA 0.70 TO 0.90
-OXY  JAN 2028   45C   0.84
-OXY  JAN 2028   50C   0.77
+  'OXY SKEW': `SKEW  OXY  JAN 22 '27  26D                                     STOCK 52.96   AFTER HOURS    16:00 ET
+────────────────────────────────────────────────────────────────────────────────────────────────────
 
-SHORTS / DIAGONAL ROLLS
-JAN 65C -> FEB 67.5C   0.40 credit
-JAN 70C -> FEB 72.5C   0.12 credit`,
-  'DECK OPTIONS': `HYPRLAND / SAVED LAYOUT
-WS 02 [OPTIONS]   2 x 2 TILES
-> LOAD OXY
-+--------------+--------------+
-| @ SKEW       | @ COAT       |
-+--------------+--------------+
-| @ OSA        | @ HIVG       |
-+--------------+--------------+
-[SYNC] OXY linked to all 4 tiles`,
-  SIZE: `SIZE P 58 WIN 110 LOSE 45
-Win probability 58%   Payoff 2.44:1
+ATM IV 26.9%    90% IV 30.6%    110% IV 27.0%    90-110 SKEW +3.6
 
-KELLY       FRACTION AT RISK
-Full               40.82%
-Half               20.41%
-Quarter            10.20%`
+STRIKE  VS STOCK%   IV%
+ 40.00      -24.5  63.6  █████████████████████████████████████▊
+ 42.00      -20.7  49.5  █████████████████████████████▍
+ 45.00      -15.0  38.2  ██████████████████████▋
+ 49.00       -7.5  28.4  ████████████████▉
+ 50.00       -5.6  29.0  █████████████████▎
+ 51.00       -3.7  28.0  ████████████████▋
+ 52.00       -1.8  29.3  █████████████████▍
+ 53.00       +0.1  26.8  ███████████████▉                          ATM
+ 54.00       +2.0  26.7  ███████████████▉
+ 55.00       +3.9  27.3  ████████████████▎
+ 56.00       +5.7  26.0  ███████████████▌
+ 60.00      +13.3  27.7  ████████████████▌
+ 62.00      +17.1  43.1  █████████████████████████▋
+ 65.00      +22.7  37.9  ██████████████████████▌
+ 66.00      +24.6  61.1  ████████████████████████████████████▎`,
+
+  'OXY TERM': `TERM  OXY  ATM IV                                              STOCK 52.96   AFTER HOURS    16:00 ET
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+RV 30D 31.5%    RV 90D 31.5%    RV 252D 36.1%
+
+EXPIRY      DTE   IV%                                             ±1SD
+DEC 31 '26    4  27.5  █████████████████████████████████▌         1.52
+JAN 08 '27   12  27.0  ████████████████████████████████▉          2.60
+JAN 15 '27   19  29.7  ████████████████████████████████████▏      3.59
+JAN 22 '27   26  26.9  ████████████████████████████████▊          3.80
+FEB 19 '27   54  30.7  █████████████████████████████████████▍     6.26
+MAR 19 '27   82  31.6  ██████████████████████████████████████▌    7.93
+MAY 21 '27  145  32.0  ███████████████████████████████████████   10.69
+JUN 17 '27  172  31.8  ██████████████████████████████████████▋   11.55
+AUG 20 '27  236  32.1  ███████████████████████████████████████▏  13.67
+DEC 17 '27  355  32.9  ████████████████████████████████████████  17.17
+JAN 21 '28  390  32.1  ███████████████████████████████████████▏  17.58
+DEC 15 '28  719  32.6  ███████████████████████████████████████▊  24.26
+JAN 19 '29  754  32.7  ███████████████████████████████████████▊  24.87`,
+
+  'OXY LEAPS': `LEAPS  OXY  CALLS  300D+  DELTA 0.70-0.90                      STOCK 52.96   AFTER HOURS    16:00 ET
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+EXPIRY      DTE  STRIKE    MID  SPR%   DELTA  EXTR  EXTR/YR%      B/E    LEV       OI
+DEC 17 '27  355   40.00  15.57     7    0.85  2.62       5.1    55.58    2.9       16
+DEC 17 '27  355   42.50  13.70     8    0.82  3.24       6.3    56.20    3.2       12
+DEC 17 '27  355   45.00  12.20    13    0.77  4.24       8.2    57.20    3.3      120
+JAN 21 '28  390   35.00  20.07     9    0.89  2.12       3.7    55.08    2.4      353
+JAN 21 '28  390   40.00  16.05    11    0.84  3.09       5.5    56.05    2.8    4,402
+JAN 21 '28  390   45.00  12.10     7    0.77  4.14       7.3    57.10    3.4    1,733
+DEC 15 '28  719   35.00  21.00     2    0.88  3.04       2.9    56.00    2.2      675
+DEC 15 '28  719   40.00  17.60     3    0.82  4.64       4.5    57.60    2.5    2,295
+DEC 15 '28  719   45.00  14.55     5    0.75  6.59       6.3    59.55    2.7    1,466
+JAN 19 '29  754   45.00  14.70     5    0.75  6.74       6.2    59.70    2.7    1,263`,
+
+  'WEI': `WEI  WORLD                                                                BARS DEC 28 '26   16:26 ET
+────────────────────────────────────────────────────────────────────────────────────────────────────
+BAR CLOSE / PRIOR BAR CLOSE · UP TO 1/5/21/252 INTERVALS
+MARKET             ETF     LAST  DAY %   1W %    1M %    1Y %  1Y
+S&P 500            SPY   738.58  -0.22  +1.54   +3.05   +6.98  ▃▄▃▃▃▃▂▁▃▄▅▆▇▅▆▆▆▆█▇█▇▇█▇▆▅▆▄▆
+NASDAQ 100         QQQ   678.67  -0.32  +0.11   +7.06   +8.77  ▃▃▃▂▂▂▂▁▂▄▅▇█▆▇▇▆▆▇▆▇▇██▇▄▅▅▃▅
+SMALL CAPS         IWM   267.21  -0.32  +0.15   -0.62   +5.74  ▂▃▄▃▃▃▁▁▃▄▅▆▇▅▇▇▇▇█▇▇▆▅▅▅▄▄▅▃▄
+DOW                DIA   504.08  -0.09  +1.76   +0.56   +3.51  ▃▄▄▄▄▄▂▁▃▄▄▅▅▅▆▇▇▇███▆▅▆▇▆▅▆▃▅
+DEVELOPED EX-US    EFA   100.21  -0.41  +2.61   +1.04   +3.94  ▂▃▃▅▆▅▂▁▅▅▄▅▆▄▅▆▅▇███▆▆▅▅▅▄▅▂▄
+EMERGING           EEM    56.77  -0.60  -0.49   +0.66   +4.32  ▁▂▃▃▄▄▂▁▄▅▆▇█▆▇▆▅▅▇▇█▇▇▇▅▃▃▄▂▂
+LONG TREASURIES    TLT    79.67  +0.00  -0.83   -3.12   -9.50  ▇▇▇▆██▆▆▆▆▅▅▆▅▆▅▅▄▄▄▄▃▁▁▃▃▂▂▄▂
+HIGH-YIELD CREDIT  HYG    76.29  -0.10  +0.33   -0.30   -5.39  ▇██▇█▇▅▅▇▇▆▆▇▆▆▆▆▆▆▆▅▄▃▂▃▃▂▁▁▁
+GOLD               GLD   329.02  -1.03  -1.49   +0.48  -20.13  ▅▅▆▆▇█▇▄▆▅▅▅▅▃▃▃▃▃▄▅▄▄▃▃▃▃▂▁▁▁
+OIL                USO   135.50  -0.38  -0.82   -3.14  +93.02  ▁▁▁▂▂▂▅▄▅▅▇▆▅▆▄▄▅▅▅▆▆▇▇▇█▇▆▇▅▆
+US DOLLAR          UUP    29.78  +0.34  -2.33   +0.61  +10.50  ▁▂▁▁▁▂▃▃▂▂▂▂▃▃▄▄▄▃▄▃▃▄▅▅▅▅▇▇█▇
+VIX FUTURES        VIXY   16.90  -3.48  -8.40  -27.41  -35.47  ▅▄▄▅▅▅▇█▆▆▅▅▄▄▄▃▃▃▂▂▁▁▁▁▂▃▃▂▃▁
+
+UST YIELD % DEC 22 '26    1M 4.34    3M 4.45    1Y 4.74    2Y 4.85    10Y 5.02`,
+
+  'SIZE P 58 WIN 110 LOSE 45': `SIZE  KELLY                                                                                 16:26 ET
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+ODDS 58%   WIN +110%   LOSE 45%   EDGE +45%   BREAKEVEN ODDS 29%   P(3 MISSES) 7%
+
+               CAPITAL%                       3 MISSES%
+FULL KELLY         90.7 ██████████████████▏         -79
+HALF KELLY         45.4 █████████▏                  -50
+QUARTER KELLY      22.7 ████▌                       -28`
 };
+
 const bar = document.querySelector('.mc-bar');
-for (const [command, result] of Object.entries(samples)) {
+for (const [command, result] of Object.entries(realOutputs)) {
   const button = document.createElement('button');
   button.type = 'button';
   button.textContent = command;
   button.onclick = () => {
     for (const b of bar.children) b.setAttribute('aria-pressed', b === button);
-    document.querySelector('#prompt').textContent = '> ' + command;
+    document.querySelector('#prompt').textContent = '$ stc-mc run ' + command;
     document.querySelector('#output').textContent = result;
   };
   bar.append(button);
