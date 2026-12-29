@@ -1,0 +1,139 @@
+---
+title: "Shadowfax, Part 1: Building a Dual Tesla M40 (48 GB VRAM) Open-Air Bench"
+description: "An ASUS ProArt B850-Creator, an AMD Ryzen AM5 chip, two passive 24 GB NVIDIA Tesla M40s, and the two hardware traps that will fry them if you rush."
+dek: "An ASUS ProArt B850-Creator, an AMD Ryzen AM5 chip, two passive 24 GB NVIDIA Tesla M40s, and the two hardware traps that will fry them if you rush."
+topic: "STC & Builds"
+pubDate: "2026-12-28"
+---
+
+<div class="article-plates">
+<figure class="plate-card">
+<div class="plate-card-bar"><span>FIG. 01 / SHADOWFAX</span><span>PROART B850 + DUAL M40 24GB</span></div>
+<img src="/photos/shadowfax-m40-upright.jpg" alt="Open-air test bench holding an ASUS ProArt B850-CREATOR WIFI NEO motherboard with AMD Ryzen AM5 CPU and two lime-green NVIDIA Tesla M40 24GB cards stacked below" loading="eager" />
+<figcaption>Shadowfax on the workbench: ProArt B850-Creator WiFi Neo, Ryzen AM5 seated in the socket, and two 24 GB Tesla M40s (48 GB total VRAM).</figcaption>
+</figure>
+<figure class="plate-card">
+<div class="plate-card-bar"><span>FIG. 02 / LAYOUT</span><span>OPEN-AIR TEST BENCH</span></div>
+<img src="/photos/shadowfax-m40-topdown.jpg" alt="Overhead view of the dual NVIDIA Tesla M40 24GB cards mounted alongside the ProArt B850-Creator motherboard on a blue anti-static workbench mat" loading="eager" />
+<figcaption>Top-down dry fit on the desk before wiring power or cooling. Leaving both cards completely exposed makes shrouding and probing way easier.</figcaption>
+</figure>
+</div>
+
+<div class="build-specs">
+  <div><strong>48 GB VRAM</strong>2× Tesla M40 (24 GB)</div>
+  <div><strong>ProArt B850</strong>Creator WiFi Neo (AM5)</div>
+  <div><strong>Part 1 of 2</strong>Dry Fit, Power &amp; Cooling</div>
+</div>
+
+<div class="prose">
+
+Ghost's RTX 4090 is fast, and it has one hard ceiling: 24 GB of VRAM, plus the fact that it is still my desktop PC. When I sit down to play Call of Duty, local inference stops.
+
+So I started putting together **Shadowfax**, a dedicated open-air test bench built around two **NVIDIA Tesla M40 24 GB** server cards (`48 GB` of combined VRAM) sitting on an **ASUS ProArt B850-CREATOR WIFI NEO** board with an **AMD Ryzen AM5** processor.
+
+Why 2015 datacenter cards on a modern AM5 board? Because 24 GB M40s are dirt cheap compared to modern 24 GB consumer GPUs, and I wanted a real hardware bench to test 48 GB VRAM layouts, dual-card cooling, and secondary batch workloads without touching Ghost.
+
+It is also the kind of build that will literally catch fire if you treat it like a normal gaming PC. Before I ever flip a power switch on Part 2, there are two non-negotiable hardware traps on Tesla M40s that you have to get right on the bench first.
+
+</div>
+
+<figure class="diagram-frame">
+<div class="plate-card-bar"><span>FIG. 03 / CRITICAL HARDWARE SAFETY</span><span>WHY A STANDARD GPU CABLE FRIES A TESLA M40</span></div>
+<svg viewBox="0 0 920 300" role="img" aria-label="Pinout comparison diagram showing EPS-12V CPU 8-pin power used by NVIDIA Tesla M40 versus standard PCIe 8-pin GPU power with reversed +12V and ground rows">
+  <rect x="0" y="0" width="920" height="300" fill="#FFFFFF"/>
+
+  <text x="24" y="28" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#111211" letter-spacing="0.8">TRAP #1: EPS-12V (CPU) VS. PCIE (GPU) 8-PIN POLARITY</text>
+  <line x1="24" y1="38" x2="540" y2="38" stroke="#111211" stroke-width="1.2"/>
+
+  <rect x="24" y="54" width="244" height="168" fill="#FAF9F7" stroke="#1E5AA8" stroke-width="1.5"/>
+  <rect x="24" y="54" width="244" height="30" fill="#1E5AA8"/>
+  <text x="36" y="74" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#FFFFFF">TESLA M40 HEADER (EPS-12V)</text>
+  <text x="146" y="102" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#111211">▲ LATCH SIDE (TOP ROW)</text>
+  <rect x="44" y="110" width="44" height="32" fill="#C42B23"/><text x="66" y="130" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">+12V</text>
+  <rect x="96" y="110" width="44" height="32" fill="#C42B23"/><text x="118" y="130" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">+12V</text>
+  <rect x="148" y="110" width="44" height="32" fill="#C42B23"/><text x="170" y="130" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">+12V</text>
+  <rect x="200" y="110" width="44" height="32" fill="#C42B23"/><text x="222" y="130" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">+12V</text>
+  <rect x="44" y="148" width="44" height="32" fill="#2C2E2C"/><text x="66" y="168" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">GND</text>
+  <rect x="96" y="148" width="44" height="32" fill="#2C2E2C"/><text x="118" y="168" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">GND</text>
+  <rect x="148" y="148" width="44" height="32" fill="#2C2E2C"/><text x="170" y="168" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">GND</text>
+  <rect x="200" y="148" width="44" height="32" fill="#2C2E2C"/><text x="222" y="168" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">GND</text>
+  <text x="146" y="204" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#1E5AA8">Uses CPU EPS-12V pinout</text>
+
+  <rect x="288" y="54" width="252" height="168" fill="#FAF9F7" stroke="#C42B23" stroke-width="1.5"/>
+  <rect x="288" y="54" width="252" height="30" fill="#C42B23"/>
+  <text x="300" y="74" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#FFFFFF">STANDARD GPU CABLE (PCIE 8-PIN)</text>
+  <text x="414" y="102" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#111211">▲ LATCH SIDE (REVERSED!)</text>
+  <rect x="308" y="110" width="46" height="32" fill="#2C2E2C"/><text x="331" y="130" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">GND</text>
+  <rect x="362" y="110" width="46" height="32" fill="#2C2E2C"/><text x="385" y="130" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">GND</text>
+  <rect x="416" y="110" width="46" height="32" fill="#2C2E2C"/><text x="439" y="130" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">GND</text>
+  <rect x="470" y="110" width="46" height="32" fill="#2C2E2C"/><text x="493" y="130" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">GND</text>
+  <rect x="308" y="148" width="46" height="32" fill="#C42B23"/><text x="331" y="168" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">+12V</text>
+  <rect x="362" y="148" width="46" height="32" fill="#C42B23"/><text x="385" y="168" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">+12V</text>
+  <rect x="416" y="148" width="46" height="32" fill="#C42B23"/><text x="439" y="168" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">+12V</text>
+  <rect x="470" y="148" width="46" height="32" fill="#5E615E"/><text x="493" y="168" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#FFFFFF">SENSE</text>
+  <text x="414" y="204" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#C42B23">Dead short (+12V to GND) if forced</text>
+
+  <rect x="24" y="236" width="516" height="44" fill="#FAF9F7" stroke="#D9DBD9"/>
+  <text x="38" y="255" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#111211">Bench rule:</text>
+  <text x="114" y="255" font-family="Inter, sans-serif" font-size="12" fill="#2C2E2C">Meter every dual-PCIe-to-EPS12V adapter lead before plugging into either M40.</text>
+  <text x="38" y="272" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#5E615E">Never daisy-chain one PCIe rail; each 250W card gets dedicated PSU leads.</text>
+
+  <line x1="564" y1="20" x2="564" y2="280" stroke="#D9DBD9" stroke-width="1"/>
+
+  <text x="588" y="28" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700" fill="#111211" letter-spacing="0.8">TRAP #2: PASSIVE COOLING (0 FANS)</text>
+  <line x1="588" y1="38" x2="896" y2="38" stroke="#111211" stroke-width="1.2"/>
+
+  <rect x="588" y="54" width="308" height="226" fill="#FAF9F7" stroke="#111211" stroke-width="1.2"/>
+  <text x="604" y="80" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#111211">Built for 2U server rack wind tunnels</text>
+  <text x="604" y="100" font-family="Inter, sans-serif" font-size="12" fill="#2C2E2C">On an open bench with no shroud, an M40</text>
+  <text x="604" y="117" font-family="Inter, sans-serif" font-size="12" fill="#C42B23" font-weight="600">hits 90 °C in under 45 seconds under load.</text>
+
+  <rect x="604" y="138" width="90" height="44" fill="#1E5AA8"/>
+  <text x="649" y="157" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">97mm</text>
+  <text x="649" y="172" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#FFFFFF">BLOWER</text>
+  <line x1="694" y1="160" x2="722" y2="160" stroke="#111211" stroke-width="2"/>
+  <polygon points="722,155 730,160 722,165" fill="#111211"/>
+  <rect x="730" y="138" width="150" height="44" fill="#111211"/>
+  <text x="805" y="157" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#B88928">3D-PRINTED DUCT</text>
+  <text x="805" y="172" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#FFFFFF">-> M40 FIN STACK</text>
+
+  <text x="604" y="208" font-family="Inter, sans-serif" font-size="12" fill="#2C2E2C">Required before first power-on:</text>
+  <text x="604" y="228" font-family="JetBrains Mono, monospace" font-size="11" fill="#111211">1. Sealed PETG/ASA blower shrouds</text>
+  <text x="604" y="246" font-family="JetBrains Mono, monospace" font-size="11" fill="#111211">2. High-static-pressure radial blowers</text>
+  <text x="604" y="264" font-family="JetBrains Mono, monospace" font-size="11" fill="#111211">3. Fail-safe 100% PWM on sensor fault</text>
+</svg>
+<figcaption>Tesla M40s are server hardware, not consumer gaming cards. Both power polarity and static-pressure airflow have to be solved before boot.</figcaption>
+</figure>
+
+<div class="prose">
+
+## Trap 1: The 8-Pin Connector Is EPS-12V, Not PCIe
+
+Consumer GPUs use a PCIe 8-pin power connector where the **ground pins sit on the latch side** and `+12V` sits on the bottom row.
+
+NVIDIA's Tesla M40 uses a **CPU EPS-12V 8-pin** header where **`+12V` sits on the latch side** and ground sits on the bottom row. It is completely reversed. Even worse, cheap adapter cables online are notorious for being mispinned.
+
+So the first rule of Shadowfax is simple: every dual-PCIe-to-EPS12V adapter gets checked pin-by-pin with a multimeter before it goes anywhere near either card, and each 250W M40 gets its own dedicated PSU rails rather than daisy-chained pigtails.
+
+## Trap 2: Zero On-Board Fans
+
+Look at the two cards in `FIG. 01` and `FIG. 02`. There are no fans on them. Tesla M40s were designed to sit inside screaming 2U datacenter chassis where bank after bank of server fans force air straight through the lengthwise fin stack.
+
+On an open-air bench in a quiet office, a passive M40 will hit **90 °C in under 45 seconds** once you put a real load on it. Regular axial case fans don't have enough static pressure to push through that dense heatsink. Before first boot, both cards need sealed 3D-printed PETG/ASA intake shrouds mated to high-static-pressure `97×97×33mm` radial blowers, plus a PWM fan daemon that fails safe to 100% speed if a temp probe ever drops out.
+
+## Being Honest About Maxwell Silicon in 2026
+
+I am not pretending two 2015 Maxwell (`GM200`, `sm_52`) cards are an H100.
+
+- **What they cannot do:** Zero FP16 Tensor Cores, no modern Blackwell/Hopper/Ampere inference engines (like `basalt`), heavy wall draw (`550–650W+` under full dual-card load), and slower token generation than Ghost's RTX 4090.
+- **What they are actually fun and useful for:** Fitting larger 48 GB quantized experiments into real VRAM on a dedicated Linux bench that never shuts off when I open a game on Ghost, learning multi-GPU PCIe spacing and thermal ducting hands-on, and running background batch jobs where wall-clock latency doesn't matter.
+
+## What's Next in Part 2
+
+Right now the board, Ryzen AM5 CPU, and both M40s are dry-fitted on the open-air frame. Part 2 covers:
+
+1. Multimeter-verified EPS-12V cabling and PSU install.
+2. Printing and fitting the 97mm blower ducts on the Ender 3.
+3. BIOS settings (`Above 4G Decoding` enabled, since headless Tesla cards fail to POST without it), first Linux boot, and real measured `tok/s`, thermals, and wall wattage.
+
+</div>

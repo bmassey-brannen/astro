@@ -1,0 +1,150 @@
+---
+title: "STC Forge: Turning a Surface Tablet Into a Hands-Free Garage Console"
+description: "A 149-line Python touchscreen app on my Surface Pro for Ender 3 3D-printer control, a two-tap emergency kill switch, and 100% local voice Q&A using faster-whisper and Piper."
+dek: "A 149-line Python touchscreen app on my Surface Pro for Ender 3 control, a two-tap emergency stop, and 100% local voice Q&A."
+topic: "STC & Builds"
+pubDate: "2026-12-28"
+---
+
+<figure class="plate-card plate-card--full">
+<div class="plate-card-bar"><span>FIG. 01 / STC FORGE UI</span><span>RENDERED FROM FORGE.PY (149 LINES · LOCALHOST:8780)</span></div>
+<img src="/photos/surface-forge-ui.png" alt="Three-panel view of the STC Forge touchscreen interface showing Home status tiles, Ask STC local voice button, and the armed red two-tap Ender 3 STOP button" loading="eager" />
+<figcaption>The actual <code>forge.py</code> HTML/CSS interface rendered with sample bench state: big dark-mode touchscreen tiles for STC status, local voice Q&amp;A, and the armed two-tap Ender 3 emergency stop.</figcaption>
+</figure>
+
+<div class="build-specs">
+  <div><strong>149 Lines</strong>Single-File Python</div>
+  <div><strong>100% Local Voice</strong>Whisper + Piper CPU</div>
+  <div><strong>2-Tap Kill Switch</strong>5s Auto-Disarm Guard</div>
+</div>
+
+<div class="prose">
+
+When you are standing over a workbench with jumper wires in one hand and a soldering iron or a 3D-printer scraper in the other, a tiny laptop keyboard is useless. You want giant touchscreen buttons you can hit with a knuckle, or better yet, one button you can hold down and talk to.
+
+So I turned an older Microsoft Surface Pro running Arch Linux + Hyprland (Omarchy) into our garage and bench console with **STC Forge** (`forge.py`): a single **149-line** Python script bound strictly to `127.0.0.1:8780` under a user systemd service (`stc-forge.service`).
+
+No React build step. No Node backend. No cloud voice APIs. Just Python's built-in `ThreadingHTTPServer`, `uv` inline script dependencies (`faster-whisper` and `piper-tts`), and four focused routes: `/`, `/company`, `/printer`, and `/ask`.
+
+</div>
+
+<figure class="diagram-frame">
+<div class="plate-card-bar"><span>FIG. 02 / HANDS-FREE VOICE &amp; PRINTER LOOP</span><span>ZERO CLOUD VOICE APIS · EVERYTHING STAYS ON THE TAILNET</span></div>
+<svg viewBox="0 0 920 265" role="img" aria-label="Signal flow diagram showing the Surface touchscreen holding mic to record audio, transcribing locally with faster-whisper on CPU, querying Alfred over Tailscale, and speaking answers aloud with Piper TTS alongside direct USB Ender 3 printer control">
+  <rect x="0" y="0" width="920" height="265" fill="#FFFFFF"/>
+
+  <text x="24" y="28" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#111211" letter-spacing="0.8">VOICE PATH (/ask): 100% LOCAL STT + LOCAL TTS ON SURFACE CPU</text>
+  <line x1="24" y1="38" x2="896" y2="38" stroke="#111211" stroke-width="1.2"/>
+
+  <rect x="24" y="54" width="154" height="66" fill="#FAF9F7" stroke="#111211" stroke-width="1.2"/>
+  <text x="101" y="79" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#111211">Hold Mic Tile</text>
+  <text x="101" y="98" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#5E615E">MediaRecorder .webm</text>
+
+  <line x1="178" y1="87" x2="204" y2="87" stroke="#111211" stroke-width="1.5"/>
+  <polygon points="204,83 210,87 204,91" fill="#111211"/>
+
+  <rect x="210" y="54" width="178" height="66" fill="#111211"/>
+  <text x="299" y="77" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#FFFFFF">faster-whisper</text>
+  <text x="299" y="95" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#B88928">base.en · int8 CPU</text>
+  <text x="299" y="111" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#D9DBD9">ffmpeg -> numpy PCM</text>
+
+  <line x1="388" y1="87" x2="414" y2="87" stroke="#111211" stroke-width="1.5"/>
+  <polygon points="414,83 420,87 414,91" fill="#111211"/>
+
+  <rect x="420" y="54" width="166" height="66" fill="#FFFFFF" stroke="#1E5AA8" stroke-width="1.5"/>
+  <text x="503" y="77" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#1E5AA8">Ask STC (alfred)</text>
+  <text x="503" y="95" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#2C2E2C">Tailnet query +</text>
+  <text x="503" y="111" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#2C2E2C">markdown strip</text>
+
+  <line x1="586" y1="87" x2="612" y2="87" stroke="#111211" stroke-width="1.5"/>
+  <polygon points="612,83 618,87 612,91" fill="#111211"/>
+
+  <rect x="618" y="54" width="144" height="66" fill="#111211"/>
+  <text x="690" y="77" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#FFFFFF">Piper TTS</text>
+  <text x="690" y="95" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#B88928">lessac-medium</text>
+  <text x="690" y="111" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#D9DBD9">local ONNX WAV</text>
+
+  <line x1="762" y1="87" x2="788" y2="87" stroke="#111211" stroke-width="1.5"/>
+  <polygon points="788,83 794,87 788,91" fill="#111211"/>
+
+  <rect x="794" y="54" width="102" height="66" fill="#FAF9F7" stroke="#111211" stroke-width="1.2"/>
+  <text x="845" y="81" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#111211">Speaker</text>
+  <text x="845" y="100" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#5E615E">Last 5 WAVs</text>
+
+  <text x="24" y="156" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#111211" letter-spacing="0.8">BENCH PATH (/printer): DIRECT USB SERIAL TO ENDER 3 + SAFETY GUARD</text>
+  <line x1="24" y1="166" x2="896" y2="166" stroke="#111211" stroke-width="1.2"/>
+
+  <rect x="24" y="182" width="268" height="60" fill="#FAF9F7" stroke="#111211" stroke-width="1.2"/>
+  <text x="38" y="205" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#111211">Auto-Detect USB Serial</text>
+  <text x="38" y="225" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#5E615E">/dev/ttyUSB0..1, /dev/ttyACM0..1</text>
+
+  <line x1="292" y1="212" x2="324" y2="212" stroke="#111211" stroke-width="1.5"/>
+  <polygon points="324,208 330,212 324,216" fill="#111211"/>
+
+  <rect x="330" y="182" width="268" height="60" fill="#FFFFFF" stroke="#C42B23" stroke-width="1.5"/>
+  <text x="344" y="205" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#C42B23">Two-Tap Emergency STOP</text>
+  <text x="344" y="225" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#5E615E">Tap 1 arms (5s) -> Tap 2 stop + Z up</text>
+
+  <line x1="598" y1="212" x2="630" y2="212" stroke="#111211" stroke-width="1.5"/>
+  <polygon points="630,208 636,212 630,216" fill="#111211"/>
+
+  <rect x="636" y="182" width="260" height="60" fill="#FAF9F7" stroke="#111211" stroke-width="1.2"/>
+  <text x="650" y="205" font-family="Inter, sans-serif" font-size="12.5" font-weight="700" fill="#111211">Live Log + Bench Camera</text>
+  <text x="650" y="225" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#5E615E">tail print.log + /cam.jpg frame</text>
+</svg>
+<figcaption>Everything stays local on the Surface and private Tailscale mesh. The only write action in the whole app is the two-tap Ender 3 STOP button.</figcaption>
+</figure>
+
+<div class="prose">
+
+## 1. Local Push-to-Talk Without Cloud Voice APIs
+
+On `/ask`, there is one giant full-width button (`padding: 34px`) wired to `onpointerdown` and `onpointerup`:
+
+1. Hold the button on the Surface touchscreen and talk: ask about a Jeep wiring pin, a printer setting, or what the STC fleet is doing.
+2. When you lift your finger, the browser posts the `.webm` recording straight to `localhost:8780/ask/voice`.
+3. `ffmpeg` converts it to 16 kHz mono WAV, reads raw `int16` samples into a `numpy` `float32` array (skipping PyAV, which broke on that Arch `av` package version), and runs **`faster-whisper` (`base.en`, `int8`)** right on the Surface's CPU with VAD filtering.
+4. `forge.py` sends the text question over Tailscale to `alfred`, strips markdown symbols, citation brackets (`[1, 2]`), and degree signs (`°C` -> `degrees`) so the voice reads clean English instead of saying "asterisk asterisk", synthesizes a local WAV with **piper-tts** (`en_US-lessac-medium`), plays it straight out of the tablet speakers, and prunes old WAV files down to the last 5.
+
+Both models warm up on a background thread at service start so the first question doesn't sit there loading weights.
+
+## 2. The Two-Tap Ender 3 Kill Switch
+
+Everything in STC Forge is strictly read-only except one button: **`STOP print`** on `/printer`.
+
+If you put a giant red stop button on a touchscreen in a workshop, sooner or later you are going to bump it with an elbow and ruin a six-hour print (like Spartan's 3D-printed I/O shield or the M40 blower shrouds).
+
+So the button uses a tiny 5-second arming state machine:
+
+```javascript
+let armed = 0;
+function stop() {
+  const b = document.getElementById("s");
+  if (!armed) {
+    armed = 1;
+    b.textContent = "Tap again to STOP (heaters off, Z up)";
+    b.className = "stop armed";
+    setTimeout(() => {
+      armed = 0; b.textContent = "STOP print"; b.className = "stop";
+    }, 5000);
+    return;
+  }
+  fetch("/printer/stop", { method: "POST" });
+}
+```
+
+Tap once: it flashes bright red and tells you exactly what it is about to do (`heaters off, Z up`). Ignore it for five seconds and it disarms itself. Tap again within five seconds and `stc-printer stop` kills the heaters and lifts the nozzle cleanly off the part.
+
+## 3. Keeping the Surface Lean (What We Learned About Tablet Battery)
+
+Running a full desktop Linux setup on a Surface Pro comes with one annoyance: Surface firmware only exposes `s2idle` (Modern Standby, no true `deep` S3 sleep), and desktop daemons will chew through a 33 Wh tablet battery fast if you leave everything turned on.
+
+To keep the Surface genuinely useful as both a garage bench console and an offline reading tablet (with **Foliate** wired into our Omarchy theme switcher and 41 offline `.epub`s), I trimmed it down to lean mode:
+
+- Masked the animated wallpaper daemon (`owed`), hidden browser prewarm (`omarchy-browser-prewarm`), `superwhisper`, and the OBS stream companion.
+- Enabled a 5-minute idle screen lock with zero screensaver (`lock: 300`, `screensaver: 0`).
+- Kept only what belongs on the tablet: `stc-forge`, `jeepos-bench`, Tailscale, and offline reading.
+
+It is 149 lines of Python, zero external JS frameworks, and one of the most genuinely useful things on my workbench.
+
+</div>

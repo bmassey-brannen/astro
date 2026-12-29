@@ -5,6 +5,9 @@ export type Post = CollectionEntry<'blog'>;
 // Keep the approved sequence for builds published on the same day.
 const launchOrder: string[] = [
   "stc-os-arch-hyprland",
+  "shadowfax-dual-m40-part-1",
+  "deslopping-our-tvs",
+  "surface-forge-touchscreen-console",
   "1995-jeep-yj-3d-breadboard",
   "grandma-mode-macos",
   "local-4090-forge"

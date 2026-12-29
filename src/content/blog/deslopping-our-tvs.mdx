@@ -1,0 +1,154 @@
+---
+title: "De-Slopping Every TV in the House"
+description: "How I stripped 27 ad and tracking apps off our Hisense Google TV with ADB, sideloaded a custom BrightScript home screen onto our Roku TV synced to my Linux theme switcher, and quieted our Frame TV."
+dek: "Stripping 27 bloat apps off Google TV with ADB, sideloading a custom theme-synced Roku home screen, and making smart TVs act like calm appliances again."
+topic: "STC & Builds"
+pubDate: "2026-12-28"
+---
+
+<div class="build-specs">
+  <div><strong>27 Packages</strong>Stripped via ADB</div>
+  <div><strong>159 Lines</strong>Custom Roku BrightScript</div>
+  <div><strong>20s Idle Fade</strong>Picture-Frame Mode</div>
+</div>
+
+<div class="prose">
+
+Modern "smart" TVs have gotten ridiculous. You buy a television, turn it on to watch a movie with your family, and get hit with autoplay banner ads, sponsored rows for apps you do not own, telemetry services phoning home every thirty seconds, and a remote button trying to sell you streaming services.
+
+I got tired of staring at billboard home screens in my own house. So I went room by room and de-slopped the TVs, using a totally different trick for each one, because every TV platform locks you down in a slightly different way.
+
+</div>
+
+<figure class="diagram-frame">
+<div class="plate-card-bar"><span>FIG. 01 / THREE TVS, THREE FIXES</span><span>DEN HISENSE · BEDROOM ROKU · SAMSUNG FRAME</span></div>
+<svg viewBox="0 0 920 330" role="img" aria-label="Architecture diagram showing how three household TVs were de-slopped using ADB plus Projectivy on Hisense Google TV, a custom sideloaded BrightScript launcher plus Spartan helper daemon on TCL Roku TV, and AdGuard DNS filtering on Samsung Frame TV">
+  <rect x="0" y="0" width="920" height="330" fill="#FFFFFF"/>
+
+  <rect x="24" y="20" width="278" height="290" fill="#FAF9F7" stroke="#111211" stroke-width="1.5"/>
+  <rect x="24" y="20" width="278" height="34" fill="#111211"/>
+  <text x="38" y="42" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#FFFFFF">01 / DEN HISENSE (GOOGLE TV)</text>
+
+  <g font-family="Inter, sans-serif" font-size="12" fill="#2C2E2C">
+    <text x="38" y="76" font-weight="700" fill="#111211">Phone Camera + Network ADB</text>
+    <text x="38" y="95">Watched live screen via Pixel camera</text>
+    <text x="38" y="112">while disabling 27 bloat packages.</text>
+
+    <line x1="38" y1="128" x2="288" y2="128" stroke="#D9DBD9"/>
+    <text x="38" y="148" font-weight="700" fill="#C42B23">The Google TV Trap:</text>
+    <text x="38" y="166">Disabling stock launcher triggers</text>
+    <text x="38" y="183">setup recovery. Used Projectivy</text>
+    <text x="38" y="200">Accessibility override instead.</text>
+
+    <line x1="38" y1="216" x2="288" y2="216" stroke="#D9DBD9"/>
+    <text x="38" y="236" font-weight="700" fill="#1E5AA8">Locked Back Down:</text>
+    <text x="38" y="254">Kept Art Gallery (dreamx), turned</text>
+    <text x="38" y="271">ADB back OFF, paired standard</text>
+    <text x="38" y="288">Android TV remote (den-tv CLI).</text>
+  </g>
+
+  <rect x="321" y="20" width="286" height="290" fill="#FFFFFF" stroke="#1E5AA8" stroke-width="1.5"/>
+  <rect x="321" y="20" width="286" height="34" fill="#1E5AA8"/>
+  <text x="335" y="42" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#FFFFFF">02 / BEDROOM TCL (ROKU TV)</text>
+
+  <g font-family="Inter, sans-serif" font-size="12" fill="#2C2E2C">
+    <text x="335" y="76" font-weight="700" fill="#111211">Custom Sideloaded BrightScript App</text>
+    <text x="335" y="95">159 lines of BrightScript: 12 apps,</text>
+    <text x="335" y="112">active HDMI-CEC inputs, 0 ads.</text>
+
+    <line x1="335" y1="128" x2="593" y2="128" stroke="#D9DBD9"/>
+    <text x="335" y="148" font-weight="700" fill="#C42B23">The Roku ECP 403 Wall:</text>
+    <text x="335" y="166">Roku blocks apps from switching</text>
+    <text x="335" y="183">HDMI inputs directly. Built stc-tv</text>
+    <text x="335" y="200">helper on Spartan to bounce ECP.</text>
+
+    <line x1="335" y1="216" x2="593" y2="216" stroke="#D9DBD9"/>
+    <text x="335" y="236" font-weight="700" fill="#1E5AA8">Fleet-Synced Wallpaper:</text>
+    <text x="335" y="254">Polls Spartan theme every 2 min,</text>
+    <text x="335" y="271">fades tiles after 20s idle, dims</text>
+    <text x="335" y="288">automatically after 8 PM.</text>
+  </g>
+
+  <rect x="626" y="20" width="270" height="290" fill="#FAF9F7" stroke="#111211" stroke-width="1.5"/>
+  <rect x="626" y="20" width="270" height="34" fill="#B88928"/>
+  <text x="640" y="42" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#FFFFFF">03 / SAMSUNG FRAME TV</text>
+
+  <g font-family="Inter, sans-serif" font-size="12" fill="#2C2E2C">
+    <text x="640" y="76" font-weight="700" fill="#111211">Network-Level DNS De-Slop</text>
+    <text x="640" y="95">AdGuard Home rules block Samsung</text>
+    <text x="640" y="112">ad tiles and telemetry domains.</text>
+
+    <line x1="640" y1="128" x2="882" y2="128" stroke="#D9DBD9"/>
+    <text x="640" y="148" font-weight="700" fill="#C42B23">The Art Mode Balance:</text>
+    <text x="640" y="166">Block too aggressively and Art Mode</text>
+    <text x="640" y="183">breaks. Tuned allow/block lists with</text>
+    <text x="640" y="200">dated JSON backups before edits.</text>
+
+    <line x1="640" y1="216" x2="882" y2="216" stroke="#D9DBD9"/>
+    <text x="640" y="236" font-weight="700" fill="#1E5AA8">Clean Result:</text>
+    <text x="640" y="254">Shows art when idle, launches</text>
+    <text x="640" y="271">Jellyfin/apps cleanly via frame-tv</text>
+    <text x="640" y="288">CLI without ad clutter.</text>
+  </g>
+</svg>
+<figcaption>Each TV required a different approach: ADB + Projectivy for Android/Google TV, a custom sideloaded BrightScript launcher for Roku, and tuned AdGuard DNS rules for Samsung Frame.</figcaption>
+</figure>
+
+<div class="prose">
+
+## 1. The Den TV (Hisense Google TV): Pixel Camera + ADB
+
+The den TV is a Hisense running Google TV, and out of the box it was loaded with vendor bloat: `vidaa`, `odinbrowser`, `storemode`, `hishow`, `pluto`, `tubi`, `instagram.airwave`, `alexa`, three separate `aiot` telemetry services, `peloton`, and a pile of preinstalled sports and streaming apps we never touch.
+
+Instead of sitting on the couch pecking through twenty buried Android Settings menus with a directional pad, I turned on Network ADB, pointed my Google Pixel camera at the TV so we could watch every screen change live from my desk, and stripped **27 packages** cleanly in three rounds using `pm disable-user`, logging every single package name in a plain text file so any app can be restored in one command (`pm enable <pkg>`) without losing sign-in data.
+
+Then came the real Google TV trap:
+
+> Do **not** disable Google's stock launcher on Google TV. When we tested FLauncher and disabled the stock home screen, Google TV tripped straight into setup recovery.
+
+The clean fix was **Projectivy Launcher**. Its accessibility service overrides the Home button without deleting Google's launcher underneath. I hid Inputs, Watch Next, Disney promotional channels, and settings rows so the entire TV home screen is just one calm grid of our apps, and explicitly re-enabled `dreamx` so it kept our Art Gallery screensaver working.
+
+Once the TV looked right, I turned **Developer Options and ADB debugging completely back off** so no machine on the network holds debug access to the TV, and paired `alfred` as a normal Android TV remote (`den-tv off|on|key`). One funny quirk we caught in testing: after `SLEEP`, the TV's `is_on` status still reported `True` even with the panel dark, so `den-tv on` skips checking `is_on` and just sends `WAKEUP` directly.
+
+## 2. The Bedroom 32" TCL Roku TV: A Custom 159-Line BrightScript Launcher
+
+Roku does not give you ADB or custom Android launchers. What Roku *does* give you is Developer Mode and BrightScript, which means you can write and sideload your own home screen.
+
+So I built **`stc-roku-launcher`** (`159` lines of BrightScript in `components/Launcher.brs`) that turns the Roku into a calm, ad-free grid showing:
+
+- Our 12 actual apps (Jellyfin, BritBox, Netflix, YouTube, Disney+, Prime Video, Hulu, HBO Max, Peacock, Paramount+, Apple TV, YouTube TV), pulling real app icons straight from the TV's local ECP icon endpoint.
+- Only the HDMI ports that actually report a live HDMI-CEC device name (including a custom red tile for the Nintendo Switch 2).
+- A **"Roku menu"** escape hatch tile that pauses our launcher redirect for 15 minutes whenever you actually need Roku settings.
+
+Two genuinely fun details made this way better than stock Roku:
+
+1. **Working around Roku's `403` wall:** Roku deliberately blocks sideloaded apps from switching HDMI inputs (`LaunchApp` returns `false`, and calling the TV's own loopback ECP returns `403`). So I wrote a tiny Python helper (`stc-tv`, running on Spartan) that takes `POST /launch/<id>` from the Roku and bounces the ECP keypress back to the TV over the LAN, while also watching for the stock Roku home screen and nudging it back to our clean launcher (paired with a Home Assistant automation on power-on).
+2. **Synced to our Linux desktop theme switcher + picture-frame mode:** Whenever I change the wallpaper or theme on `alfred` or `spartan`, `stc-tv-wallpaper-push` pushes the updated wallpaper and `colors.toml` palette. The Roku polls `/theme.json` every two minutes and updates its background, accent, panels, and wallpaper to match the rest of our machines. After **20 seconds idle**, the app tiles fade away completely into a clean picture frame (the first remote press brings the tiles back without accidentally launching anything), and after 8 PM the launcher wallpaper automatically dims from `0.62` to `0.80` shade without ever touching playback brightness on shows.
+
+```brightscript
+' Picture-frame mode: tiles fade after 20 s idle; first button press wakes them back
+sub fadeOut()
+    if m.hidden then return
+    m.hidden = true
+    m.top.FindNode("catcher").SetFocus(true)
+    m.top.FindNode("fadeOut").control = "start"
+end sub
+```
+
+## 3. The Samsung Frame TV: Quiet DNS Without Breaking Art Mode
+
+Samsung's Frame TV is the opposite problem: you actually *want* its Art Mode, you just don't want Samsung's ad bar and telemetry spamming your network.
+
+Instead of fighting Tizen on the TV itself, we handled it at the DNS layer with AdGuard Home, blocking the ad and tracking domains while saving dated JSON backups before every rule edit so we could test and make sure Art Mode and casting kept working cleanly.
+
+## What Every TV Has in Common Now
+
+| TV | Method | Reversible? | Result |
+| --- | --- | --- | --- |
+| **Den Hisense (Google TV)** | ADB `pm disable-user` (27 pkgs) + Projectivy + ADB turned back off | Yes (`pm enable` or uninstall Projectivy) | Clean app grid + Art Gallery screensaver, zero ad rows |
+| **Bedroom TCL (Roku TV)** | Sideloaded `stc-roku-launcher` + `stc-tv` helper + Home Assistant | Yes (hit "Roku menu" or remove dev app) | 12 apps + CEC inputs over STC theme wallpaper, 20s idle fade |
+| **Samsung Frame TV** | Tuned AdGuard DNS rules + `frame-tv` CLI | Yes (dated JSON rule backups) | Calm Art Mode + fast app launch, ad tiles suppressed |
+
+A TV should turn on, show you what you actually watch, and stay out of the way. It took three different hacks to get there, and now none of them try to sell me anything in my own living room.
+
+</div>
