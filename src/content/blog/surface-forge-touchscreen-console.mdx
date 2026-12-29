@@ -3,7 +3,7 @@ title: "STC Forge: Turning a Surface Tablet Into a Hands-Free Garage Console"
 description: "A 149-line Python touchscreen app on my Surface Pro for Ender 3 3D-printer control, a two-tap emergency kill switch, and 100% local voice Q&A using faster-whisper and Piper."
 dek: "A 149-line Python touchscreen app on my Surface Pro for Ender 3 control, a two-tap emergency stop, and 100% local voice Q&A."
 topic: "STC & Builds"
-pubDate: "2026-12-28"
+pubDate: "2026-11-21"
 ---
 
 <figure class="plate-card plate-card--full">
@@ -112,7 +112,7 @@ Both models warm up on a background thread at service start so the first questio
 
 Everything in STC Forge is strictly read-only except one button: **`STOP print`** on `/printer`.
 
-If you put a giant red stop button on a touchscreen in a workshop, sooner or later you are going to bump it with an elbow and ruin a six-hour print (like Spartan's 3D-printed I/O shield or the M40 blower shrouds).
+If you put a giant red stop button on a touchscreen in a workshop, sooner or later you are going to bump it with an elbow and ruin a six-hour print (like Spartan's 3D-printed I/O shield or a Jeep sensor enclosure).
 
 So the button uses a tiny 5-second arming state machine:
 
@@ -139,7 +139,7 @@ Tap once: it flashes bright red and tells you exactly what it is about to do (`h
 
 Running a full desktop Linux setup on a Surface Pro comes with one annoyance: Surface firmware only exposes `s2idle` (Modern Standby, no true `deep` S3 sleep), and desktop daemons will chew through a 33 Wh tablet battery fast if you leave everything turned on.
 
-To keep the Surface genuinely useful as both a garage bench console and an offline reading tablet (with **Foliate** wired into our Omarchy theme switcher and 41 offline `.epub`s), I trimmed it down to lean mode:
+To keep the Surface genuinely useful as both a garage bench console and an offline reading tablet (with **Foliate** wired into our Omarchy theme switcher), I trimmed it down to lean mode:
 
 - Masked the animated wallpaper daemon (`owed`), hidden browser prewarm (`omarchy-browser-prewarm`), `superwhisper`, and the OBS stream companion.
 - Enabled a 5-minute idle screen lock with zero screensaver (`lock: 300`, `screensaver: 0`).
