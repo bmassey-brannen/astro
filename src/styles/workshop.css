@@ -772,8 +772,11 @@ footer {display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:36px;border-top:1px
 .prose th {white-space:nowrap}
 .prose :is(td,th):first-child {min-width:128px;white-space:normal;overflow-wrap:normal;word-break:normal;font-weight:600}
 @media(max-width:680px){
-  .prose table {display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:14.5px}
-  .prose td {min-width:140px}
+  .prose table {font-size:14.5px;table-layout:auto}
+  .prose th {white-space:normal}
+  .prose :is(td,th):first-child {min-width:96px}
+  .prose table:has(th:nth-child(3)) {display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .prose table:has(th:nth-child(3)) td {min-width:140px}
 }
 iframe {width:100%;height:clamp(580px,80vh,900px);border:1px solid var(--ink)}
 .os-frame,.hypr-win {min-width:0;overflow-wrap:anywhere}

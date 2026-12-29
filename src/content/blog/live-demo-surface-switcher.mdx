@@ -1,0 +1,143 @@
+---
+title: "Building a One-Button Live Demo Switcher on My Surface Tablet"
+description: "How I turned a Surface Pro into a handheld touchscreen broadcast switcher over Tailscale so I could walk the room, kick off a live website build with one tap, and demo Market Command without touching the projector laptop."
+dek: "Turning a Surface Pro into a handheld switcher so I could walk the room, trigger a live website build with one button, and demo Market Command without Alt-Tab chaos."
+topic: "STC & Builds"
+pubDate: "2026-11-17"
+---
+
+<figure class="plate-card plate-card--full">
+<div class="plate-card-bar"><span>FIG. 01 / LIVE DEMO STAGE VIEW</span><span>REAL MARKET COMMAND CAPTURES (IVYR DE · HP DE) + LIVE BUILD STATUS</span></div>
+<img src="/photos/live-demo-mc-crew.png" alt="Live presentation stage preview showing real Market Command IVYR DE and HP DE terminal views on the left while the background crew status panel on the right tracks a live website build" loading="eager" />
+<figcaption>Frame from the demo simulator built ahead of the talk: real public Market Command captures for Deere (<code>IVYR DE</code> and <code>HP DE</code>) running on the main screen while the corner status board tracks the background website build.</figcaption>
+</figure>
+
+<div class="build-specs">
+  <div><strong>1-Tap Switcher</strong>Surface -> Alfred Rig</div>
+  <div><strong>~40 Seconds</strong>Live Site Build + Backup</div>
+  <div><strong>PRIVATE ON</strong>Zero Balances on Wall</div>
+</div>
+
+<div class="prose">
+
+Most live AI demos fall apart for boring operational reasons, not because the software is bad. The presenter gets stuck hunched behind a laptop, Alt-Tabbing through six browser windows, typing prompts one-handed while trying to talk, praying a private notification does not flash onto a ten-foot projector screen, and making the whole room stare at a loading spinner while a model generates code.
+
+When I put together a live talk walking a mixed local crowd through what practical AI looks like beyond a chat box (our homelab, **Market Command**, and building real software on the spot), I decided to treat the presentation like a tiny broadcast desk instead of a slide deck.
+
+My main laptop (`alfred`) stayed plugged into the projector. My Surface Pro became a handheld touchscreen switcher I could carry around the room, letting me advance slides, fire off a live website build with a single tap, switch straight into Market Command while the site built in the background, and then pop open the finished website to take a live edit request from the room.
+
+</div>
+
+<figure class="diagram-frame">
+<div class="plate-card-bar"><span>FIG. 02 / SURFACE SWITCHER TO PROJECTOR ARCHITECTURE</span><span>HANDHELD TOUCH PAD · TAILSCALE + TOKEN AUTH · ISOLATED STAGE CONTROLS</span></div>
+<svg viewBox="0 0 920 290" role="img" aria-label="Architecture diagram showing a handheld Surface Pro touchscreen switcher sending token-authenticated commands over Tailscale to Alfred plugged into the projector, controlling the 10-slide deck, background website build, Market Command in PRIVATE ON mode, and Do Not Disturb alert muting">
+  <rect x="0" y="0" width="920" height="290" fill="#FFFFFF"/>
+
+  <text x="24" y="28" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#111211" letter-spacing="0.8">HANDHELD CONTROLLER (SURFACE PRO)</text>
+  <text x="412" y="28" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#111211" letter-spacing="0.8">PROJECTOR RIG (ALFRED ON HDMI)</text>
+  <line x1="24" y1="38" x2="310" y2="38" stroke="#111211" stroke-width="1.2"/>
+  <line x1="412" y1="38" x2="896" y2="38" stroke="#111211" stroke-width="1.2"/>
+
+  <rect x="24" y="54" width="286" height="214" fill="#111211"/>
+  <text x="40" y="78" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#B88928" letter-spacing="0.6">SURFACE TOUCH PAD (FULL-SCREEN WEBAPP)</text>
+
+  <rect x="40" y="92" width="120" height="34" fill="#1F231F" stroke="#5E615E" stroke-width="1"/>
+  <text x="100" y="113" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#FFFFFF">deck</text>
+  <rect x="174" y="92" width="120" height="34" fill="#1E5AA8"/>
+  <text x="234" y="113" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#FFFFFF">go (build)</text>
+
+  <rect x="40" y="136" width="120" height="34" fill="#1F4D3A"/>
+  <text x="100" y="157" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#FFFFFF">mc (SPY/DE)</text>
+  <rect x="174" y="136" width="120" height="34" fill="#B88928"/>
+  <text x="234" y="157" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#111211">site (open)</text>
+
+  <rect x="40" y="180" width="120" height="34" fill="#1F231F" stroke="#5E615E" stroke-width="1"/>
+  <text x="100" y="201" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#FFFFFF">change</text>
+  <rect x="174" y="180" width="120" height="34" fill="#1F231F" stroke="#5E615E" stroke-width="1"/>
+  <text x="234" y="201" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#FFFFFF">hub / quiet</text>
+
+  <rect x="40" y="224" width="254" height="30" fill="#C42B23"/>
+  <text x="167" y="243" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">reset / site-backup fallback</text>
+
+  <line x1="310" y1="160" x2="404" y2="160" stroke="#111211" stroke-width="1.8"/>
+  <polygon points="404,155 412,160 404,165" fill="#111211"/>
+  <rect x="320" y="122" width="82" height="28" fill="#FAF9F7" stroke="#111211" stroke-width="1"/>
+  <text x="361" y="140" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#111211">Tailscale</text>
+  <text x="361" y="178" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#5E615E">token auth</text>
+
+  <rect x="412" y="54" width="234" height="98" fill="#FAF9F7" stroke="#111211" stroke-width="1.2"/>
+  <text x="426" y="76" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#1E5AA8">01 / HTML DECK (10 SLIDES)</text>
+  <text x="426" y="98" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#111211">Levels of AI Framework</text>
+  <text x="426" y="117" font-family="Inter, sans-serif" font-size="11" fill="#5E615E">L1 chat -> L2 agent -></text>
+  <text x="426" y="134" font-family="Inter, sans-serif" font-size="11" fill="#5E615E">L3 crew -> L4 back office</text>
+
+  <rect x="662" y="54" width="234" height="98" fill="#FAF9F7" stroke="#111211" stroke-width="1.2"/>
+  <text x="676" y="76" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#B88928">02 / LIVE SITE BUILDER</text>
+  <text x="676" y="98" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#111211">Async Single-File Build</text>
+  <text x="676" y="117" font-family="Inter, sans-serif" font-size="11" fill="#5E615E">~40s dry run from prompt</text>
+  <text x="676" y="134" font-family="Inter, sans-serif" font-size="11" fill="#5E615E">Instant site-backup/ safety net</text>
+
+  <rect x="412" y="168" width="234" height="100" fill="#FFFFFF" stroke="#1F4D3A" stroke-width="1.6"/>
+  <text x="426" y="190" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#1F4D3A">03 / MARKET COMMAND</text>
+  <text x="426" y="212" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#111211">PRIVATE ON Stage Mode</text>
+  <text x="426" y="231" font-family="Inter, sans-serif" font-size="11" fill="#5E615E">DECK OPTIONS SPY, IVYR/HP DE</text>
+  <text x="426" y="248" font-family="Inter, sans-serif" font-size="11" fill="#5E615E">Zero BOOK, PORT, or balances</text>
+
+  <rect x="662" y="168" width="234" height="100" fill="#FAF9F7" stroke="#C42B23" stroke-width="1.3"/>
+  <text x="676" y="190" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#C42B23">04 / STAGE GUARDRAILS</text>
+  <text x="676" y="212" font-family="Inter, sans-serif" font-size="12" font-weight="700" fill="#111211">Zero Leaks on Projector</text>
+  <text x="676" y="231" font-family="Inter, sans-serif" font-size="11" fill="#5E615E">makoctl do-not-disturb ON</text>
+  <text x="676" y="248" font-family="Inter, sans-serif" font-size="11" fill="#5E615E">1-tap reset restores desktop</text>
+</svg>
+<figcaption>The Surface only sends high-level cue commands over Tailscale. Alfred handles the projector layout, Market Command privacy lock, background build, and desktop alert muting.</figcaption>
+</figure>
+
+<div class="prose">
+
+## 1. Splitting the Rig: Handheld Switcher vs. Projector Box
+
+The core design decision was separating **what the room sees** from **what I touch**.
+
+On the Surface Pro, I added a tiny full-screen launcher (`omarchy-launch-webapp` with `--start-fullscreen`) that opened a custom touchscreen pad served by `alfred` over our private Tailscale mesh and gated by a local shared key (`rotary-remote.key`). No browser tabs, no URL bar, no tiny mouse targets. Just big thumb-sized buttons matching the exact subcommands of our single stage launcher:
+
+| Button / Cue | What Happens on Alfred (Projector) |
+| --- | --- |
+| `deck` | Opens the 10-slide standalone HTML deck (`deck.html`) walking through Levels 1 through 4 of AI. |
+| `go` | Fires the background website build from `site-prompt.txt` so the room does not sit watching a cursor blink. |
+| `mc` | Switches cleanly to **Market Command** with `PRIVATE ON` enabled and public market views loaded. |
+| `hub` | Brings up the Home Hub and homelab machine overview with friendly names and zero raw IPs. |
+| `site` | Pops open the freshly built single-file responsive website on the projector once the run clears. |
+| `change` | Applies a live edit requested by someone in the room and refreshes the page in front of them. |
+| `quiet` / `loud` | Toggles `makoctl mode -a do-not-disturb` so random desktop popups never hit the projector wall. |
+| `reset` | Restores desktop alerts, tears down the stage windows, and returns `alfred` to normal daily mode. |
+
+Because every action went through one launcher script on `alfred`, I could walk away from the podium with the Surface in one hand, look at the audience instead of a taskbar, and tap once to change what was on the screen behind me.
+
+## 2. The One-Button Trick: Building a Site While Demoing Market Command
+
+The moment that actually lands with a non-technical room is showing concurrency: an AI agent doing real work in the background while you are busy doing something else.
+
+Here is how the cue flow worked:
+
+1. **Kick off the build (`go`):** Right after framing the difference between a chat box and an agent that writes files, one button kicks off the website build from a clean prompt (`site-prompt.txt`): a single standalone HTML file, high contrast, readable on a phone, zero external tracking. In dry runs on `alfred`, the full build finished in about **40 seconds**.
+2. **Switch straight to Market Command (`mc`):** Instead of stalling for 40 seconds, the very next tap brings up **Market Command** live on the projector. I could walk through real public equity and options views (`DECK OPTIONS SPY`, or Deere's `IVYR DE` implied-volatility rank and `HP DE` price history) and talk through how we built our own terminal on top of Arch Linux and live market feeds.
+3. **Pull up the finished site (`site`) and take a live edit (`change`):** By the time I wrapped the Market Command walkthrough, the background build was already sitting there finished. One tap opened the generated site on the wall, and then I could ask someone in the room to change a headline, color, or section and run `change` live while they watched.
+
+Before the talk, I also built a self-contained 10-scene HTML simulator (`sim/index.html`, captured in `FIG. 01` above) to dry-run the pacing and timing from start to finish before ever plugging into a venue projector.
+
+## 3. Stage Guardrails: `PRIVATE ON` and the 40-Second Safety Net
+
+When your daily driver laptop is also your trading and homelab workstation, plugging it into a public projector is a loaded gun unless you put hard rules into the tooling first:
+
+- **Strict `PRIVATE ON` mode in Market Command:** The demo launcher only ever opened public market views (`DECK OPTIONS SPY`, `IVYR DE`, `HP DE`). Portfolio books (`BOOK`, `PORT`), real balances, P/L, account IDs, and raw network addresses were off-limits by rule and closed before HDMI ever got plugged in.
+- **Notifications muted at the OS layer:** `quiet` runs `makoctl mode -a do-not-disturb` on `alfred` so a stray chat ping or background job alert never interrupts the screen mid-sentence.
+- **Hotspot first, projector second:** Connecting `alfred` to the Pixel hotspot happens *before* plugging in HDMI so network tools never splash addresses onto the wall.
+- **Pre-rehearsed fallback (`site-backup/`):** Venue Wi-Fi and hotel cell reception fail at the worst possible moment. Keeping a rehearsed `site-backup/` folder on disk meant even if the internet died mid-sentence, I could keep moving without breaking stride.
+
+## 4. Why Custom Presentation Tooling Sticks Around
+
+The whole switcher took an afternoon to wire up, and the pattern immediately paid for itself again four days later when I turned the exact same Surface Pro into our [STC Forge garage bench console](/blog/surface-forge-touchscreen-console/) for the Ender 3 and local voice Q&A.
+
+Once you stop treating a tablet as a passive consumption screen and treat it as a thin touchscreen front-end over Tailscale to whatever machine is doing the real work, you can build a purpose-built hardware controller for almost any room, workbench, or live demo in an afternoon.
+
+</div>
