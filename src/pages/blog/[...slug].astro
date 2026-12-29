@@ -4,17 +4,23 @@ import BlogPost from '../../layouts/BlogPost.astro';
 
 export async function getStaticPaths() {
 	const posts = await getPosts();
-	return posts.map((post) => ({
+	return posts.map((post, i) => ({
 		params: { slug: post.slug },
-		props: { post, count: posts.length },
+		props: {
+			post,
+			count: posts.length,
+			prev: posts[i + 1] ? { slug: posts[i + 1].slug, title: posts[i + 1].data.title } : null,
+			next: posts[i - 1] ? { slug: posts[i - 1].slug, title: posts[i - 1].data.title } : null,
+		},
 	}));
 }
-type Props = { post: Post; count: number };
+type NavLink = { slug: string; title: string } | null;
+type Props = { post: Post; count: number; prev: NavLink; next: NavLink };
 
-const { post, count } = Astro.props;
+const { post, count, prev, next } = Astro.props;
 const { Content } = await post.render();
 ---
 
-<BlogPost {...post.data} {...postLabel(post)} {count} build={post.id.endsWith('.mdx')}>
+<BlogPost {...post.data} {...postLabel(post)} {count} {prev} {next} build={post.id.endsWith('.mdx')}>
 	<Content />
 </BlogPost>

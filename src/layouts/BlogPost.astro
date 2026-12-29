@@ -2,13 +2,16 @@
 import WorkshopLayout from './WorkshopLayout.astro';
 import type { Post } from '../posts';
 
+type NavLink = { slug: string; title: string } | null;
 type Props = Post['data'] & {
   hideDate?: boolean;
   date?: string;
   count?: number;
   build?: boolean;
+  prev?: NavLink;
+  next?: NavLink;
 };
-const { title, description, heroImage, hideDate, topic, date, dek, count, build } = Astro.props;
+const { title, description, heroImage, hideDate, topic, date, dek, count, build, prev, next } = Astro.props;
 ---
 <WorkshopLayout {title} {description}>
   <article class="canvas-band reader">
@@ -20,6 +23,22 @@ const { title, description, heroImage, hideDate, topic, date, dek, count, build 
     </header>
     {heroImage && <img class="cover" src={heroImage} alt="" />}
     {build ? <slot /> : <div class="prose"><slot /></div>}
+    {(prev || next) && (
+      <nav class="post-nav" aria-label="Article navigation">
+        {prev ? (
+          <a class="post-nav-card post-nav-card--prev" href={`/blog/${prev.slug}/`}>
+            <span class="post-nav-kicker">← Previous</span>
+            <span class="post-nav-title">{prev.title}</span>
+          </a>
+        ) : <span class="post-nav-empty" aria-hidden="true"></span>}
+        {next ? (
+          <a class="post-nav-card post-nav-card--next" href={`/blog/${next.slug}/`}>
+            <span class="post-nav-kicker">Next →</span>
+            <span class="post-nav-title">{next.title}</span>
+          </a>
+        ) : <span class="post-nav-empty" aria-hidden="true"></span>}
+      </nav>
+    )}
     <footer><a href="/writing/">All {count} articles →</a></footer>
   </article>
 </WorkshopLayout>
