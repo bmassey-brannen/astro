@@ -1,105 +1,163 @@
 ---
-import Layout from "../layouts/BlogPost.astro";
+import WorkshopLayout from '../layouts/WorkshopLayout.astro';
 ---
-
-<Layout
-  title="About Me"
-  description="Ben Brannen - Problem Solver Through Technology"
-  pubDate={new Date("September 15 2023")}
-  heroImage="/atl_thon.jpg"
-  hideDate
+<WorkshopLayout
+  title="About"
+  description="Ben Brannen in Waynesboro, Georgia: investing, software, hardware builds, and notes from the home workshop."
 >
-  <h2 style="text-align: left;">My Story!</h2>
-  <p>
-    Hello! I'm Ben, an Atlanta native with a passion for leveraging technology
-    to solve complex problems. Whether it's Model building, automating data
-    flow, scripting, or data analysis my goal is to drive transformational
-    change and deliver immediate value.
-  </p>
+  <section class="canvas-band canvas-band--hero">
+    <div class="press-top-bar">
+      <span><span class="crop-inline">+</span> BENBRANNEN.COM / ABOUT</span>
+      <span>WAYNESBORO, GEORGIA</span>
+      <span>WORKSHOP NOTES <span class="crop-inline">+</span></span>
+    </div>
 
-  <h4>Technical Expertise:</h4>
-  <p><strong>Data and analysis</strong></p>
-  <ul>
-    <li>Google Sheets & Excel Master</li>
-    <li>GSuite Automation</li>
-    <li>Google Apps Scripting, and PowerAutomate</li>
-    <li>Google Analytics</li>
-    <li>
-      Proficient with Tableau, PowerBI, and Looker Studio for data visualization
-    </li>
-    <li>Options research and backtesting in Python with Polygon market data</li>
-    <li>Google Cloud Certified Digital Leader</li>
-  </ul>
-  <p><strong>Programming and systems</strong></p>
-  <ul>
-    <li>Python, SQL, BASH, SQL Server Managment Studio</li>
-    <li>Unix / Linux Terminal</li>
-    <li>Arch Linux with Hyprland as my daily driver</li>
-    <li>Building software with AI coding agents (Claude Code, Codex)</li>
-    <li>Running local AI models on my own hardware (Ollama)</li>
-    <li>Home lab on a private Tailscale network</li>
-    <li>UniFi home network</li>
-    <li>Git and GitHub</li>
-    <li>Explored various JavaScript frameworks(Astro JS, React, Vue)</li>
-    <li>HTML/CSS/JS</li>
-  </ul>
-  <p><strong>Hardware and making</strong></p>
-  <ul>
-    <li>Arduino and Raspberry Pi</li>
-    <li>3d Printing, Occasional CAD modeler</li>
-    <li>Building and restoring computers</li>
-    <li>Installing and customizing operating systems</li>
-  </ul>
+    <div class="about-intro-grid">
+      <div class="about-intro-copy">
+        <span class="specimen-label"><span class="swatch swatch--cobalt"></span>05 / ABOUT</span>
+        <h1 class="about-h1">Ben Brannen.</h1>
+        <p class="about-dek">
+          Originally from Atlanta, now living in Waynesboro, Georgia with my wife, Lily, and our two girls.
+        </p>
+        <div aria-hidden="true" class="jagda-rule">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="about-prose">
+          <p>
+            My career background is in finance, spreadsheets, business intelligence, and building dashboards and internal tools. Somewhere along the way that spilled over into nights and weekends spent learning Linux, wiring up home servers, tinkering with old electronics, and writing my own software for investing and options research.
+          </p>
+          <p>
+            Most of the projects on this site start the same way: something annoys me enough, or catches my curiosity enough, that I want to see if I can build a version of it myself. Some of them stick and get used every week. Plenty of others stay half-finished experiments on the bench. This site is just where I keep track of what worked, what didn't, and how things came together.
+          </p>
+        </div>
+      </div>
 
-  <h4>Personal Projects & Achievements</h4>
-  <p>
-    Beyond the corporate world, I've embarked on personal projects that showcase
-    my technical prowess. For instance, after receiving thousands of photos from
-    my wedding, I developed a Bash script to efficiently organize and store
-    them. Running challenges also excite me. A testament to this is my 102-day
-    running streak, during which I covered over 362 miles! To add a data-driven
-    touch to this achievement, I automated the collection of my running
-    statistics and visualized them in a real-time dashboard.
-  </p>
-  <!-- Ben: one sentence about the trading desk goes here, in your words. -->
+      <figure class="about-lead-plate">
+        <div class="portrait-frame">
+          <div class="portrait-bar">
+            <span>PLATE 01 / ATLANTA MARATHON</span>
+            <span>PORTRAIT PENDING</span>
+          </div>
+          <picture>
+            <source type="image/avif" srcset="/bmbrun_long-800w.avif 800w, /bmbrun_long-1600w.avif 1600w" sizes="(max-width: 1080px) 94vw, 44vw" />
+            <source type="image/webp" srcset="/bmbrun_long-800w.webp 800w, /bmbrun_long-1600w.webp 1600w" sizes="(max-width: 1080px) 94vw, 44vw" />
+            <img
+              src="/bmbrun_long.jpg"
+              alt="Ben Brannen smiling mid-run during the Publix Atlanta Marathon underneath the Atlanta 1996 arch"
+              style="object-position: center 15%;"
+              loading="eager"
+            />
+          </picture>
+        </div>
+        <figcaption class="about-caption">
+          <span class="fig-code">FIG. 01</span>
+          <p>Publix Atlanta Marathon. (Temporary stand-in until a new portrait is uploaded.)</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
 
-  <h4>Education</h4>
-  <p>
-    Graduated in 2017 with a Bachelor's degree in Business Administration, with
-    a concentration in Finance, from Georgia Southern University.
-    <!-- My college years were not just
-    about academics; I was actively involved in various organizations. From
-    being the Executive Vice President of the Southern Investment Association to
-    playing a pivotal role in the Pi Kappa Phi Fraternity, my leadership
-    experiences have shaped me into the individual I am today. -->
-  </p>
+  <section class="canvas-band compact" id="how-it-fits">
+    <span class="specimen-label"><span class="swatch swatch--vermilion"></span>HOW THE PIECES FIT</span>
+    <h2>Small Town Capital, STC-OS, and Market Command</h2>
+    <p class="section-intro">
+      Because a few recurring names show up across the build logs here, this is the plain-English breakdown of how they relate to each other.
+    </p>
 
-  <h4>Personal Highlights & Accomplishments</h4>
-  <ul>
-    <li>
-      <strong>3x Marathon Finisher</strong>
-      <ul>
-        <li>Erlanger Chattanooga Marathon 2021</li>
-        <li>Publix Atlanta Marathon 2023</li>
-        <li>Publix Atlanta Marathon 2024</li>
-      </ul>
-    </li>
-    <li>
-      <a
-        href="https://lookerstudio.google.com/u/0/reporting/29998d2b-7d6e-4f42-b4e7-cfa489bff4a9/page/tlXZD"
-        >102 days straight of 5k+</a
-      >
-    </li>
-    <li>Self-directed guitar player</li>
-    <li>Aspiring developer</li>
-    <li>Avid Skier</li>
-  </ul>
+    <div class="system-spec-grid">
+      <article class="system-spec">
+        <div class="system-spec-kicker">01 · THE UMBRELLA</div>
+        <h3><a href="https://smalltowncap.com">Small Town Capital (STC)</a></h3>
+        <p>
+          The personal umbrella I use for my investing research, home computer infrastructure, and software projects out of Waynesboro across Linux desktops, Windows, macOS, and Raspberry Pis.
+        </p>
+      </article>
 
-  <h4>Let's Connect!</h4>
-  <p>
-    Whether you're here to explore collaboration opportunities, seek guidance, or
-    simply connect, I'm always open to conversations. Connect with me on <a href="https://linkedin.com/in/benjamin-brannen"
-      >LinkedIn</a
-    >.
-  </p>
-</Layout>
+      <article class="system-spec">
+        <div class="system-spec-kicker">02 · THE DESKTOP</div>
+        <h3><a href="/blog/stc-os-arch-hyprland/">STC-OS</a></h3>
+        <p>
+          My custom Arch Linux and Hyprland setup running on <code>alfred</code> and <code>spartan</code>, built around keyboard-driven tiling, terminal workflows, and synchronized themes across machines.
+        </p>
+      </article>
+
+      <article class="system-spec">
+        <div class="system-spec-kicker">03 · THE TERMINAL</div>
+        <h3><a href="/blog/stc-os-arch-hyprland/">Market Command (<code>stc-mc</code>)</a></h3>
+        <p>
+          A keyboard-driven options research and market terminal summoned with <code>Super + M</code>. Built around the things I actually look at: company research, options chains, and managing longer-dated diagonal positions.
+        </p>
+      </article>
+
+      <article class="system-spec">
+        <div class="system-spec-kicker">04 · THE BENCH</div>
+        <h3>Everything Else</h3>
+        <p>
+          Local AI tests on an RTX 4090 (<code>ghost</code>) and an open-air dual Tesla M40 build (<a href="/blog/shadowfax-dual-m40-part-1/">Shadowfax</a>), <a href="https://libertystreetjournal.com">The Liberty Street Journal</a>, <a href="/blog/grandma-mode-macos/">Grandma Mode for macOS</a>, and wiring experiments for a <a href="/blog/1995-jeep-yj-3d-breadboard/">1995 Jeep YJ</a>.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="canvas-band compact" id="background">
+    <span class="specimen-label"><span class="swatch swatch--ochre"></span>BACKGROUND &amp; OFF THE CLOCK</span>
+    <h2>Background, Tools &amp; Away From the Desk</h2>
+
+    <div class="about-columns">
+      <div class="about-col">
+        <h3>Background &amp; Tools</h3>
+        <ul class="about-list">
+          <li><strong>Education:</strong> BBA in Finance, Georgia Southern University (2017).</li>
+          <li><strong>Data &amp; Business Intelligence:</strong> Excel, Google Sheets, Google Apps Script, SQL, Tableau, Power BI, Looker Studio, and Python options analysis.</li>
+          <li><strong>Systems &amp; Tinkering:</strong> Arch Linux + Hyprland, Bash, Tailscale networking, UniFi, local models, Raspberry Pi, Arduino/ESP32, and 3D printing.</li>
+        </ul>
+      </div>
+
+      <div class="about-col">
+        <h3>Off the Clock</h3>
+        <ul class="about-list">
+          <li><strong>Running:</strong> Three marathons finished (Chattanooga 2021, Atlanta 2023 and 2024) plus a <a href="/blog/100dayjouney/">102-day 5K+ running streak</a> (362 miles) logged on <a href="https://www.strava.com/athletes/70063288">Strava</a> and <a href="https://lookerstudio.google.com/u/0/reporting/29998d2b-7d6e-4f42-b4e7-cfa489bff4a9/page/p_24y1t5ln9c">Looker Studio</a>.</li>
+          <li><strong>Guitar &amp; Music:</strong> I play guitar when I can.</li>
+          <li><strong>Outside:</strong> Skiing when I get the chance, spending time with family, and keeping a thirty-year-old Jeep Wrangler running.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="about-personal-band">
+      <figure class="about-personal-plate">
+        <div class="portrait-frame">
+          <div class="portrait-bar">
+            <span>PLATE 02 / OFF THE CLOCK</span>
+            <span>COASTLINE</span>
+          </div>
+          <picture>
+            <source type="image/avif" srcset="/photos/about-off-clock-sunset-800w.avif 800w, /photos/about-off-clock-sunset-1600w.avif 1600w" sizes="(max-width: 1080px) 94vw, 52vw" />
+            <source type="image/webp" srcset="/photos/about-off-clock-sunset-800w.webp 800w, /photos/about-off-clock-sunset-1600w.webp 1600w" sizes="(max-width: 1080px) 94vw, 52vw" />
+            <img
+              src="/photos/about-off-clock-sunset.jpg"
+              alt="Ben Brannen sitting on a driftwood log by the ocean at sunset looking out toward the horizon"
+              loading="eager"
+            />
+          </picture>
+        </div>
+      </figure>
+      <div class="about-personal-note">
+        <span class="fig-code">FIG. 02 / AWAY FROM THE KEYBOARD</span>
+        <p>
+          Most of the posts here are about computers, markets, and wiring diagrams, because those are easy things to photograph and write down. The better half of life happens away from a screen.
+        </p>
+        <p>
+          If something here caught your eye, or you want to trade notes on investing, BI, Linux, or old hardware, feel free to say hello on <a href="https://linkedin.com/in/benjamin-brannen">LinkedIn</a> or <a href="https://github.com/bmassey-brannen">GitHub</a>.
+        </p>
+      </div>
+    </div>
+
+    <footer>
+      <a href="https://linkedin.com/in/benjamin-brannen">LinkedIn</a>
+      <a href="https://github.com/bmassey-brannen">GitHub</a>
+      <a href="https://www.strava.com/athletes/70063288">Strava</a>
+      <a href="https://open.spotify.com/user/1215639802?si=22891895b3614d0a">Spotify</a>
+      <a href="https://smalltowncap.com">Small Town Capital</a>
+    </footer>
+  </section>
+</WorkshopLayout>

@@ -42,7 +42,8 @@ const { title, description } = Astro.props;
 <a class:list={['rail-link', {'is-active': /^\/(writing|blog)\//.test(Astro.url.pathname)}]} href="/writing/" ><span class="rail-num">02</span>Writing &amp; Builds</a>
 <a class="rail-link" href="/#projects"><span class="rail-num">03</span>Projects</a>
 <a class="rail-link" href="/#off-clock"><span class="rail-num">04</span>Off the Clock</a>
-<a class="rail-link" href="https://smalltowncap.com"><span class="rail-num">05</span>Small Town Capital</a>
+<a class:list={['rail-link', {'is-active': /^\/about\/?$/.test(Astro.url.pathname)}]} href="/about/"><span class="rail-num">05</span>About</a>
+<a class="rail-link" href="https://smalltowncap.com"><span class="rail-num">06</span>Small Town Capital</a>
 </nav></div></aside>
     <main class="studio-canvas"><slot /></main>
   </div>

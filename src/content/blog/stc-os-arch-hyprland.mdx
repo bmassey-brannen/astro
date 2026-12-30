@@ -1,20 +1,77 @@
 ---
-title: "STC-OS & Market Command: Building Our Own Arch Linux OS and Bloomberg Terminal"
-description: "An 82-second live recording of our custom Arch Linux and Hyprland desktop (STC-OS), our native Market Command terminal, and the root Polygon data pipe."
-dek: "An 82-second live recording of our custom Arch Linux and Hyprland desktop, our own Bloomberg-style options terminal, and the data pipeline underneath it."
+title: "STC-OS: A Different Approach to Financial Software"
+description: "Building a custom Arch Linux desktop around the way I research, analyze and trade the markets."
+dek: "Building a custom Arch Linux desktop around the way I research, analyze and trade the markets."
 topic: "STC & Builds"
 pubDate: "2026-12-28"
 ---
 
 import StcOsTerminal from '../../components/StcOsTerminal.astro';
+import StcOsThemeGallery from '../../components/StcOsThemeGallery.astro';
 
-<figure class="demo-video-frame">
+<div class="prose">
+
+## How it all started
+
+Back in June, my setup consisted of a Hostinger VPS that I eventually named Root and my Windows desktop, Ghost. I had been playing around with Hermes and wanted to see if an agent running on the VPS could use a local AI model running on my 4090 at home.
+
+That experiment got me interested in Tailscale and the idea of having multiple computers work together.
+
+Somewhere along the way, I took my wife's old MacBook and installed Omarchy on it. Next thing I knew, I was learning Arch Linux, customizing my desktop, experimenting with distributed AI agents and finding excuses to bring more old computers online.
+
+By August, the two machines had turned into four.
+
+It sort of spiraled from there.
+
+## Where Market Command came in
+
+Market Command was originally a website. I spent weeks, if not months, building different iterations of it. The idea was to have a place where I could run screeners, filter options chains, pull up charts and find information on companies I was interested in.
+
+After 10 or so iterations, it still never really clicked. Most of this information was already available through my brokerage account anyways.
+
+Once I was already spending time in Arch Linux and Hyprland, it occurred to me that instead of trying to fit everything into a website, I could build these tools directly into my desktop.
+
+Why couldn't I pull up an options chain or a chart next to whatever I was reading in my browser? Why did everything need to live inside another application?
+
+That's where STC-OS started.
+
+## When things started to click
+
+The first thing that made me realize I might actually have something interesting was, ironically, the demo mode.
+
+We had pulled in a lot of the command conventions from the Bloomberg Terminal and built a terminal that could be summoned at the top of the screen by pressing Super + M.
+
+From there, I started connecting everything. Pulling up a chart, opening an options chain, changing the ticker and watching the other windows update alongside it.
+
+This was probably the first time in all of my iterations of Market Command that I thought, whoa, I actually have something cool here.
+
+The video below gives you an idea of where things stand today.
+
+</div>
+
+<figure class="demo-video-frame" style="margin:28px 0">
 <div class="demo-video-bar"><span>LIVE RECORDING · 1080P · 01:22</span><span>STC-OS (ARCH + HYPRLAND) · PRIVATE DEMO MODE</span></div>
 <video controls playsinline preload="metadata" poster="/photos/stc-os-tiled-live.jpg">
   <source src="/video/stc-os-market-command-demo.mp4" type="video/mp4" />
 </video>
-<figcaption class="demo-video-cap">Real screen capture of STC-OS and Market Command running live: <code>Super+Shift+M</code> panel chords, tiled candlestick charts with implied 1-sigma cones, live options chain with short-call weather, column layouts, Helium browser windows, and one-keystroke theme switching between Bloomberg Amber and Small Town Capital Hunter Green.</figcaption>
+<figcaption class="demo-video-cap">Screen capture of STC-OS and Market Command running live: <code>Super+Shift+M</code> panel chords, tiled candlestick charts with implied 1-sigma cones, options chain with short-call weather, column layouts, Helium browser windows, and one-keystroke theme switching between Bloomberg Amber and Small Town Capital Hunter Green.</figcaption>
 </figure>
+
+<div class="prose">
+
+## The idea behind STC-OS
+
+The whole point of STC-OS is for the experience to be seamless.
+
+Say I'm reading about a company in Helium. Rather than opening another website to look at the stock, I can pull up a chart right next to the browser. From there, I can open an options chain, look at the financials or start working through an idea in the terminal.
+
+Hyprland makes it incredibly easy to move these things around without having to spend half my time arranging windows.
+
+What interests me most is that none of this has to be limited to financial software. The same environment can be used to write code, work with AI agents, build applications, pull in market data and eventually execute trades.
+
+It's all happening on the same desktop.
+
+</div>
 
 <div class="article-plates">
 <figure class="plate-card plate-card--wide">
@@ -25,45 +82,15 @@ import StcOsTerminal from '../../components/StcOsTerminal.astro';
 <figure class="plate-card plate-card--wide">
 <div class="plate-card-bar"><span>FIG. 02 / BLOOMBERG THEME</span><span>ONE KEYSTROKE SWITCH</span></div>
 <img src="/photos/stc-os-bloomberg-live.jpg" alt="The exact same live STC-OS desktop switched to Bloomberg terminal amber via Super+Ctrl+Shift+Space" loading="eager" />
-<figcaption>The exact same live workspace flipped to Bloomberg amber via <code>Super+Ctrl+Shift+Space</code> (32 themes installed).</figcaption>
+<figcaption>The exact same live workspace flipped to Bloomberg amber with a single theme switch.</figcaption>
 </figure>
 </div>
 
 <div class="prose">
 
-## Why Build Both the Operating System and the Terminal
+### Try real `stc-mc` output from `alfred`
 
-A Bloomberg Terminal costs tens of thousands of dollars a year, and even at that price it does not think about LEAPs, diagonals, convexity, or Kelly position sizing the way I actually trade.
-
-The desktop underneath bothered me just as much. Standard operating systems treat trading tools like browser tabs buried under notifications. After moving from Atlanta to Waynesboro, out in Burke County, I built Small Town Capital as one connected network spanning Windows, Mac, Linux, and Raspberry Pis over Tailscale, Herdr, and Hermes. Inside that network, **STC-OS** is our specific Arch Linux and Hyprland desktop build, and **Market Command (`stc-mc`)** is the terminal wired directly into it.
-
-## The Architecture: `root` to `alfred` and `spartan`
-
-- **`root` (Market Data Pipe):** Pulls live and historical Polygon market data via `collector.py`. The API key lives exclusively on `root`; desktop machines never hold broker or feed keys and read clean, dated snapshots over Tailscale.
-- **`alfred` (Always-On Desk & Ops):** Runs STC-OS (Arch Linux + Hyprland), Market Command, daily quantitative routines, and the persistent `herdr` multi-agent control plane.
-- **`spartan` (Daily Driver, Forgejo & Merge Gate):** Runs the exact same STC-OS Arch Linux build, synced in lockstep with `alfred` via `stc-sys-sync`, `stc-apps-sync`, and `apps-common.txt`, and runs the whole-suite merge gate on `stc-options`.
-
-## What We Built in Arch Linux + Hyprland
-
-Every part of the desktop is tuned around keyboard speed and zero wasted motion:
-
-| Layer | How it works on `alfred` and `spartan` |
-| --- | --- |
-| Modal Market Submap (`stc-market-keys.conf`) | Press `Super+Shift+M`, then a single letter to spawn a native panel: `T` `TODAY`, `W` `WATCH`, `C` `@CHAIN`, `G` `@CHART`, `P` `@PAYOFF`, `B` `BOOK`, `R` `ROLLS`, `F` `FIND`, `O` `BLOTTER`, `D` `DECK POSITION`, `M` `DECK MARKET`, `X` `PRIVATE` demo mode. |
-| Tiling & Live Layouts | `Super+Ctrl+0` snaps open market panels into clean columns; `Super+Alt+Shift+Arrows` resizes tiles; `LOAD` sets the active ticker so every `@` window follows in lockstep; `DECK` opens saved grids (`DESK`, `MORNING`, `OPTIONS`, `TRADE`, `EQUITY`). |
-| Workspace Sweep & Recall (`stc-finance-shortcuts.conf`) | `Super+Shift+Backspace` closes every finance panel across all workspaces while remembering their exact layout; `Super+Ctrl+Shift+Backspace` restores every panel in one stroke. |
-| One-Command Theme Engine | `Super+Ctrl+Shift+Space` (or `stc-theme`) re-skins Hyprland borders, Waybar, Ghostty, Chromium, and every native Market Command panel together across 32 installed palettes (`stc`, `bloomberg`, `dune`, `tron`, `stc-grid`, `lord-of-the-rings`, `elden-ring`, `arch`). |
-| Desk Guards & Lock Screen | `Super+W` (`stc-close`) asks before killing a live running terminal; `stc-market-awake.service` blocks sleep and lid suspend during NY market hours (`08:45-16:50 ET`); `hyprlock` renders Ellie on hunter green (`#1E3A2F`) with Noto Serif Display via `lock.py`. |
-
-## The Pricing Detail That Matters
-
-Options math needs an underlying stock price. Using the last stock print breaks as soon as an after-hours trade or upcoming dividend hits, distorting implied volatility across the chain.
-
-For every expiry, Market Command infers the underlying price from **put-call parity** using that expiry's own option quotes. It is a small piece of plumbing, and every volatility, skew, and probability number downstream depends on it.
-
-## Real `stc-mc` CLI Output from `alfred`
-
-Everything below is real verbatim output captured straight from `stc-mc` running on `alfred` (Polygon data piped from `root`, non-commercial snapshot). Click through the six commands and switch across eight of our real `colors.toml` palettes:
+Everything below is verbatim output captured from `stc-mc` running on `alfred` (Polygon data piped from `root`, non-commercial snapshot). Click through the six commands and switch across eight installed `colors.toml` palettes:
 
 </div>
 
@@ -71,30 +98,136 @@ Everything below is real verbatim output captured straight from `stc-mc` running
 
 <div class="prose">
 
-## Full `stc-mc` Command Grammar
+## Synchronized themes across the desk
+
+The original inspiration for theming came from Omarchy, where switching a palette updates the desktop all at once. In STC-OS, that idea grew into a shared theme system (`stc-theme`, powered by `alfred-theme.py` and the original Omarchy templates) that keeps the window manager, terminals, browser chrome, and native Market Command applications pulling from the same `colors.toml` source.
+
+Right now, **32 themes** are installed on both `alfred` and `spartan`: **8 custom STC themes** (`stc`, `bloomberg`, `stc-grid`, `tron`, `dune`, `elden-ring`, `lord-of-the-rings`, `arch`) alongside **24 Omarchy system palettes** (including `jade-horse`, `nord`, `retro-82`, `tokyo-night`, `gruvbox`, `everforest`, `flexoki-light`, and `catppuccin-latte`).
+
+Looking back at the generated theme history on `alfred` from late September through December (133 total theme generations, separating multi-hour sessions from short automated test runs), the palettes that actually stay on screen day to day are `stc`, `jade-horse` (currently active on both `alfred` and `spartan`), `retro-82`, `nord`, `bloomberg`, `stc-grid`, `arch`, `dune`, `tokyo-night`, `elden-ring`, and `tron`.
+
+</div>
+
+<StcOsThemeGallery />
+
+<div class="prose">
+
+### How synchronization actually works across machines
+
+When the active theme changes on `alfred`, a user systemd path unit (`stc-shar-theme.path`) watches `~/.config/stc/current-theme` and triggers `stc-theme-follow` (followed by `stc-bg-follow` for the matching wallpaper). Every machine runs best-effort over Tailscale SSH, so an offline laptop never blocks the rest.
+
+| Machine | OS / Role | What actually syncs | What does not sync |
+| --- | --- | --- | --- |
+| **`alfred`** | Arch + Hyprland (source of truth) | Full desktop: Hyprland borders, STC shell, Ghostty, `btop`, LazyVim, CLIamp, Helium policy, GTK4, Herdr, native Market Command panels, wallpaper. | None (defines the active palette). |
+| **`spartan`** | Arch + Hyprland (full mirror) | Full STC-OS desktop via `stc-theme <name>` + `stc-background`, with theme packs and wallpapers mirrored every 30 minutes by `stc-spartan-sync.timer`. | Laptop-only power/hardware files. |
+| **`surface`** | Arch + Omarchy tablet | Best-effort `omarchy-theme-set <name>`, custom STC theme rsync, and wallpaper whenever awake and reachable on SSH. | Skipped cleanly when asleep. |
+| **`ghost`** | Windows desktop (via WSL2) | Windows Terminal color scheme (`STC Current`), Ghost Herdr `[theme.custom]`, and dual-monitor wallpaper (`STC-Wallpaper` task). | Windows OS chrome and native Win32 apps. |
+| **`shar`** | macOS | Ghostty terminal colors (`stc-current`, hot-reloaded via `SIGUSR2`) and macOS desktop picture (`com.stc.wallpaper`). | macOS window manager chrome. |
+| **`root`, `camino`, `merlin`, `spark`** | Servers & single-purpose devices | None. Headless servers and fixed-purpose displays do not participate in desktop theme sync. | Full desktop theme sync (by design). |
+
+## Do I actually use it?
+
+Not nearly as much as I'd like to.
+
+Most of my time with STC-OS is spent on Alfred, and lately I haven't been on that machine as much. Ghost, my main desktop, still runs Windows. If I had the same experience available on Ghost, I'd probably use it considerably more.
+
+My approach to trading is also relatively long-term. I'm not sitting in front of six charts trying to catch every move throughout the day. A lot of Market Command is built around the things I actually care about: researching companies, finding longer-dated options and managing diagonal positions.
+
+There's still a considerable amount of room for improvement, but for the first time since starting Market Command, I feel like the approach itself makes sense.
+
+## Where this goes from here
+
+STC-OS is part of a much larger project called Small Town Capital.
+
+I've always envisioned Small Town Capital as something that combines elements of a hedge fund and a family office. Investing in public markets is a big part of it, but over time I'd like to diversify into private businesses and real estate.
+
+Living in Waynesboro has also made me think more about what that could look like locally. Ideally, Small Town Capital could eventually help support businesses that bring something worthwhile to the community and contribute to its long-term prosperity.
+
+A lot of what I'm building today revolves around technology, financial research and automation. Having greater control over my own software and infrastructure gives me a foundation to keep exploring those ideas.
+
+For now, STC-OS is an ongoing experiment. There's still plenty to figure out.
+
+{/* Optional future personal expansion slots (if Ben wants to add later):
+    - Customization & desktop habits
+    - Synchronized themes across machines
+    - The infrastructure underneath STC-OS */}
+
+---
+
+## Technical Reference
+
+The sections below document how STC-OS and Market Command are wired up today, what is live versus paper-only, and the shortcuts and commands underneath the desktop.
+
+### Architecture: `root` to `alfred` and `spartan`
+
+- **`root` (Market Data Pipe):** Pulls live and historical Polygon market data via `collector.py`. The API key stays exclusively on `root`; desktop machines never hold feed or broker keys and read clean, dated snapshots over Tailscale.
+- **`alfred` (Always-On Desk & Ops):** Runs STC-OS (Arch Linux + Hyprland), Market Command, daily quantitative routines, and the persistent `herdr` multi-agent control plane.
+- **`spartan` (Daily Driver, Forgejo & Merge Gate):** Runs the same STC-OS Arch Linux build, kept in sync with `alfred` via `stc-sys-sync`, `stc-apps-sync`, and `apps-common.txt`, and runs the whole-suite merge gate on `stc-options`.
+
+### Live vs. Paper Execution Today
+
+- **Real brokerage (Robinhood):** Strictly **read-only**. `POS SYNC` refreshes local position snapshots from the read-only export on `root`, and there are no live real-money order functions in Market Command.
+- **Paper execution:** Order preview, submission, cancellation, and blotter tracking (`SEND`, `CANCEL`, `BLOTTER`) run exclusively against the **Tradier Sandbox (paper money)** alongside a local hand-logged paper ledger (`PAPER`).
+- **Book separation:** `PORT` displays real Robinhood positions and Tradier Sandbox paper positions separately and never combines their totals.
+
+### Options Pricing Methodology
+
+Options math needs a clean underlying stock price. Using the last stock print breaks as soon as an after-hours trade or upcoming dividend hits, distorting implied volatility across the chain.
+
+For every expiry, Market Command infers the underlying price from **put-call parity** using that expiry's own option quotes (falling back to spot only if no parity pair exists). That small piece of plumbing nets out dividends and keeps downstream volatility, skew, and probability estimates consistent.
+
+### Arch Linux + Hyprland Shortcuts & Desktop Layer
+
+| Layer | How it works on `alfred` and `spartan` |
+| --- | --- |
+| Command Bar (`hyprland.conf`) | `Super + M` summons the top Market Command bar (`stc-markets`); `Super + Home` opens the `HOME` desk hub. |
+| Modal Market Submap (`stc-market-keys.conf`) | `Super + Shift + M`, then a single letter opens a native panel: `T` `TODAY`, `W` `WATCH`, `C` `@CHAIN`, `G` `@G` chart, `P` `@PAYOFF`, `B` `BOOK`, `R` `ROLLS`, `K` `CAMP`, `I` `INBOX`, `F` `FIND`, `O` `BLOTTER`, `H` `SYS`, `D` `DECK POSITION`, `M` `DECK MARKET`, `X` `PRIVATE` demo mode, `A` `CHAT`, `/` `GUIDE`. |
+| Tiling & Linked Windows | `LOAD` sets the active ticker so every `@` window updates together; `DECK` opens saved multi-window Hyprland grids (`DESK`, `MORNING`, `OPTIONS`, `TRADE`, `EQUITY`). |
+| Workspace Sweep & Recall (`stc-finance-shortcuts.conf`) | `Super + Shift + Backspace` closes every finance panel across all workspaces while remembering their layout (`WINDOWS CLOSE STC`); `Super + Ctrl + Shift + Backspace` brings them all back (`WINDOWS REOPEN`). |
+| Synchronized Theme Engine | `Super + Ctrl + Shift + Space` (or `stc-theme`) re-skins Hyprland borders, Waybar, Ghostty, Chromium, and every native Market Command panel together across installed Omarchy and custom STC palettes (`stc`, `bloomberg`, `dune`, `tron`, `stc-grid`, `lord-of-the-rings`, `elden-ring`, `arch`). |
+| Desk Guards & Lock Screen | `Super + W` (`stc-close`) confirms before killing a live running terminal; `stc-market-awake.service` blocks sleep and lid suspend during NY market hours (`08:45-16:50 ET`); `hyprlock` renders Ellie on hunter green (`#1E3A2F`) with Noto Serif Display via `lock.py`. |
+
+### Full `stc-mc` Command Grammar
 
 | Domain | Commands |
 | --- | --- |
 | Options & Volatility | `ODDS` (implied finish-beyond & touch probabilities vs. your estimate), `SKEW`, `TERM`, `HIVG` (implied vs. realized vol), `COAT` / `POAT` (8 calls/puts side by side), `OV`, `OSA` (multi-leg P/L & breakevens), `LEAPS` (0.70-0.90 delta), `SHORTS` (diagonal rolls), `CVX` (convexity), `SIZE` (full/half/quarter Kelly), `MOSO`. |
 | Equities & Macro | `BQ` (full quote & yield), `EQS` (screener), `MOST`, `WL` (watchlist sparklines), `COMP`, `BETA`, `CORR`, `DVD`, `FA` (quarterly financials), `DES`, `RV` (relative value vs. peers), `CN` / `TOP` (filtered news), `WEI` (global markets + Treasury yields), `TODAY`, `BREADTH`. |
-| Desk & Automation | `LOAD` (link `@` views), `DECK` (saved multi-window Hyprland grids), `BRIEF` (automated 6:50 AM weekday morning brief), `ROLLS`, `PORT`, `LEDGER`. |
+| Desk, Paper & Portfolio | `LOAD` (link `@` views), `DECK` (saved multi-window Hyprland grids), `BRIEF` (automated 6:50 AM weekday morning brief), `ROLLS`, `PAPER` / `TRADIER` / `SEND` / `BLOTTER` (sandbox paper orders only), `PORT` (real Robinhood read-only vs. paper separated), `LEDGER`. |
 
 </div>
 
-<div class="specimen-strip" style="margin:24px 0">
-<figure class="plate-card">
-<div class="plate-card-bar"><span>FIG. 03 / ALFRED</span><span>LIVE STC-OS</span></div>
-<img src="/photos/alfred-stcos-desk.jpg" alt="Alfred laptop running STC-OS Arch Linux, Hyprland, and Herdr in hunter green" loading="eager" />
-<figcaption>alfred running STC-OS (Arch + Hyprland + Herdr) on the bench.</figcaption>
+<div class="article-plates" style="margin:24px 0">
+<figure class="plate-card plate-card--lead">
+<div class="plate-card-bar"><span>FIG. 03 / MAIN DESK</span><span>STC MONITOR + ALFRED</span></div>
+<picture>
+  <source type="image/avif" srcset="/photos/workshop-desk-alt-800w.avif 800w, /photos/workshop-desk-alt-1600w.avif 1600w" sizes="(max-width: 760px) 94vw, 44vw" />
+  <source type="image/webp" srcset="/photos/workshop-desk-alt-800w.webp 800w, /photos/workshop-desk-alt-1600w.webp 1600w" sizes="(max-width: 760px) 94vw, 44vw" />
+  <img src="/photos/workshop-desk-alt.jpg" alt="Main desk on Brannen St showing the STC Ellie wallpaper on the primary monitor, Alfred laptop on the left, mechanical keyboard, and Ghost behind" loading="eager" />
+</picture>
+<figcaption>The main desk: STC ultrawide monitor, Alfred laptop on the left, mechanical keyboard, and Ghost behind.</figcaption>
 </figure>
-<figure class="plate-card">
-<div class="plate-card-bar"><span>FIG. 04 / HYPRLOCK</span><span>ARCH LINUX</span></div>
-<img src="/photos/stc-os-lockscreen.png" alt="Actual STC-OS Hyprlock lock screen on alfred with Ellie on hunter green" loading="eager" />
-<figcaption>Actual live Hyprlock capture on alfred rendered on hunter green #1E3A2F.</figcaption>
+<figure class="plate-card plate-card--lead">
+<div class="plate-card-bar"><span>FIG. 04 / ALFRED</span><span>LIVE STC-OS</span></div>
+<picture>
+  <source type="image/avif" srcset="/photos/alfred-stcos-desk-800w.avif 800w, /photos/alfred-stcos-desk-1600w.avif 1600w" sizes="(max-width: 760px) 94vw, 44vw" />
+  <source type="image/webp" srcset="/photos/alfred-stcos-desk-800w.webp 800w, /photos/alfred-stcos-desk-1600w.webp 1600w" sizes="(max-width: 760px) 94vw, 44vw" />
+  <img src="/photos/alfred-stcos-desk.jpg" alt="Alfred laptop running STC-OS Arch Linux, Hyprland, and Herdr in hunter green on the desk" loading="eager" />
+</picture>
+<figcaption>Alfred running STC-OS (Arch Linux, Hyprland, and Herdr) on the desk.</figcaption>
 </figure>
-<figure class="plate-card">
-<div class="plate-card-bar"><span>FIG. 05 / SPARK</span><span>STC MARKET</span></div>
-<img src="/photos/spark-market-screen.jpg" alt="Bare Raspberry Pi desk screen running live STC Market sparklines" loading="eager" />
+<figure class="plate-card plate-card--lead">
+<div class="plate-card-bar"><span>FIG. 05 / HYPRLOCK</span><span>ARCH LINUX</span></div>
+<img src="/photos/stc-os-lockscreen.png" alt="Actual STC-OS Hyprlock lock screen on alfred with Ellie on hunter green" loading="eager" style="object-fit: cover;" />
+<figcaption>Live Hyprlock capture on alfred rendered on hunter green #1E3A2F.</figcaption>
+</figure>
+<figure class="plate-card plate-card--lead">
+<div class="plate-card-bar"><span>FIG. 06 / SPARK</span><span>STC MARKET</span></div>
+<picture>
+  <source type="image/avif" srcset="/photos/spark-market-screen-800w.avif 800w, /photos/spark-market-screen-1600w.avif 1600w" sizes="(max-width: 760px) 94vw, 44vw" />
+  <source type="image/webp" srcset="/photos/spark-market-screen-800w.webp 800w, /photos/spark-market-screen-1600w.webp 1600w" sizes="(max-width: 760px) 94vw, 44vw" />
+  <img src="/photos/spark-market-screen.jpg" alt="Bare Raspberry Pi desk screen running live STC Market sparklines" loading="eager" />
+</picture>
 <figcaption>Spark sitting under the main monitor running live STC Market.</figcaption>
 </figure>
 </div>

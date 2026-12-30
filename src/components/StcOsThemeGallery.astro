@@ -1,0 +1,746 @@
+---
+import themeCatalog from '../data/stc-themes-32.json';
+
+const themes = themeCatalog.themes;
+const byId = Object.fromEntries(themes.map((t) => [t.id, t]));
+
+const featuredIds = [
+  'stc',
+  'jade-horse',
+  'bloomberg',
+  'tron',
+  'dune',
+  'lord-of-the-rings',
+  'elden-ring',
+  'stc-grid',
+  'nord',
+  'retro-82',
+  'tokyo-night',
+  'flexoki-light',
+];
+
+const featuredNotes: Record<string, string> = {
+  'stc': 'Daily home base · 11 sessions (~512h)',
+  'jade-horse': 'Currently live on alfred + spartan + surface (~494h)',
+  'bloomberg': 'Classic amber desk · 8 sessions (~242h)',
+  'tron': 'Electric cyan grid · 5 sessions (~21h)',
+  'dune': 'Arrakis sand & spice · 1 sustained stretch (~44h)',
+  'lord-of-the-rings': 'Middle-earth forest & parchment · custom STC',
+  'elden-ring': 'Tarnished gold & obsidian · 2 sessions (~34h)',
+  'stc-grid': 'High-contrast STC grid · 2 sessions (~104h)',
+  'nord': 'Most-returned Omarchy palette · 15 sessions (~293h)',
+  'retro-82': 'Two-week stretch Nov–Dec (~377h)',
+  'tokyo-night': 'Deep indigo Omarchy palette · 2 sessions (~38h)',
+  'flexoki-light': 'Warm paper light-mode contrast palette',
+};
+
+const featuredThemes = featuredIds.map((id) => byId[id]).filter(Boolean);
+const initialTheme = byId['jade-horse'] || featuredThemes[0];
+---
+
+<section class="theme-lab" id="theme-explorer" aria-label="Interactive STC-OS 32-theme gallery and cross-machine sync preview">
+  <div class="theme-lab-bar">
+    <span>INTERACTIVE THEME EXPLORER · ALL {themeCatalog.total_installed} INSTALLED PALETTES ({themeCatalog.custom_count} STC + {themeCatalog.system_count} OMARCHY)</span>
+    <span id="tl-active-badge">LIVE ON ALFRED &amp; SPARTAN: {themeCatalog.current_alfred.toUpperCase()}</span>
+  </div>
+
+  <p class="theme-lab-disclosure">
+    Every preview below is an isolated, privacy-clean workspace render driven verbatim by the real <code>colors.toml</code> tokens installed on <code>alfred</code> and synced to <code>spartan</code>. Click any of the 12 gallery cards or explore all 32 installed themes below.
+  </p>
+
+  <!-- LIVE DUAL-MACHINE INTERACTIVE STAGE -->
+  <div
+    class="tl-stage"
+    id="tl-stage"
+    style={`--t-bg:${initialTheme.background};--t-fg:${initialTheme.foreground};--t-acc:${initialTheme.accent};--t-c0:${initialTheme.color0};--t-c1:${initialTheme.color1};--t-c2:${initialTheme.color2};--t-c3:${initialTheme.color3};--t-c4:${initialTheme.color4};--t-c5:${initialTheme.color5};--t-c6:${initialTheme.color6};--t-c8:${initialTheme.color8};`}
+  >
+    <div class="tl-stage-grid">
+      <!-- ALFRED PRIMARY WORKSPACE -->
+      <div class="tl-desktop">
+        <div class="tl-waybar">
+          <span class="tl-wb-left"><strong>STC</strong> 1 2 3 4 · <span id="tl-wb-name">{initialTheme.label}</span></span>
+          <span class="tl-wb-mid">SPY 594.20 +0.42% · VIX 14.8</span>
+          <span class="tl-wb-right">alfred · Hyprland</span>
+        </div>
+        <div class="tl-cmdbar">
+          <span class="tl-cmd-key">Super+M</span>
+          <span class="tl-cmd-input">LOAD SPY · DECK OPTIONS · stc-theme <span id="tl-cmd-slug">{initialTheme.id}</span></span>
+          <span class="tl-cmd-tag" id="tl-cmd-group">{initialTheme.group === 'stc-custom' ? 'STC CUSTOM' : 'OMARCHY'}</span>
+        </div>
+        <div class="tl-tiles">
+          <div class="tl-win tl-win--active">
+            <div class="tl-win-head"><span>CHART SPY · 1D + 1σ CONE</span><span>ACTIVE BORDER</span></div>
+            <svg viewBox="0 0 260 96" class="tl-chart-svg" aria-hidden="true">
+              <line x1="8" y1="22" x2="252" y2="22" class="tl-grid-line" />
+              <line x1="8" y1="48" x2="252" y2="48" class="tl-grid-line" />
+              <line x1="8" y1="74" x2="252" y2="74" class="tl-grid-line" />
+              <!-- 1-sigma cone -->
+              <polygon points="184,40 248,18 248,66" class="tl-cone" />
+              <line x1="184" y1="40" x2="248" y2="18" class="tl-cone-edge" />
+              <line x1="184" y1="40" x2="248" y2="66" class="tl-cone-edge" />
+              <!-- Candles -->
+              <g class="tl-up"><line x1="24" y1="56" x2="24" y2="74" /><rect x="20" y="60" width="8" height="10" /></g>
+              <g class="tl-dn"><line x1="42" y1="58" x2="42" y2="78" /><rect x="38" y="62" width="8" height="11" /></g>
+              <g class="tl-up"><line x1="60" y1="50" x2="60" y2="70" /><rect x="56" y="53" width="8" height="12" /></g>
+              <g class="tl-up"><line x1="78" y1="42" x2="78" y2="60" /><rect x="74" y="45" width="8" height="11" /></g>
+              <g class="tl-dn"><line x1="96" y1="46" x2="96" y2="64" /><rect x="92" y="49" width="8" height="9" /></g>
+              <g class="tl-up"><line x1="114" y1="36" x2="114" y2="56" /><rect x="110" y="40" width="8" height="12" /></g>
+              <g class="tl-up"><line x1="132" y1="32" x2="132" y2="50" /><rect x="128" y="35" width="8" height="10" /></g>
+              <g class="tl-dn"><line x1="150" y1="38" x2="150" y2="54" /><rect x="146" y="41" width="8" height="8" /></g>
+              <g class="tl-up"><line x1="168" y1="30" x2="168" y2="48" /><rect x="164" y="34" width="8" height="10" /></g>
+              <g class="tl-up"><line x1="184" y1="28" x2="184" y2="45" /><rect x="180" y="32" width="8" height="9" /></g>
+            </svg>
+          </div>
+          <div class="tl-win">
+            <div class="tl-win-head"><span>CHAIN SPY · 45D</span><span>IV 16.4%</span></div>
+            <div class="tl-chain-rows">
+              <div><span>590C</span><span class="tl-pos">0.62Δ</span><span>14.85</span></div>
+              <div><span>595C</span><span class="tl-acc-txt">0.51Δ</span><span>11.20</span></div>
+              <div><span>600C</span><span class="tl-pos">0.40Δ</span><span>8.10</span></div>
+              <div><span>610C</span><span class="tl-warn">0.21Δ</span><span>3.65</span></div>
+            </div>
+          </div>
+          <div class="tl-win tl-win--term">
+            <div class="tl-win-head"><span>ghostty · stc-theme-follow</span><span>LIVE SYNC</span></div>
+            <pre class="tl-term-out"><span class="tl-acc-txt">[beemo@alfred ~]$</span> stc-theme <span id="tl-term-slug">{initialTheme.id}</span>
+<span class="tl-pos">✓</span> Hyprland borders, STC shell, Ghostty, Helium, Herdr
+<span class="tl-pos">✓</span> spartan: stc-theme <span id="tl-term-spartan">{initialTheme.id}</span> (full desktop)
+<span class="tl-warn">→</span> surface: omarchy · ghost: WT+bg · shar: Ghostty+bg</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- SPARTAN SYNC MIRROR + PALETTE READOUT -->
+      <div class="tl-sync-panel">
+        <div class="tl-spartan-box" id="tl-spartan-box">
+          <div class="tl-spartan-bar">
+            <span>SPARTAN · MIRROR</span>
+            <span class="tl-sync-dot">SYNCED</span>
+          </div>
+          <div class="tl-spartan-mini">
+            <div class="tl-mini-top"><span>STC · spartan</span><span id="tl-spartan-name">{initialTheme.id}</span></div>
+            <div class="tl-mini-panes">
+              <div class="tl-mini-p tl-mini-p--act">TODAY<br/>SPY +0.4%<br/>QQQ +0.6%</div>
+              <div class="tl-mini-p">FORGEJO<br/>stc-options<br/>PASS</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-meta-card">
+          <div class="tl-meta-title" id="tl-meta-title">{initialTheme.label}</div>
+          <div class="tl-meta-sub" id="tl-meta-sub">{featuredNotes[initialTheme.id] || `${initialTheme.group === 'stc-custom' ? 'Custom STC theme' : 'Omarchy system palette'} · ${initialTheme.mode} mode`}</div>
+          <div class="tl-swatches" id="tl-swatches">
+            <span style={`background:${initialTheme.background}`} title={`BG ${initialTheme.background}`}></span>
+            <span style={`background:${initialTheme.foreground}`} title={`FG ${initialTheme.foreground}`}></span>
+            <span style={`background:${initialTheme.accent}`} title={`ACCENT ${initialTheme.accent}`}></span>
+            <span style={`background:${initialTheme.color1}`} title={`C1 ${initialTheme.color1}`}></span>
+            <span style={`background:${initialTheme.color2}`} title={`C2 ${initialTheme.color2}`}></span>
+            <span style={`background:${initialTheme.color3}`} title={`C3 ${initialTheme.color3}`}></span>
+            <span style={`background:${initialTheme.color4}`} title={`C4 ${initialTheme.color4}`}></span>
+            <span style={`background:${initialTheme.color6}`} title={`C6 ${initialTheme.color6}`}></span>
+          </div>
+          <div class="tl-hex-line" id="tl-hex-line">
+            BG <code>{initialTheme.background}</code> · FG <code>{initialTheme.foreground}</code> · ACCENT <code>{initialTheme.accent}</code>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12-THEME VISUAL WORKSPACE GALLERY -->
+  <div class="tl-subhead">
+    <span>12 REPRESENTATIVE WORKSPACES (CLICK ANY CARD TO INSPECT ABOVE)</span>
+    <span>8 STC CUSTOM + 4 CONTRASTING OMARCHY</span>
+  </div>
+  <div class="tl-gallery-grid">
+    {featuredThemes.map((t) => (
+      <button
+        type="button"
+        class:list={['tl-card', { 'is-selected': t.id === initialTheme.id }]}
+        data-theme-id={t.id}
+        style={`--c-bg:${t.background};--c-fg:${t.foreground};--c-acc:${t.accent};--c-c1:${t.color1};--c-c2:${t.color2};--c-c3:${t.color3};--c-c4:${t.color4};--c-c6:${t.color6};--c-c8:${t.color8};`}
+      >
+        <div class="tl-card-screen">
+          <div class="tl-cs-bar">
+            <span>{t.id}</span>
+            <span>{t.mode.toUpperCase()}</span>
+          </div>
+          <div class="tl-cs-body">
+            <div class="tl-cs-win tl-cs-win--act">
+              <svg viewBox="0 0 90 34" aria-hidden="true">
+                <polyline points="4,26 18,22 30,24 44,14 58,17 72,9 86,12" fill="none" stroke="var(--c-acc)" stroke-width="2" />
+                <polygon points="62,13 86,5 86,23" fill="var(--c-acc)" opacity="0.22" />
+              </svg>
+            </div>
+            <div class="tl-cs-col">
+              <div class="tl-cs-win">
+                <span class="tl-dot-g"></span><span class="tl-dot-r"></span><span class="tl-dot-y"></span>
+              </div>
+              <div class="tl-cs-win tl-cs-win--bars">
+                <i style="width:78%;background:var(--c-c2)"></i>
+                <i style="width:55%;background:var(--c-acc)"></i>
+                <i style="width:64%;background:var(--c-c4)"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tl-card-foot">
+          <strong>{t.label}</strong>
+          <span>{featuredNotes[t.id]}</span>
+        </div>
+      </button>
+    ))}
+  </div>
+
+  <!-- ALL 32 INSTALLED THEMES EXPLORER -->
+  <div class="tl-all-wrap">
+    <div class="tl-all-head">
+      <span>EXPLORE ALL {themeCatalog.total_installed} INSTALLED THEMES</span>
+      <div class="tl-filters" role="group" aria-label="Filter themes">
+        <button type="button" class="tl-filter is-active" data-filter="all">All (32)</button>
+        <button type="button" class="tl-filter" data-filter="stc-custom">STC Custom (8)</button>
+        <button type="button" class="tl-filter" data-filter="omarchy-system">Omarchy (24)</button>
+        <button type="button" class="tl-filter" data-filter="sustained">Used in Sessions (12)</button>
+        <button type="button" class="tl-filter" data-filter="light">Light (3)</button>
+      </div>
+    </div>
+    <div class="tl-pills" id="tl-pills">
+      {themes.map((t) => (
+        <button
+          type="button"
+          class:list={['tl-pill', { 'is-selected': t.id === initialTheme.id }]}
+          data-theme-id={t.id}
+          data-group={t.group}
+          data-mode={t.mode}
+          data-sustained={t.sustained_sessions > 0 ? '1' : '0'}
+        >
+          <span class="tl-pill-dots" aria-hidden="true">
+            <i style={`background:${t.background}`}></i>
+            <i style={`background:${t.accent}`}></i>
+            <i style={`background:${t.color2}`}></i>
+          </span>
+          <span>{t.label}</span>
+          {t.sustained_sessions > 0 && <em class="tl-pill-hrs">{Math.round(t.est_hours)}h</em>}
+        </button>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ themes, featuredNotes }}>
+  const map = Object.fromEntries(themes.map((t) => [t.id, t]));
+  const stage = document.getElementById('tl-stage');
+  const spartanBox = document.getElementById('tl-spartan-box');
+
+  function selectTheme(id) {
+    const t = map[id];
+    if (!t || !stage) return;
+    stage.style.setProperty('--t-bg', t.background);
+    stage.style.setProperty('--t-fg', t.foreground);
+    stage.style.setProperty('--t-acc', t.accent);
+    stage.style.setProperty('--t-c0', t.color0);
+    stage.style.setProperty('--t-c1', t.color1);
+    stage.style.setProperty('--t-c2', t.color2);
+    stage.style.setProperty('--t-c3', t.color3);
+    stage.style.setProperty('--t-c4', t.color4);
+    stage.style.setProperty('--t-c5', t.color5);
+    stage.style.setProperty('--t-c6', t.color6);
+    stage.style.setProperty('--t-c8', t.color8);
+
+    const setText = (elId, val) => { const el = document.getElementById(elId); if (el) el.textContent = val; };
+    setText('tl-wb-name', t.label);
+    setText('tl-cmd-slug', t.id);
+    setText('tl-cmd-group', t.group === 'stc-custom' ? 'STC CUSTOM' : 'OMARCHY');
+    setText('tl-term-slug', t.id);
+    setText('tl-term-spartan', t.id);
+    setText('tl-spartan-name', t.id);
+    setText('tl-meta-title', t.label);
+    const sub = featuredNotes[t.id] || (
+      (t.group === 'stc-custom' ? 'Custom STC theme' : 'Omarchy system palette') +
+      ' · ' + t.mode + ' mode' +
+      (t.sustained_sessions > 0 ? ` · ${t.sustained_sessions} sustained session(s)` : ' · installed palette')
+    );
+    setText('tl-meta-sub', sub);
+
+    const sw = document.getElementById('tl-swatches');
+    if (sw) {
+      const cols = [t.background, t.foreground, t.accent, t.color1, t.color2, t.color3, t.color4, t.color6];
+      sw.innerHTML = cols.map((c) => `<span style="display:block;height:18px;border:1px solid rgba(0,0,0,0.22);background:${c}" title="${c}"></span>`).join('');
+    }
+    const hl = document.getElementById('tl-hex-line');
+    if (hl) {
+      hl.innerHTML = `BG <code>${t.background}</code> · FG <code>${t.foreground}</code> · ACCENT <code>${t.accent}</code>`;
+    }
+
+    document.querySelectorAll('[data-theme-id]').forEach((btn) => {
+      btn.classList.toggle('is-selected', btn.getAttribute('data-theme-id') === id);
+    });
+
+    if (spartanBox) {
+      spartanBox.classList.remove('is-pulsing');
+      void spartanBox.offsetWidth;
+      spartanBox.classList.add('is-pulsing');
+    }
+  }
+
+  document.querySelectorAll('[data-theme-id]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-theme-id');
+      if (id) selectTheme(id);
+    });
+  });
+
+  document.querySelectorAll('.tl-filter').forEach((fbtn) => {
+    fbtn.addEventListener('click', () => {
+      const mode = fbtn.getAttribute('data-filter');
+      document.querySelectorAll('.tl-filter').forEach((b) => b.classList.toggle('is-active', b === fbtn));
+      document.querySelectorAll('#tl-pills .tl-pill').forEach((pill) => {
+        const show =
+          mode === 'all' ||
+          (mode === 'stc-custom' && pill.getAttribute('data-group') === 'stc-custom') ||
+          (mode === 'omarchy-system' && pill.getAttribute('data-group') === 'omarchy-system') ||
+          (mode === 'sustained' && pill.getAttribute('data-sustained') === '1') ||
+          (mode === 'light' && pill.getAttribute('data-mode') === 'light');
+        pill.style.display = show ? '' : 'none';
+      });
+    });
+  });
+</script>
+
+<style>
+  .theme-lab {
+    margin: 28px 0 34px;
+    border: 1.5px solid var(--rule-heavy);
+    background: var(--bg);
+  }
+  .theme-lab-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding: 9px 14px;
+    border-bottom: 1.5px solid var(--rule-heavy);
+    background: var(--surface-hover);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+  }
+  .theme-lab-disclosure {
+    margin: 0;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--rule-light);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--ink-muted);
+  }
+  .theme-lab-disclosure code {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink);
+  }
+
+  /* Live Dual-Machine Stage */
+  .tl-stage {
+    padding: 16px;
+    background: #f4f4f2;
+    border-bottom: 1.5px solid var(--rule-heavy);
+  }
+  .tl-stage-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr);
+    gap: 14px;
+    align-items: stretch;
+  }
+  .tl-desktop {
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    background: var(--t-bg);
+    color: var(--t-fg);
+    border: 1.5px solid var(--t-acc);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: var(--mono);
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+  }
+  .tl-waybar {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 10px;
+    padding: 4px 7px;
+    border: 1px solid var(--t-c8);
+    background: color-mix(in srgb, var(--t-bg) 85%, var(--t-c0));
+  }
+  .tl-wb-left strong { color: var(--t-acc); }
+  .tl-wb-mid { color: var(--t-c2); }
+  .tl-cmdbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 8px;
+    border: 1.5px solid var(--t-acc);
+    font-size: 10.5px;
+    background: var(--t-bg);
+  }
+  .tl-cmd-key {
+    background: var(--t-acc);
+    color: var(--t-bg);
+    font-weight: 700;
+    padding: 1px 5px;
+    font-size: 9.5px;
+  }
+  .tl-cmd-input { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tl-cmd-tag { font-size: 9px; color: var(--t-c3); font-weight: 700; }
+
+  .tl-tiles {
+    display: grid;
+    grid-template-columns: 1.35fr 0.95fr;
+    gap: 6px;
+  }
+  .tl-win {
+    border: 1px solid var(--t-c8);
+    padding: 6px;
+    background: var(--t-bg);
+    min-width: 0;
+  }
+  .tl-win--active { border: 1.5px solid var(--t-acc); }
+  .tl-win--term { grid-column: 1 / -1; }
+  .tl-win-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    color: var(--t-c8);
+    border-bottom: 1px solid color-mix(in srgb, var(--t-c8) 45%, transparent);
+    padding-bottom: 3px;
+    margin-bottom: 5px;
+  }
+  .tl-win--active .tl-win-head { color: var(--t-acc); }
+  .tl-chart-svg { width: 100%; height: auto; display: block; }
+  .tl-grid-line { stroke: var(--t-c8); stroke-width: 0.5; opacity: 0.35; }
+  .tl-cone { fill: var(--t-acc); opacity: 0.16; }
+  .tl-cone-edge { stroke: var(--t-acc); stroke-width: 1; stroke-dasharray: 3 2; }
+  .tl-up line { stroke: var(--t-c2); stroke-width: 1.2; }
+  .tl-up rect { fill: var(--t-c2); }
+  .tl-dn line { stroke: var(--t-c1); stroke-width: 1.2; }
+  .tl-dn rect { fill: var(--t-c1); }
+
+  .tl-chain-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 10px;
+  }
+  .tl-chain-rows > div {
+    display: flex;
+    justify-content: space-between;
+    padding: 2px 3px;
+    border-bottom: 1px dashed color-mix(in srgb, var(--t-c8) 35%, transparent);
+  }
+  .tl-pos { color: var(--t-c2); font-weight: 700; }
+  .tl-warn { color: var(--t-c3); font-weight: 700; }
+  .tl-acc-txt { color: var(--t-acc); font-weight: 700; }
+
+  .tl-term-out {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 10px;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--t-fg);
+  }
+
+  /* Spartan Sync Mirror + Meta */
+  .tl-sync-panel {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .tl-spartan-box {
+    background: var(--t-bg);
+    color: var(--t-fg);
+    border: 1.5px solid var(--t-acc);
+    padding: 8px;
+    font-family: var(--mono);
+    transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+  }
+  .tl-spartan-box.is-pulsing {
+    outline: 2px solid var(--t-acc);
+    outline-offset: 2px;
+  }
+  .tl-spartan-bar {
+    display: flex;
+    justify-content: space-between;
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--t-acc);
+    margin-bottom: 6px;
+  }
+  .tl-sync-dot {
+    background: var(--t-c2);
+    color: var(--t-bg);
+    padding: 1px 5px;
+    font-size: 8.5px;
+  }
+  .tl-mini-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    padding: 3px 5px;
+    border: 1px solid var(--t-c8);
+    margin-bottom: 5px;
+  }
+  .tl-mini-panes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+  }
+  .tl-mini-p {
+    border: 1px solid var(--t-c8);
+    padding: 5px;
+    font-size: 9px;
+    line-height: 1.4;
+  }
+  .tl-mini-p--act { border-color: var(--t-acc); }
+
+  .tl-meta-card {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--rule-heavy);
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .tl-meta-title {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.15;
+  }
+  .tl-meta-sub {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    line-height: 1.4;
+  }
+  .tl-swatches {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 3px;
+    margin-top: 2px;
+  }
+  .tl-swatches span {
+    display: block;
+    height: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+  }
+  .tl-hex-line {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+  .tl-hex-line code { color: var(--ink); font-weight: 600; }
+
+  /* 12-Card Visual Gallery */
+  .tl-subhead {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--rule-light);
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+  }
+  .tl-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    padding: 14px;
+    border-bottom: 1.5px solid var(--rule-heavy);
+  }
+  .tl-card {
+    appearance: none;
+    text-align: left;
+    padding: 0;
+    border: 1px solid var(--rule-light);
+    background: var(--bg);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 140ms ease;
+  }
+  .tl-card:hover { border-color: var(--ink); }
+  .tl-card.is-selected {
+    border: 2px solid var(--vermilion);
+  }
+  .tl-card-screen {
+    background: var(--c-bg);
+    color: var(--c-fg);
+    padding: 7px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-family: var(--mono);
+    overflow: hidden;
+  }
+  .tl-cs-bar {
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.5px;
+    color: var(--c-acc);
+    border-bottom: 1px solid color-mix(in srgb, var(--c-c8) 45%, transparent);
+    padding-bottom: 3px;
+  }
+  .tl-cs-body {
+    display: grid;
+    grid-template-columns: 1.3fr 0.85fr;
+    gap: 5px;
+    height: 54px;
+    overflow: hidden;
+  }
+  .tl-cs-col {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-height: 0;
+  }
+  .tl-cs-win {
+    border: 1px solid color-mix(in srgb, var(--c-c8) 60%, transparent);
+    padding: 3px;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .tl-cs-win--act { border: 1.5px solid var(--c-acc); }
+  .tl-cs-win--act svg { width: 100%; height: 100%; display: block; max-height: 44px; }
+  .tl-dot-g, .tl-dot-r, .tl-dot-y { width: 5px; height: 5px; display: inline-block; }
+  .tl-dot-g { background: var(--c-c2); }
+  .tl-dot-r { background: var(--c-c1); }
+  .tl-dot-y { background: var(--c-c3); }
+  .tl-cs-win--bars {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 3px;
+  }
+  .tl-cs-win--bars i { display: block; height: 3px; }
+  .tl-card-foot {
+    padding: 7px 9px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .tl-card-foot strong {
+    font-family: var(--serif);
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .tl-card-foot span {
+    font-size: 11px;
+    line-height: 1.35;
+    color: var(--ink-muted);
+  }
+
+  /* All 32 Themes Explorer */
+  .tl-all-wrap {
+    padding: 12px 14px 14px;
+    background: var(--bg);
+  }
+  .tl-all-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+  }
+  .tl-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .tl-filter {
+    appearance: none;
+    border: 1px solid var(--rule-light);
+    background: var(--bg);
+    color: var(--ink-muted);
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 4px 8px;
+    cursor: pointer;
+  }
+  .tl-filter.is-active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+  }
+  .tl-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tl-pill {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 9px;
+    border: 1px solid var(--rule-light);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .tl-pill:hover { border-color: var(--ink); background: var(--surface-hover); }
+  .tl-pill.is-selected {
+    border-color: var(--vermilion);
+    background: var(--surface-hover);
+    font-weight: 700;
+  }
+  .tl-pill-dots {
+    display: inline-flex;
+    gap: 2px;
+  }
+  .tl-pill-dots i {
+    width: 8px;
+    height: 8px;
+    display: inline-block;
+    border: 1px solid rgba(0, 0, 0, 0.22);
+  }
+  .tl-pill-hrs {
+    font-style: normal;
+    font-size: 9.5px;
+    color: var(--ink-muted);
+  }
+
+  @media (max-width: 900px) {
+    .tl-stage-grid { grid-template-columns: 1fr; }
+    .tl-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .tl-gallery-grid { grid-template-columns: 1fr; }
+    .tl-tiles { grid-template-columns: 1fr; }
+  }
+</style>

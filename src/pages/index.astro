@@ -4,14 +4,16 @@ import PostRows from '../components/PostRows.astro';
 import { getPosts } from '../posts';
 
 const posts = await getPosts();
+const featuredSlugs = new Set(['stc-os-arch-hyprland', '1995-jeep-yj-3d-breadboard']);
+const indexPosts = posts.filter((p) => !featuredSlugs.has(p.slug)).slice(0, 6);
 ---
 <WorkshopLayout title="Digital Workshop">
 
 <section class="canvas-band canvas-band--hero" id="bench">
 <div class="press-top-bar">
-<span><span class="crop-inline">+</span> BENBRANNEN.COM / DIGITAL WORKSHOP</span>
-<span>SMALL TOWN CAPITAL · 2026 BUILD LOG</span>
-<span>ATLANTA → BURKE COUNTY, GA <span class="crop-inline">+</span></span>
+<span><span class="crop-inline">+</span> BENBRANNEN.COM / WORKSHOP NOTEBOOK</span>
+<span>WAYNESBORO, GEORGIA</span>
+<span>NOTES &amp; BUILDS <span class="crop-inline">+</span></span>
 </div>
 <div class="hero-grid">
 <div class="hero-left">
@@ -19,96 +21,233 @@ const posts = await getPosts();
 <span class="specimen-label"><span class="swatch swatch--vermilion"></span>01 / THE BENCH</span>
 </div>
 <h1 class="hero-h1">
-              Ben Brannen.
-              <span class="hero-place">From Atlanta to Burke County, Georgia.</span>
+  Ben Brannen.
+  <span class="hero-place">Investing, software, hardware, and everyday experiments.</span>
 </h1>
 <div aria-hidden="true" class="jagda-rule">
 <span></span><span></span><span></span><span></span>
 </div>
 <div class="hero-prose">
-  <p>From Atlanta to Waynesboro, Georgia, raising two little girls with my wife, Lily.</p>
-  <p>Through <a href="https://smalltowncap.com">Small Town Capital</a>, I run a multi-machine network across Windows, Mac, Linux, and Raspberry Pis, anchored by my Arch Linux build (<a href="/blog/stc-os-arch-hyprland/">STC-OS</a>) and custom options terminal (Market Command), alongside a local RTX 4090, <a href="https://libertystreetjournal.com">The Liberty Street Journal</a>, and a 1995 Jeep YJ.</p>
+  <p>Originally from Atlanta, now living in Waynesboro with my wife, Lily, and our two girls.</p>
+  <p>Between work and family, most of my time goes into investing, building software and home computer setups under <a href="https://smalltowncap.com">Small Town Capital</a>, tinkering with old hardware, and running. This site is where I keep track of the projects I work on.</p>
 </div>
-<div class="hero-actions"><a class="btn-ink" href="/writing/">Writing &amp; Builds →</a><a class="link-plain" href="#projects">Projects ↓</a></div>
+<div class="hero-actions"><a class="btn-ink" href="/writing/">Writing &amp; Builds →</a><a class="link-plain" href="#projects">Projects ↓</a><a class="link-plain" href="#off-clock">Off the Clock ↓</a></div>
 <figure class="jagda-plate">
 <img alt="Modernist geometric print composition with flat vermilion circle, cobalt rectangle, ochre square, compass arcs, and press crop marks on pure white" src="/art-jagda-composition.jpg"/>
 <figcaption class="plate-meta">
 <span>FIG. 00 / STUDIO GEOMETRY</span>
-<span>WAYNESBORO, GEORGIA</span>
+<span>WORKSHOP SPECIMEN</span>
 </figcaption>
 </figure>
 </div>
 <figure class="hero-portrait">
 <div class="portrait-frame">
 <div class="portrait-bar">
-<span>PLATE 01 / PUBLIX ATLANTA MARATHON</span>
+<span>PLATE 01 / ATLANTA MARATHON</span>
 <span>BIB E7441</span>
 </div>
-<img alt="Ben Brannen smiling mid-run during the Publix Atlanta Marathon underneath the Atlanta 1996 Olympic arch" src="/bmbrun_long.jpg"/>
+<picture>
+  <source type="image/avif" srcset="/bmbrun_long-800w.avif 800w, /bmbrun_long-1600w.avif 1600w" sizes="(max-width: 760px) 92vw, 42vw" />
+  <source type="image/webp" srcset="/bmbrun_long-800w.webp 800w, /bmbrun_long-1600w.webp 1600w" sizes="(max-width: 760px) 92vw, 42vw" />
+  <img alt="Ben Brannen smiling mid-run during the Publix Atlanta Marathon underneath the Atlanta 1996 arch" src="/bmbrun_long.jpg" loading="eager" />
+</picture>
 </div>
 <figcaption class="portrait-caption">
 <span class="fig-code">FIG. 01</span>
 <p>
-                Running the Publix Atlanta Marathon beneath the <strong>Atlanta 1996</strong> bridge arch. Three marathons finished so far, plus a 102-day streak of running at least a 5K every day (362 miles).
-              </p>
+  Publix Atlanta Marathon. Three marathons finished so far, plus a 102-day streak of running at least a 5K every day (362 miles).
+</p>
 </figcaption>
 </figure>
 </div>
 </section>
-<section class="canvas-band compact" id="writing"><span class="specimen-label"><span class="swatch swatch--cobalt"></span>02 / WRITING</span>
-<h2>Featured Build Logs &amp; Essays</h2>
-<PostRows posts={posts.slice(0, 7)} featured />
-<a class="more" href="/writing/">All {posts.length} articles →</a></section>
-<section class="canvas-band compact" id="projects"><span class="specimen-label"><span class="swatch swatch--ochre"></span>03 / SYSTEMS</span>
-<h2>Projects &amp; Systems</h2>
-<div class="specimen-strip">
-<figure class="plate-card">
-<div class="plate-card-bar"><span>PLATE 02 / THE BENCH</span><span>WAYNESBORO</span></div>
-<img src="/photos/workshop-room.jpg" alt="Ben Brannen home workshop in Waynesboro with Brannen St sign, electronics pegboard, white server rack, and guitars" loading="eager">
-<figcaption>The actual room: electronics bench, Sysracks cabinet, and guitars on Brannen St.</figcaption>
-</figure>
-<figure class="plate-card">
-<div class="plate-card-bar"><span>PLATE 03 / ALFRED</span><span>STC-OS · HERDR</span></div>
-<img src="/photos/alfred-stcos-desk.jpg" alt="Alfred laptop running STC-OS Arch Linux, Hyprland, and Herdr in hunter green" loading="eager">
-<figcaption>alfred running STC-OS (Arch + Hyprland + Herdr) on the bench.</figcaption>
-</figure>
-<figure class="plate-card">
-<div class="plate-card-bar"><span>PLATE 04 / SPARK</span><span>STC MARKET</span></div>
-<img src="/photos/spark-market-screen.jpg" alt="Bare Raspberry Pi desk touchscreen running live STC Market index and ticker sparklines" loading="eager">
-<figcaption>Spark: a bare Raspberry Pi desk screen running live STC Market sparklines.</figcaption>
-</figure>
-<figure class="plate-card">
-<div class="plate-card-bar"><span>PLATE 05 / COMPUTE</span><span>GHOST + SPARTAN</span></div>
-<img src="/photos/ghost-spartan-rigs.jpg" alt="Ghost RTX 4090 glass desktop tower sitting beside Spartan white mini-ITX server" loading="eager">
-<figcaption>Ghost (RTX 4090, 24 GB VRAM) beside Spartan, the build and Forgejo host.</figcaption>
-</figure>
-<figure class="plate-card">
-<div class="plate-card-bar"><span>PLATE 06 / SPARTAN</span><span>3D-PRINTED I/O</span></div>
-<img src="/photos/spartan-io-shield.jpg" alt="Rear view of Spartan mini-ITX box showing custom 3D-printed black I/O shield and cables" loading="eager">
-<figcaption>Spartan rear I/O with a custom 3D-printed shield on the bench.</figcaption>
-</figure>
-<figure class="plate-card">
-<div class="plate-card-bar"><span>PLATE 07 / PARTS</span><span>HARDWARE BENCH</span></div>
-<img src="/photos/nvme-desk-mug.jpg" alt="Ben holding a bare Samsung NVMe drive over his mechanical keyboard and coffee mug" loading="eager">
-<figcaption>Swapping drives on the desk: Samsung NVMe, mechanical board, Dead mug.</figcaption>
-</figure>
+
+<section class="canvas-band compact" id="writing">
+<span class="specimen-label"><span class="swatch swatch--cobalt"></span>02 / WRITING</span>
+<h2>Featured Notes &amp; Build Logs</h2>
+
+<div class="featured-spread">
+  <a class="feature-card" href="/blog/stc-os-arch-hyprland/">
+    <div class="plate-card-bar"><span>FEATURE 01 / STC &amp; BUILDS</span><span>DEC 2026</span></div>
+    <div class="feature-media">
+      <img src="/photos/stc-os-tiled-live.jpg" alt="STC-OS tiled desktop running Market Command candlestick chart, macro board, and options chain in Hunter Green" loading="eager" />
+    </div>
+    <div class="feature-body">
+      <h3>STC-OS: A Different Approach to Financial Software</h3>
+      <p>After ten iterations of trying to fit Market Command into a website, it never really clicked. Moving it straight into a custom Arch Linux and Hyprland desktop changed the whole feel.</p>
+      <span class="feature-cta">Read article →</span>
+    </div>
+  </a>
+
+  <a class="feature-card" href="/blog/1995-jeep-yj-3d-breadboard/">
+    <div class="plate-card-bar"><span>FEATURE 02 / HARDWARE</span><span>NOV 2026</span></div>
+    <div class="feature-media">
+      <img src="/photos/jeepos-dashboard-ui.png" alt="Dark Jeep OS telemetry dashboard showing oil pressure, coolant temperature, voltage, and hazard-striped stale warning banner" loading="eager" />
+    </div>
+    <div class="feature-body">
+      <h3>A 3D Breadboard for My 1995 Jeep, So I Don't Fry It</h3>
+      <p>Before plugging an ESP32 into thirty-year-old automotive wiring, I built an interactive 3D breadboard and voltage-isolation plan so a bad jumper wire wouldn't take out the Jeep.</p>
+      <span class="feature-cta">Read article →</span>
+    </div>
+  </a>
 </div>
-<a class="row" href="/blog/stc-os-arch-hyprland/"><span>STC-OS &amp; Market Command</span><small>Arch Linux OS + Bloomberg terminal</small><span aria-hidden="true">→</span></a>
-<a class="row" href="https://smalltowncap.com"><span>Small Town Capital</span><small>Private options research &amp; desk</small><span aria-hidden="true">→</span></a>
+
+<div class="index-subhead">Recent Index</div>
+<PostRows posts={indexPosts} featured />
+<a class="more" href="/writing/">All {posts.length} articles →</a>
+</section>
+
+<section class="canvas-band compact" id="projects">
+<span class="specimen-label"><span class="swatch swatch--ochre"></span>03 / PROJECTS &amp; SYSTEMS</span>
+<h2>Projects &amp; Systems</h2>
+
+<div class="curated-lead">
+  <figure class="plate-card plate-card--lead">
+    <div class="plate-card-bar"><span>PLATE 02 / THE WORKSHOP</span><span>WAYNESBORO</span></div>
+    <picture>
+      <source type="image/avif" srcset="/photos/workshop-room-800w.avif 800w, /photos/workshop-room-1600w.avif 1600w" sizes="(max-width: 820px) 94vw, 44vw" />
+      <source type="image/webp" srcset="/photos/workshop-room-800w.webp 800w, /photos/workshop-room-1600w.webp 1600w" sizes="(max-width: 820px) 94vw, 44vw" />
+      <img src="/photos/workshop-room.jpg" alt="Home workshop in Waynesboro with Brannen St sign, electronics workbench, leather chair, network cabinet, and guitars" loading="eager" />
+    </picture>
+    <figcaption>Where most of these builds happen: electronics bench, network rack, and guitars in one room.</figcaption>
+  </figure>
+  <figure class="plate-card plate-card--lead">
+    <div class="plate-card-bar"><span>PLATE 03 / SHADOWFAX</span><span>OPEN-AIR BENCH</span></div>
+    <picture>
+      <source type="image/avif" srcset="/photos/shadowfax-m40-upright-800w.avif 800w, /photos/shadowfax-m40-upright-1600w.avif 1600w" sizes="(max-width: 820px) 94vw, 44vw" />
+      <source type="image/webp" srcset="/photos/shadowfax-m40-upright-800w.webp 800w, /photos/shadowfax-m40-upright-1600w.webp 1600w" sizes="(max-width: 820px) 94vw, 44vw" />
+      <img src="/photos/shadowfax-m40-upright.jpg" alt="Open-air Shadowfax compute bench with ASUS ProArt motherboard and dual NVIDIA Tesla M40 24GB GPUs" loading="eager" />
+    </picture>
+    <figcaption>Shadowfax mid-build: an open-air dual Tesla M40 bench put together for local model experiments.</figcaption>
+  </figure>
+</div>
+
+<div class="curated-trio">
+  <figure class="plate-card plate-card--trio">
+    <div class="plate-card-bar"><span>PLATE 04 / ALFRED</span><span>STC-OS</span></div>
+    <picture>
+      <source type="image/avif" srcset="/photos/alfred-stcos-desk-800w.avif 800w, /photos/alfred-stcos-desk-1600w.avif 1600w" sizes="(max-width: 820px) 94vw, 28vw" />
+      <source type="image/webp" srcset="/photos/alfred-stcos-desk-800w.webp 800w, /photos/alfred-stcos-desk-1600w.webp 1600w" sizes="(max-width: 820px) 94vw, 28vw" />
+      <img src="/photos/alfred-stcos-desk.jpg" alt="Alfred laptop running STC-OS Arch Linux, Hyprland, and Herdr in hunter green on the desk" loading="eager" />
+    </picture>
+    <figcaption>Alfred running Arch Linux, Hyprland, and Market Command on the desk.</figcaption>
+  </figure>
+  <figure class="plate-card plate-card--trio">
+    <div class="plate-card-bar"><span>PLATE 05 / SPARK</span><span>DESK TICKER</span></div>
+    <picture>
+      <source type="image/avif" srcset="/photos/spark-market-screen-800w.avif 800w, /photos/spark-market-screen-1600w.avif 1600w" sizes="(max-width: 820px) 94vw, 28vw" />
+      <source type="image/webp" srcset="/photos/spark-market-screen-800w.webp 800w, /photos/spark-market-screen-1600w.webp 1600w" sizes="(max-width: 820px) 94vw, 28vw" />
+      <img src="/photos/spark-market-screen.jpg" alt="Bare Raspberry Pi desk touchscreen running live STC Market index and ticker sparklines" loading="eager" />
+    </picture>
+    <figcaption>Spark: a bare Raspberry Pi touchscreen showing live market sparklines.</figcaption>
+  </figure>
+  <figure class="plate-card plate-card--trio">
+    <div class="plate-card-bar"><span>PLATE 06 / COMPUTE</span><span>GHOST &amp; SPARTAN</span></div>
+    <picture>
+      <source type="image/avif" srcset="/photos/ghost-spartan-rigs-800w.avif 800w, /photos/ghost-spartan-rigs-1600w.avif 1600w" sizes="(max-width: 820px) 94vw, 28vw" />
+      <source type="image/webp" srcset="/photos/ghost-spartan-rigs-800w.webp 800w, /photos/ghost-spartan-rigs-1600w.webp 1600w" sizes="(max-width: 820px) 94vw, 28vw" />
+      <img src="/photos/ghost-spartan-rigs.jpg" alt="Ghost RTX 4090 glass desktop tower sitting beside Spartan white mini-ITX server" loading="eager" />
+    </picture>
+    <figcaption>Ghost (Windows desktop + RTX 4090) next to Spartan, the mini-ITX Linux server.</figcaption>
+  </figure>
+</div>
+
+<a class="row" href="/blog/stc-os-arch-hyprland/"><span>STC-OS &amp; Market Command</span><small>Custom Arch Linux desktop + options terminal</small><span aria-hidden="true">→</span></a>
+<a class="row" href="https://smalltowncap.com"><span>Small Town Capital</span><small>Private options research &amp; software</small><span aria-hidden="true">→</span></a>
 <a class="row" href="/blog/shadowfax-dual-m40-part-1/"><span>Shadowfax Dual M40 Bench</span><small>48 GB VRAM open-air compute bench</small><span aria-hidden="true">→</span></a>
-<a class="row" href="/blog/local-4090-forge/"><span>Ghost RTX 4090 Forge</span><small>Local AI compute &amp; overnight grading</small><span aria-hidden="true">→</span></a>
-<a class="row" href="/blog/surface-forge-touchscreen-console/"><span>STC Forge Surface Console</span><small>Local voice + Ender 3 kill switch</small><span aria-hidden="true">→</span></a>
-<a class="row" href="/blog/live-demo-surface-switcher/"><span>Live Demo Surface Switcher</span><small>1-tap room rig + async site build</small><span aria-hidden="true">→</span></a>
-<a class="row" href="/blog/deslopping-our-tvs/"><span>De-Slopping Our TVs</span><small>ADB, custom Roku OS &amp; AdGuard</small><span aria-hidden="true">→</span></a>
+<a class="row" href="/blog/local-4090-forge/"><span>Ghost RTX 4090 Forge</span><small>Local model tests &amp; overnight grading</small><span aria-hidden="true">→</span></a>
+<a class="row" href="/blog/surface-forge-touchscreen-console/"><span>STC Forge Surface Console</span><small>Garage touchscreen + Ender 3 kill switch</small><span aria-hidden="true">→</span></a>
+<a class="row" href="/blog/live-demo-surface-switcher/"><span>Live Demo Surface Switcher</span><small>One-button room switcher + live site build</small><span aria-hidden="true">→</span></a>
+<a class="row" href="/blog/deslopping-our-tvs/"><span>De-Slopping Our TVs</span><small>ADB cleanup, custom Roku OS &amp; AdGuard</small><span aria-hidden="true">→</span></a>
 <a class="row" href="/blog/1995-jeep-yj-3d-breadboard/"><span>1995 Jeep YJ Sensor Bench</span><small>ESP32 telemetry &amp; 3D breadboard</small><span aria-hidden="true">→</span></a>
 <a class="row" href="https://libertystreetjournal.com"><span>The Liberty Street Journal</span><small>Burke County public-records paper</small><span aria-hidden="true">→</span></a>
-<a class="row" href="/blog/grandma-mode-macos/"><span>Grandma Mode for macOS</span><small>Open-source zero-clutter Mac hub</small><span aria-hidden="true">→</span></a>
-<a class="row" href="https://smalltowncap.com/#ventures"><span>STC Ventures</span><small>TieOut · PrePermit · FHIR Radar</small><span aria-hidden="true">→</span></a>
+<a class="row" href="/blog/grandma-mode-macos/"><span>Grandma Mode for macOS</span><small>Calm, zero-clutter Mac home hub</small><span aria-hidden="true">→</span></a>
 </section>
-<section class="canvas-band compact" id="off-clock"><span class="specimen-label"><span class="swatch swatch--vermilion"></span>04 / OFF CLOCK</span>
-<h2>Off the Clock</h2>
-<div class="leisure"><div><h3>Running</h3><p><a href="/blog/100dayjouney/">102 days / 362 miles / 3 marathons</a></p>
-<a href="https://www.strava.com/athletes/70063288">Strava</a> · <a href="https://lookerstudio.google.com/u/0/reporting/29998d2b-7d6e-4f42-b4e7-cfa489bff4a9/page/p_24y1t5ln9c">Looker Studio ↗</a></div>
-<img src="/guitar.jpg" alt="Ben playing guitar" loading="eager"><div><h3>Porch Guitar</h3><a href="https://open.spotify.com/user/1215639802?si=22891895b3614d0a">Spotify</a></div></div>
-<footer><a href="https://linkedin.com/in/benjamin-brannen">LinkedIn</a> <a href="https://github.com/bmassey-brannen">GitHub</a> <a href="https://www.strava.com/athletes/70063288">Strava</a> <a href="https://open.spotify.com/user/1215639802?si=22891895b3614d0a">Spotify</a></footer></section>
+
+<section class="canvas-band compact" id="off-clock">
+<span class="specimen-label"><span class="swatch swatch--vermilion"></span>04 / OFF THE CLOCK</span>
+<h2>Away From the Keyboard</h2>
+
+<div class="hobby-grid">
+  <article class="hobby-card">
+    <div class="plate-card-bar"><span>HOBBY 01 / RUNNING</span><span>3 MARATHONS</span></div>
+    <div class="hobby-media">
+      <picture>
+        <source type="image/avif" srcset="/chatthon-800w.avif 800w, /chatthon-1600w.avif 1600w" sizes="(max-width: 820px) 94vw, 44vw" />
+        <source type="image/webp" srcset="/chatthon-800w.webp 800w, /chatthon-1600w.webp 1600w" sizes="(max-width: 820px) 94vw, 44vw" />
+        <img src="/chatthon.jpg" alt="Ben Brannen and his bird dog Ellie crossing the Chattanooga Marathon finish line" loading="eager" />
+      </picture>
+    </div>
+    <div class="hobby-body">
+      <h3>Running &amp; Mileage Logs</h3>
+      <p>Three marathons finished so far (Chattanooga in 2021, Atlanta in 2023 and 2024), plus a 102-day stretch of running at least a 5K every day (362 miles) piped from Strava into a Looker dashboard.</p>
+      <div class="hobby-links">
+        <a href="/blog/100dayjouney/">102-day log →</a>
+        <a href="https://www.strava.com/athletes/70063288">Strava ↗</a>
+        <a href="https://lookerstudio.google.com/u/0/reporting/29998d2b-7d6e-4f42-b4e7-cfa489bff4a9/page/p_24y1t5ln9c">Looker Studio ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="hobby-card">
+    <div class="plate-card-bar"><span>HOBBY 02 / MUSIC</span><span>GUITAR</span></div>
+    <div class="hobby-media hobby-media--vignette">
+      <img src="/guitar.jpg" alt="Ben playing a surf-green electric guitar next to a small amp" loading="eager" />
+    </div>
+    <div class="hobby-body">
+      <h3>Guitar &amp; Playlists</h3>
+      <p>I play guitar when I can.</p>
+      <div class="hobby-links">
+        <a href="https://open.spotify.com/user/1215639802?si=22891895b3614d0a">Spotify ↗</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="hobby-card">
+    <div class="plate-card-bar"><span>HOBBY 03 / GARAGE</span><span>1995 JEEP YJ</span></div>
+    <div class="hobby-media">
+      <picture>
+        <source type="image/avif" srcset="/photos/jeep-yj-real-800w.avif 800w, /photos/jeep-yj-real-1600w.avif 1600w" sizes="(max-width: 820px) 94vw, 44vw" />
+        <source type="image/webp" srcset="/photos/jeep-yj-real-800w.webp 800w, /photos/jeep-yj-real-1600w.webp 1600w" sizes="(max-width: 820px) 94vw, 44vw" />
+        <img src="/photos/jeep-yj-real.jpg" alt="Dark green 1995 Jeep Wrangler YJ with tan soft top parked in the driveway" loading="eager" />
+      </picture>
+    </div>
+    <div class="hobby-body">
+      <h3>The 1995 Jeep Wrangler</h3>
+      <p>Keeping a thirty-year-old square-headlight YJ running, tracing old OBD-I wiring, and mocking up custom sensor harnesses on a breadboard before touching the real engine bay.</p>
+      <div class="hobby-links">
+        <a href="/blog/1995-jeep-yj-3d-breadboard/">Wiring &amp; 3D breadboard →</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="hobby-card">
+    <div class="plate-card-bar"><span>HOBBY 04 / TINKERING</span><span>OLD ELECTRONICS</span></div>
+    <div class="hobby-media">
+      <picture>
+        <source type="image/avif" srcset="/photos/pi-boards-flatlay-800w.avif 800w, /photos/pi-boards-flatlay-1600w.avif 1600w" sizes="(max-width: 820px) 94vw, 44vw" />
+        <source type="image/webp" srcset="/photos/pi-boards-flatlay-800w.webp 800w, /photos/pi-boards-flatlay-1600w.webp 1600w" sizes="(max-width: 820px) 94vw, 44vw" />
+        <img src="/photos/pi-boards-flatlay.jpg" alt="Overhead flat-lay of Raspberry Pi boards, Arduino, ribbon cables, and bare display chassis on the workbench" loading="eager" />
+      </picture>
+    </div>
+    <div class="hobby-body">
+      <h3>Old Electronics &amp; Bench Projects</h3>
+      <p>Drawer full of spare Raspberry Pis, Arduinos, 3D-printed brackets, and repurposing aging gear like a Surface Pro or locked-down living-room TVs into quiet single-purpose tools.</p>
+      <div class="hobby-links">
+        <a href="/blog/surface-forge-touchscreen-console/">Surface bench console →</a>
+        <a href="/blog/deslopping-our-tvs/">De-slopping TVs →</a>
+      </div>
+    </div>
+  </article>
+</div>
+
+<footer>
+  <a href="https://linkedin.com/in/benjamin-brannen">LinkedIn</a>
+  <a href="https://github.com/bmassey-brannen">GitHub</a>
+  <a href="https://www.strava.com/athletes/70063288">Strava</a>
+  <a href="https://open.spotify.com/user/1215639802?si=22891895b3614d0a">Spotify</a>
+  <a href="https://smalltowncap.com">Small Town Capital</a>
+</footer>
+</section>
+
 </WorkshopLayout>
